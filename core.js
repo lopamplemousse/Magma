@@ -1,0 +1,207 @@
+// Moteur : stockage local d'abord, synchronisation, durées, charges conseillées, calendrier.
+const $ = (s, r = document) => r.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
+const JOURS = ['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'], MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const jour = s => { const [a, m, j] = s.split('-').map(Number); return new Date(a, m - 1, j); };
+const plus = (s, n) => { const d = jour(s); d.setDate(d.getDate() + n); return iso(d); };
+const ecart = (a, b) => Math.round((jour(b) - jour(a)) / 864e5), auj = () => iso(new Date());
+const dow = s => (jour(s).getDay() + 6) % 7, lundi = s => plus(s, -dow(s));
+const dire = (s, court) => { const d = jour(s); return (court ? JOURS[dow(s)].slice(0, 3) : JOURS[dow(s)]) + ' ' + d.getDate() + ' ' + (court ? ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][d.getMonth()] : MOIS[d.getMonth()]); };
+const nb = (v, p = 1) => v == null || isNaN(v) ? '' : String(Math.round(v * 10 ** p) / 10 ** p).replace('.', ',');
+const num = s => { const v = parseFloat(String(s ?? '').replace(',', '.')); return isNaN(v) ? null : v; };
+const hms = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), r = String(s % 60).padStart(2, '0'); return h ? h + ':' + String(m).padStart(2, '0') + ':' + r : m + ':' + r; };
+const lireTemps = t => { const p = String(t || '').trim().replace(/[hm' ]+/g, ':').replace(/[s"]/g, '').split(':').filter(x => x !== '').map(Number); if (!p.length || p.some(isNaN)) return null; return p.length === 1 ? p[0] * 60 : p.reduce((a, b) => a * 60 + b, 0); };
+const pas = (v, i) => Math.round(Math.round(v / i) * i * 100) / 100, med = (a, b, c) => Math.max(Math.min(a, b), Math.min(Math.max(a, b), c));
+const sansAccent = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, ' ').replace(/\s+/g, ' ').trim();
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+/* ---------- stockage : tout est écrit sur l'appareil, la synchro vient après ---------- */
+const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } } };
+const ART = window.parent !== window || /claude/.test(location.hostname) || !!window.claude;
+const B = { it: LS.get('avj1', {}), sale: new Set(LS.get('avj1d', [])), sync: { e: 'local', t: 0 }, ok: true, ecoute: [] };
+let cacheOcc = null, cacheLog = null;
+const change = () => { cacheOcc = cacheLog = cachePf = null; B.ecoute.forEach(f => f()); };
+function garder() { B.ok = LS.set('avj1', B.it); LS.set('avj1d', [...B.sale]); }
+function put(id, k, d) { const o = B.it[id]; B.it[id] = { k, d, u: Math.max(Date.now(), (o?.u || 0) + 1) }; B.sale.add(id); garder(); change(); Sync.bientot(); }
+function del(id) { const o = B.it[id]; if (!o) return; B.it[id] = { k: o.k, d: null, x: 1, u: Math.max(Date.now(), o.u + 1) }; B.sale.add(id); garder(); change(); Sync.bientot(); }
+const get = (id, d) => { const o = B.it[id]; return o && !o.x ? o.d : d; };
+const tous = k => Object.entries(B.it).filter(([, o]) => o.k === k && !o.x).map(([id, o]) => ({ id, ...o.d }));
+/* un élément par champ : deux appareils qui modifient des champs différents ne s'écrasent pas */
+let cachePf = null;
+const profil = () => cachePf ||= Object.fromEntries(tous('pf').map(o => [o.id.slice(3), o.v])), setProfil = o => { for (const k in o) if ((profil()[k] ?? null) !== (o[k] ?? null)) put('pf-' + k, 'pf', { v: o[k] }); };
+const logs = () => cacheLog ||= tous('log').sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.ts || 0) - (b.ts || 0));
+function fusion(loin) { // le plus récent gagne, élément par élément
+  let n = 0; for (const [id, r] of Object.entries(loin)) { if (!r || !r.k || !(r.u > 0)) continue; const l = B.it[id]; if (!l || r.u > l.u) { B.it[id] = r; B.sale.delete(id); n++; } else if (l.u > r.u) B.sale.add(id); }
+  if (n) { garder(); change(); } return n;
+}
+
+const Sync = {
+  t: 0, en: false, col: null,
+  etat(e) { B.sync = { e, t: e === 'ok' ? Date.now() : B.sync.t, n: B.sale.size }; document.dispatchEvent(new Event('sync')); },
+  bientot(ms = 1500) { clearTimeout(this.t); if (this.col || this.cle()) { if (B.sale.size && !this.en) this.etat(navigator.onLine ? 'attente' : 'horsligne'); this.t = setTimeout(() => this.go(), ms); } },
+  cle: () => LS.get('avj1g', null),
+  async go() {
+    if (this.en) return; if (!navigator.onLine) { this.etat('horsligne'); return; } this.en = true;
+    try { if (this.col) await this.versClaude(); else if (this.cle()) await this.versGist(); else { this.en = false; return; } this.etat(B.sale.size ? 'attente' : 'ok'); }
+    catch (e) { this.etat(navigator.onLine ? 'erreur' : 'horsligne'); this.msg = e.message || e.code; }
+    this.en = false; if (B.sale.size && B.sync.e !== 'erreur') this.bientot(1200); else if (B.sync.e === 'erreur') this.bientot(30000);
+  },
+  async versClaude() { for (const id of [...B.sale]) { const o = B.it[id], u = o.u; await this.col.doc(id).set({ k: o.k, j: JSON.stringify(o.d), u, x: o.x ? 1 : 0 }); if (B.it[id].u === u) B.sale.delete(id); LS.set('avj1d', [...B.sale]); } },
+  async claude() { // version ouverte dans Claude : base privée du compte
+    if (!window.claude?.use) return; const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]); if (!db || !user) return;
+    const id = await user.id(); if (!id) return; this.col = db.collection('data/users/' + id);
+    this.col.orderBy('u', 'desc').limit(1000).onSnapshot(s => { const r = {}; s.docs.forEach(d => { const v = d.data(); try { r[d.id] = { k: v.k, d: JSON.parse(v.j), u: v.u, ...(v.x ? { x: 1 } : {}) }; } catch {} }); fusion(r);
+      if (!s.metadata.fromCache) { if (s.size < 1000) for (const i in B.it) if (!r[i]) B.sale.add(i); if (B.sale.size) this.bientot(300); else this.etat('ok'); } }, () => { this.col = null; this.etat('erreur'); });
+    this.etat('attente');
+  },
+  async api(u, o = {}) { const r = await fetch('https://api.github.com' + u, { ...o, cache: 'no-store', headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + this.cle().tok } }); if (!r.ok) throw Error(r.status === 401 ? 'Clé refusée par GitHub' : 'GitHub a répondu ' + r.status); return r.json(); },
+  async versGist() { // version installée : un fichier privé sur le compte GitHub de la personne
+    const F = 'magma.json', g = this.cle(); let rec;
+    if (!g.id) { for (let p = 1; p < 5 && !g.id; p++) { const l = await this.api('/gists?per_page=100&page=' + p); g.id = l.find(x => x.files[F])?.id; if (l.length < 100) break; } if (g.id) LS.set('avj1g', g); }
+    if (!g.id) { rec = await this.api('/gists', { method: 'POST', body: JSON.stringify({ description: 'Données Magma', public: false, files: { [F]: { content: JSON.stringify(B.it) } } }) }); g.id = rec.id; LS.set('avj1g', g); B.sale.clear(); garder(); return; }
+    rec = await this.api('/gists/' + g.id); const f = rec.files[F]; let txt = f?.content || '{}'; if (f?.truncated) txt = await (await fetch(f.raw_url, { cache: 'no-store' })).text();
+    const loin = JSON.parse(txt); fusion(loin); for (const i in B.it) if (!loin[i]) B.sale.add(i);
+    if (B.sale.size) { const env = [...B.sale].map(i => [i, B.it[i].u]); await this.api('/gists/' + g.id, { method: 'PATCH', body: JSON.stringify({ files: { [F]: { content: JSON.stringify(B.it) } } }) }); env.forEach(([i, u]) => B.it[i].u === u && B.sale.delete(i)); garder(); }
+  },
+};
+addEventListener('online', () => Sync.go()); addEventListener('offline', () => Sync.etat('horsligne'));
+document.addEventListener('visibilitychange', () => document.hidden || (Sync.cle() && Sync.go()));
+setInterval(() => document.hidden || (Sync.cle() && Sync.go()), 90000);
+
+/* ---------- programmes ---------- */
+const NIV = ['', 'Débutant', 'Confirmé', 'Avancé'], DISC = { muscu: 'Muscu', course: 'Course', cross: 'Cross', mix: 'Mixte' };
+const PERSOP = { id: 'perso', disc: 'mix', n: 'Avant le jour', by: 'Magma', own: 1, lvl: 2, days: 11, weeks: 16, goal: 'Muscu et course', d: 'Le programme du livret : six séances de muscu le matin et cinq cardios le soir, sur seize semaines. Perdre du gras, garder le muscle, remonter la force. Les charges se règlent sur tes perfs.' };
+const CAT = [PERSOP, ...MUSCU, ...COURSE, ...CROSS, ...MIX], CATI = Object.fromEntries(CAT.map(p => [p.id, p]));
+const mesProgs = () => tous('prog').map(p => ({ ...p, disc: 'muscu', by: 'Toi', mien: 1, days: p.ses.length, weeks: p.weeks || 8, goal: p.goal || 'Personnel', lvl: p.lvl || 2, d: p.d || '', wk: () => p.ses }));
+const prog = id => CATI[id] || mesProgs().find(p => p.id === id);
+const mesWods = () => tous('wod').map(w => ({ ...w, mien: 1, g: 'Mes WOD' })), wod = id => WODI[id] || mesWods().find(w => w.id === id);
+const repos = t => typeof t === 'number' ? t : ({ 'enchaîner': 0, '60 à 90 s': 75, '3 à 4 min': 210 })[t] ?? ((+(t.match(/(\d+) min/)?.[1] || 0)) * 60 + +(t.match(/(?:min )?(\d+)(?: s|$)/)?.[1] || 0) * (/min$/.test(t) ? 0 : 1));
+const SECOND = new Set('bulg lunge stepup bbulg blunge drow kbp kbc kbr pist sbridge bcalf side ccurl kick'.split(' ')), NOMC = Object.fromEntries(Object.entries(EXOS).map(([c, x]) => [sansAccent(x[0]), c]));
+
+/* Durée d'un exercice en secondes : exécution + repos après chaque série */
+function dureeExo(e) {
+  if (e.ty === 'R' && !e.max) { const n = Math.ceil(e.t / 3); return n * 11 + n * Math.min(75, repos(e.rest)); }
+  const r = e.p ? e.p.reduce((a, x) => a + x[1], 0) / e.p.length : e.max ? 12 : e.r2 ? (e.r + e.r2) / 2 : e.t || e.r, w = (e.sec ? r : r * 3.3 + 6) * (SECOND.has(e.c) ? 1.9 : 1);
+  return e.s * (w + repos(e.rest));
+}
+function duree(s) { // en minutes, échauffement compris
+  let t = 0; if (s.ex?.length) { t += 360 + s.ex.reduce((a, e) => a + dureeExo(e) + (e.ss ? 10 : 35), 0); if (/squat|couche|terre|militaire|epaule/.test(sansAccent(s.ex[0].n))) t += 150; }
+  if (s.et) t += lireEtapes(s.et).reduce((a, x) => a + x.s, 0);
+  if (s.wod) { const w = wod(s.wod); if (w) t += (s.ex?.length ? 180 : 480) + (s.wm || w.m) * 60 * (w.t === 'ft' ? .8 : 1); }
+  if (s.card) t += s.card.min * 60; return Math.round(t / 60);
+}
+/* Fait tenir une séance dans une durée : d'abord les petits muscles, jamais le premier mouvement */
+function tenir(s, max) {
+  if (!max || duree(s) <= max) return s; const z = { ...s, ex: s.ex ? s.ex.map(e => ({ ...e })) : s.ex }, X = z.ex || [], petit = e => !e.p && (PETITS.includes(EXOS[e.c]?.[4]) || ISOL.includes(e.c) || (!e.c && e !== X[0]));
+  const trop = () => duree(z) > max;
+  for (let i = 1; i < X.length - 1 && trop(); i++) if (petit(X[i]) && petit(X[i + 1]) && !X[i].ss && !X[i + 1].ss && repos(X[i].rest) && X[i].ty !== 'R' && X[i + 1].ty !== 'R') { X[i].ss = X[i + 1].ss = 1; X[i].rest = 0; i++; }
+  for (let i = X.length - 1; i > 0 && trop(); i--) while (petit(X[i]) && X[i].s > 2 && trop()) X[i].s--;
+  for (let i = X.length - 1; i > 1 && trop(); i--) if (petit(X[i]) && X.length > 3) { if (X[i].ss && X[i - 1]?.ss && !repos(X[i - 1].rest)) { X[i - 1].ss = 0; X[i - 1].rest = 60; } X.splice(i, 1); }
+  for (let i = X.length - 1; i > 0 && trop(); i--) while (!X[i].p && X[i].s > 2 && trop()) X[i].s--;
+  for (let i = X.length - 1; i > 1 && trop(); i--) X.splice(i, 1);
+  if (z.et && !X.length && trop()) { if (/^f\d+$/.test(z.et)) z.et = 'f' + Math.max(15, max) * 60; else { let g = 20; while (g-- && trop()) { const b = z.et; z.et = z.et.replace(/(\d+)x\(/g, (m, n) => Math.max(2, n - 1) + 'x('); if (b === z.et) break; } while (trop() && /f(\d+)$/.test(z.et) && +z.et.match(/f(\d+)$/)[1] > 300) z.et = z.et.replace(/f(\d+)$/, (m, n) => 'f' + (n - 60)); } }
+  const W = z.wod && wod(z.wod); if (W && trop() && W.t !== 'int') z.wm = Math.max(8, Math.floor(W.m - (duree(z) - max) / (W.t === 'ft' ? .8 : 1)));
+  z.coupe = duree(s); return z;
+}
+
+/* ---------- calendrier ---------- */
+function seancePerso(w, i) { // i : 0 à 6 muscu J1..J7, 10 à 14 cardio
+  const W = PERSO.weeks[w - 1];
+  if (i >= 10) { const d = i - 9, c = PERSO.cardio[d][w - 1], min = c.test ? 25 : /^(\d+) min/.test(c.f) ? +c.f.match(/^(\d+)/)[1] : 43; return { n: c.m, sub: c.f, card: { ...c, min, d }, disc: 'course' }; }
+  const d = i + 1, s = PERSO.ses[d], k = s.wk[w - 1];
+  return { n: s.n, sub: s.sub, disc: 'muscu', coach: k.c, q: PERSO.q[w - 1][i], ex: k.ex.map(e => ({ ...e, rir: e.r, r: e.t, c: NOMC[sansAccent(e.n)], max: e.ty === 'R' && e.s === 1 ? 1 : 0, restTxt: e.rest, rest: repos(e.rest) })) };
+}
+function seance(p, w, i) { if (p.id === 'perso') return seancePerso(w, i); const s = p.wk(w)[i]; return s && { ...s, disc: s.et ? 'course' : p.disc }; }
+const runs = () => tous('run').filter(r => prog(r.prog));
+function occurrences() {
+  if (cacheOcc) return cacheOcc; const out = [], fait = {}; logs().forEach(l => l.ev && (fait[l.ev] = l));
+  for (const r of runs()) { const p = prog(r.prog), fin = r.fin || '9999', N = p.weeks;
+    for (let w = 1; w <= N; w++) { const L = p.id === 'perso' ? [0,1,2,3,4,6,10,11,12,13,14] : r.days.map((_, i) => i);
+      for (const i of L) { const key = `${r.id}.${w}.${i}`, ov = get('ov-' + key), off = p.id === 'perso' ? (i >= 10 ? i - 10 : i) : r.days[i], h = ov?.h || (p.id === 'perso' ? (i >= 10 ? r.hs?.[1] || '18:00' : r.hs?.[0] || '06:00') : r.hs?.[i] || ''), l = fait[key];
+        const date = l ? l.date : ov?.date || plus(r.start, (w - 1) * 7 + off); if (!l && (date > fin || ov?.x)) continue;
+        out.push({ key, date, h, run: r.id, prog: p.id, pn: p.n, w, i, mx: r.mins?.[i], log: l }); } } }
+  for (const e of tous('ev')) { const l = fait[e.id]; out.push({ key: e.id, ...e, date: l ? l.date : e.date, log: l, libre: 1 }); }
+  const vus = new Set(out.map(e => e.key)); for (const l of logs()) if (!l.ev || !vus.has(l.ev)) out.push({ key: l.id, date: l.date, h: '', log: l, seul: 1 });
+  return cacheOcc = out.map(e => Object.assign(e, titre(e))).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.h || '99') < (b.h || '99') ? -1 : 1);
+}
+const cacheT = new Map();
+function titre(e) {
+  if (e.seul) return { n: e.log.n, sub: '', disc: e.log.disc };
+  if (e.libre) { if (e.ref?.wod) { const w = wod(e.ref.wod); return { n: w?.n || 'WOD', sub: w ? TYPES[w.t] : '', disc: 'cross' }; } if (e.ref?.prog) { const p = prog(e.ref.prog), s = p && seance(p, e.ref.w, e.ref.i); return s ? { n: s.n, sub: p.n, disc: s.disc } : { n: e.n || 'Séance', sub: '', disc: 'muscu' }; } return { n: e.n, sub: e.sub || '', disc: e.disc }; }
+  const k = e.prog + '.' + e.w + '.' + e.i + (prog(e.prog).mien ? B.it[e.prog].u : ''); if (!cacheT.has(k)) { const s = seance(prog(e.prog), e.w, e.i) || { n: 'Séance' }; cacheT.set(k, { n: s.n, sub: s.sub || '', disc: s.disc || 'muscu', q: s.q }); } return cacheT.get(k);
+}
+function seanceDe(e) { // séance complète d'un événement du calendrier
+  let s; if (e.libre) s = e.ref?.wod ? { n: wod(e.ref.wod)?.n, disc: 'cross', wod: e.ref.wod } : e.ref?.prog ? seance(prog(e.ref.prog), e.ref.w, e.ref.i) : { n: e.n, disc: e.disc, vide: 1 }; else s = seance(prog(e.prog), e.w, e.i);
+  return tenir(s, e.mx || (e.prog === 'perso' ? 0 : get('set-dispo')?.max));
+}
+const LIEUX = { salle: 'Salle', maison: 'Chambre', dehors: 'Dehors' };
+function lieux(p, s) { if (s?.et || p.disc === 'course') return ['dehors', 'salle']; if (p.goal === 'Sans matériel') return ['maison', 'dehors', 'salle']; if (p.goal === 'Haltères' || p.goal === 'Kettlebell') return ['maison', 'salle']; return ['salle']; }
+const DISPO0 = { slots: [[{ h:'18:00', min:60, l:['salle','dehors'] }],[{ h:'18:00', min:60, l:['salle','dehors'] }],[{ h:'18:00', min:60, l:['salle','dehors'] }],[{ h:'18:00', min:60, l:['salle','dehors'] }],[{ h:'18:00', min:60, l:['salle','dehors'] }],[{ h:'10:00', min:90, l:['salle','dehors'] }],[]], max: 60, deux: 0 };
+const dispo = () => get('set-dispo', DISPO0);
+function traits(p, i) { const s = p.wk(2)[i], leg = (s.ex || []).some(e => /^(sq|fsq|psq|dl|sdl|press|hack|rdl)$/.test(e.c)) && (EXOS[s.ex[0].c]?.[4] === 'Jambes' || EXOS[s.ex[0].c]?.[4] === 'Ischios' || /^(dl|sdl)$/.test(s.ex[0].c)); return { leg, dur: !!s.dur || (s.wod && p.lvl > 1), min: duree(s), run: !!s.et, l: lieux(p, s) }; }
+/* Place toutes les séances d'une semaine type dans les créneaux libres : lieu, durée, jambes et séances dures espacées */
+function placer(progs, start, D = dispo(), pris = []) {
+  const S0 = []; for (let o = 0; o < 7; o++) D.slots[(dow(start) + o) % 7].forEach(s => S0.push({ o, ...s })); const T = progs.map(p => Array.from({ length: p.days }, (_, i) => traits(p, i))), tot = T.flat().length; let best = null;
+  if (tot > S0.length) return { manque: tot - S0.length, total: tot, libres: S0.length };
+  const essai = ids => { let c = 0, k = 0; const jr = Array.from({ length: 7 }, () => []), res = progs.map((p, q) => { const a = ids.slice(k, k += p.days).sort((x, y) => S0[x].o - S0[y].o || (S0[x].h < S0[y].h ? -1 : 1)), O = a.map(x => S0[x].o);
+        a.forEach((x, i) => { const t = T[q][i], s = S0[x]; if (!t.l.some(z => s.l.includes(z))) c += 1000; else if (!s.l.includes(t.l[0])) c += 3; const lim = Math.min(s.min, D.max || 999), d = t.min - lim; if (d > 5) c += d * (t.run ? .8 : .45); jr[s.o].push({ ...t, q }); });
+        for (let i = 0; i < O.length; i++) { const g = i + 1 < O.length ? O[i + 1] - O[i] : O[0] + 7 - O[i]; c += Math.abs(g - 7 / O.length) * 2.2; if (g === 0) c += 60; } return a; });
+      jr.forEach((l, o) => { const n = jr[(o + 1) % 7], leg = l.some(x => x.leg), dur = l.some(x => x.dur); if (l.length > 1) c += D.deux ? 7 : 400; if (l.length > 2) c += 60; if (leg && n.some(x => x.leg)) c += 12; if (leg && n.some(x => x.dur && x.run)) c += 9; if (dur && n.some(x => x.leg)) c += 8; if (dur && n.some(x => x.dur)) c += 6; if (leg && l.some(x => x.dur && x.run)) c += 10; });
+      pris.forEach(o => jr[o].length && (c += D.deux ? 7 : 400)); if (jr.every(l => l.length)) c += 15; return { c, res }; };
+  const idx = S0.map((_, i) => i); for (let t = 0; t < 7000; t++) { for (let i = idx.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [idx[i], idx[j]] = [idx[j], idx[i]]; } const e = essai(idx.slice()); if (!best || e.c < best.c) best = e; }
+  return { cout: best.c, conflit: best.c >= 400, runs: progs.map((p, q) => ({ prog: p.id, start, days: best.res[q].map(x => S0[x].o), hs: best.res[q].map(x => S0[x].h), lx: best.res[q].map((x, i) => T[q][i].l.find(z => S0[x].l.includes(z)) || S0[x].l[0]), mins: best.res[q].map(x => Math.min(S0[x].min, D.max || 999)), min0: T[q].map(t => t.min) })) };
+}
+/* Jour indisponible : cherche un autre créneau libre dans les six jours qui suivent ou précèdent */
+function deplacer(date) {
+  const D = dispo(), occ = occurrences(), mouv = [], pris = new Set(occ.filter(e => e.date !== date).map(e => e.date + (e.h || '')));
+  for (const e of occ.filter(e => e.date === date && !e.log && !e.seul)) { const p = e.prog && prog(e.prog), lx = p && p.id !== 'perso' ? lieux(p, seance(p, e.w, e.i)) : ['salle', 'dehors', 'maison']; let to = null;
+    for (const n of [1, -1, 2, -2, 3, -3, 4]) { const d = plus(date, n); if (d < auj() || get('off-' + d) || to) continue; const busy = occ.filter(x => x.date === d && !x.seul).length; if (busy && !D.deux && e.prog !== 'perso') continue;
+      const s = D.slots[dow(d)].find(s => !pris.has(d + s.h) && s.l.some(l => lx.includes(l))); if (s && busy < 2) { to = { d, h: s.h }; pris.add(d + s.h); } }
+    mouv.push({ e, to }); }
+  return mouv;
+}
+function appliquer(e, o) { if (e.libre) { const { id, ...d } = tous('ev').find(x => x.id === e.key); o.x ? del(id) : put(id, 'ev', { ...d, ...o }); } else put('ov-' + e.key, 'ov', { ...get('ov-' + e.key, {}), ...o }); }
+
+/* ---------- charges conseillées ---------- */
+function rec(ref) { const p = profil(); return p[ref] || (ref === 'dead' && p.squat ? p.squat * 1.15 : ref === 'press' && p.bench ? p.bench * .6 : ref === 'tirage' && p.bench ? p.bench * .95 : null); }
+const hist = n => logs().flatMap(l => (l.ex || []).filter(e => e.n === n && e.sets?.length).map(e => ({ ...e, date: l.date })));
+const e1 = (kg, r, rir = 0) => kg * (1 + (r + rir) / 30), max1 = e => Math.max(0, ...e.sets.map(([kg, r], i) => r > 0 && r <= 15 ? e1(kg, r, i === e.sets.length - 1 ? Math.min(e.rir ?? 0, 4) : 0) : 0));
+function coef(run, k, w) { // forme : chaque séance corrige le plan de la suivante
+  let a = 1; for (const l of logs().filter(l => l.run === run && l.w < w).sort((x, y) => x.w - y.w)) { if ([8, 15, 16].includes(l.w)) continue;
+    if (k[0] === 'c') { const c = l.run2; if (!c || l.i !== 9 + +k[1] || !c.v || !c.reco) continue; const r = c.v / c.reco * (1 + (c.u === 'niveau' ? .04 : .02) * (c.e - (l.rpe || c.e))), [lo, hi] = l.w === 1 || c.test ? [.75, 1.3] : [.92, 1.08]; a *= med(lo, hi, Math.abs(r - 1) <= .015 ? 1 : r); continue; }
+    const e = (l.ex || []).find(e => e.k === k); if (!e?.sets?.length || !e.reco) continue;
+    if (e.ty === 'R') { const t = e.sets.reduce((x, s) => x + s[1], 0), r = t / e.reco, [lo, hi] = l.w === 1 ? [.4, 1.8] : [.85, 1.15]; a *= med(lo, hi, Math.abs(r - 1) <= .015 ? 1 : r); continue; }
+    const [kg, rp] = e.sets[e.sets.length - 1]; if (!kg || !rp) continue; let r = e1(kg, rp, e.rir ?? e.rv) / e1(e.reco, e.t, e.rv); if (e.sets.length < e.s) r = Math.min(1, r);
+    const [lo, hi] = l.w === 1 ? (e.ty === 'K' ? [.85, 1.15] : [.5, 1.8]) : l.w === 2 ? [.85, 1.15] : e.new ? [.65, 1.5] : [.92, 1.06]; a *= med(lo, hi, Math.abs(r - 1) <= .015 ? 1 : r); }
+  return a;
+}
+function conseil(e, ctx = {}) { // renvoie { kg: [par série] , reps, txt }
+  const X = EXOS[e.c] || EXOS[NOMC[sansAccent(e.n)]], inc = e.inc || X?.[3] || 2.5, S_ = kg => ({ kg: Array(e.s).fill(kg) });
+  if (e.ty === 'R') { const t = e.max ? e.t : Math.max(1, Math.round(e.t * (ctx.run ? coef(ctx.run, e.k, ctx.w) : 1))); return { tot: t, txt: e.max ? 'Une série, autant que possible' : t + ' au total, en petites séries' }; }
+  if (e.f) { const R = rec(e.ref); if (!R) return { txt: 'Renseigne tes records dans le profil' }; const a = ctx.run ? coef(ctx.run, e.k, ctx.w) : 1, kg = pas(R * e.f * a / (e.ty === 'T' ? 1 : 1 + (e.t + e.rir) / 30), inc); return { ...S_(kg), txt: Math.abs(a - 1) > .012 ? (a > 1 ? 'Ajusté vers le haut selon tes dernières séances' : 'Allégé selon tes dernières séances') : '' }; }
+  if (X && !X[1]) { const h = hist(e.n).pop(); return { txt: h ? 'La dernière fois : ' + h.sets.map(s => s[1]).join(', ') : '' }; }
+  if (e.p) { const R = rec(X?.[1]); if (!R) return { txt: 'Renseigne ton record pour voir les charges' }; return { kg: e.p.map(([p]) => pas(R * (e.abs ? 1 : .9) * p + (e.plus || 0), inc)), txt: '' }; }
+  const H0 = hist(e.n), H1 = H0.filter(h => (h.rv ?? 2) < 4), H = H1.length ? H1 : H0, L = H[H.length - 1], top = e.r2 || e.r; // une semaine allégée ne compte pas comme référence
+  if (L && L.sets.some(s => s[0])) { const kg = L.sets[L.sets.length - 1][0] || L.sets[0][0], rs = L.sets.map(s => s[1]), memes = Math.abs((L.r2 || L.r || L.t || top) - top) < 3; let v;
+    if (e.rir >= 4) v = [kg * .88, 'Semaine allégée']; else if (!memes) v = [max1(L) * .97 / (1 + (top + (e.rir ?? 2)) / 30), 'Calculé depuis ta dernière perf'];
+    else if (rs.length >= Math.min(e.s, L.s || e.s) && rs.every(r => r >= top) && (L.rir ?? 1) >= 1) v = [Math.max(kg + inc, pas(kg + inc, inc)), 'Tu montes : toutes tes séries étaient complètes'];
+    else { const P = H[H.length - 2], rate = x => x && x.sets.some(s => s[1] < (e.r || 1)); v = rate(L) && rate(P) ? [kg * .9, 'On redescend un peu pour repartir'] : [kg, 'Même charge, vise une rep de plus']; }
+    return { ...S_(pas(v[0], inc)), txt: v[1] }; }
+  const R = X && rec(X[1]); if (!R) return { txt: 'Commence léger et note ta charge' };
+  return { ...S_(Math.max(inc, pas(R * X[2] * .9 / (1 + (top + (e.rir ?? 2)) / 30), inc))), txt: 'Estimation de départ, ajuste si besoin' };
+}
+const vma = () => profil().vma || 12, vit = z => ZONES[z].p ? vma() * ZONES[z].p : 5.5, allure = v => v ? hms(3600 / v) + '/km' : '';
+function cardio(c, ctx) { const a = ctx.run ? coef(ctx.run, 'c' + c.d, ctx.w) : 1; return c.u === 'niveau' ? Math.max(1, Math.round(c.v * (profil().niv || 5) / 5 * a)) : Math.round(c.v * (profil().vma || 15) / 15 * a * 10) / 10; }
+const sch = e => e.ty === 'R' ? (e.max ? '1 série max' : e.t + ' au total') : e.p ? [...new Set(e.p.map(x => x[1] + (x[2] ? '+' : '')))].length === 1 ? e.s + ' × ' + e.p[0][1] + (e.p[e.s - 1][2] ? ', la dernière au max' : '') : e.p.map(x => x[1] + (x[2] ? '+' : '')).join(', ') : e.s + ' × ' + (e.max ? 'max' : e.r + (e.r2 ? ' à ' + e.r2 : '') + (e.sec ? ' s' : '')) + (e.amrap ? ', la dernière au max' : '');
+
+/* Lecture d'un programme collé ou tapé à la main */
+function lireTexte(t) {
+  const ses = []; let cur = null; for (let l of t.split('\n')) { l = l.replace(/[|\t;]+/g, ' ').replace(/^[\s\-•*·\d]+[.)]\s+|^[\s\-•*·]+/, '').replace(/\s+/g, ' ').trim(); if (!l) continue;
+    let m = l.match(/(\d+)\s*(?:x|×|\*|séries? de|series? de|séries? x)\s*(\d+|max|amrap)\s*(?:(?:-|–|à|a)\s*(\d+))?\s*(s\b|sec\w*)?/i), s, r; if (!m) { const y = l.match(/(\d+)\s*s[ée]ries?\D+(\d+)(?:\s*(?:-|–|à)\s*(\d+))?\s*r[ée]p/i); if (y) m = y; }
+    if (!m) { if (/^(repos|note|semaine|s[ée]ries|exercice)/i.test(l) && cur) continue; cur = { n: l.replace(/[:#]+$/g, '').replace(/^#+\s*/, '').slice(0, 60), sub: '', ex: [] }; ses.push(cur); continue; }
+    if (!cur) { cur = { n: 'Séance 1', sub: '', ex: [] }; ses.push(cur); } const reste = l.slice(m.index + m[0].length); let n = l.slice(0, m.index).replace(/[:,(\-–]+\s*$/, '').trim() || reste.replace(/[,(].*$/, '').trim(); if (!n) n = 'Exercice';
+    const q = l.slice(m.index + m[0].length).match(/(\d+)\s*min(?:ute)?s?\s*(\d+)?|(\d+)\s*(?:s\b|sec|")/i), rest = q ? (q[1] ? +q[1] * 60 + +(q[2] || 0) : +q[3]) : 90, c = NOMC[sansAccent(n)], mx = /max|amrap/i.test(m[2]);
+    cur.ex.push({ n: c ? EXOS[c][0] : n[0].toUpperCase() + n.slice(1), ...(c ? { c } : {}), s: Math.min(20, +m[1]), r: mx ? 0 : +m[2], ...(mx ? { max: 1 } : {}), ...(m[3] ? { r2: +m[3] } : {}), ...(m[4] ? { sec: 1 } : {}), rest: Math.min(600, rest), rir: 2 }); }
+  return ses.filter(s => s.ex.length);
+}
+const versTexte = ses => ses.map(s => s.n + '\n' + s.ex.map(e => `${e.n} ${e.s}x${e.max ? 'max' : e.r + (e.r2 ? '-' + e.r2 : '') + (e.sec ? 's' : '')} ${e.rest}s`).join('\n')).join('\n\n');

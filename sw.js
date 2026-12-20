@@ -1,0 +1,5 @@
+// Garde l'application sur l'appareil : elle s'ouvre sans réseau. Augmenter V à chaque nouvelle version.
+const V = 'magma-1', F = ['./', 'index.html', 'data-perso.js', 'data-muscu.js', 'data-course.js', 'data-cross.js', 'core.js', 'chrono.js', 'ui.js', 'manifest.json', 'icone-180.png', 'icone-192.png', 'icone-512.png', 'fonts/figtree-latin-wght-normal.woff2', 'fonts/figtree-latin-ext-wght-normal.woff2'];
+self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(F.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => { const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return; e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request).catch(() => caches.match('index.html')))); });

@@ -1,0 +1,27 @@
+MAGMA, VERSION INSTALLABLE (fonctionne sans réseau)
+
+1. METTRE L'APP EN LIGNE (une seule fois, sur ton PC, environ 10 minutes)
+   - Crée un compte gratuit sur github.com
+   - En haut à droite : + puis « New repository ». Nom : magma. Choisis « Public ». Valide.
+     Le code est visible de tous. Tes séances, ton poids et ton nom n'y sont pas. Les phrases du programme de 16 semaines y sont, avec quelques charges prévues.
+   - Sur la page du dépôt : « uploading an existing file ». Glisse tout le CONTENU de ce dossier, sous-dossier « fonts » compris. Valide avec « Commit changes ».
+   - Settings, puis Pages : Source « Deploy from a branch », Branch « main », Save.
+   - Après une à deux minutes, ton adresse est : https://TON-NOM.github.io/magma/
+
+2. SUR L'IPHONE
+   - Ouvre cette adresse dans Safari.
+   - Bouton Partager, puis « Sur l'écran d'accueil ».
+   - Ouvre Magma depuis l'icône une première fois avec internet. Ensuite, elle s'ouvre sans réseau.
+
+3. SUR LE PC WINDOWS
+   - Ouvre la même adresse dans Edge ou Chrome.
+   - Clique sur l'icône d'installation dans la barre d'adresse.
+
+4. SYNCHRONISER LES DEUX
+   - Dans Magma : Réglages, « Créer une clé ». Garde seulement le droit « gist » et choisis la durée.
+   - Copie la clé et colle-la dans Réglages sur l'iPhone, puis sur le PC.
+   - Ne donne cette clé à personne. Elle ouvre l'accès à tes données d'entraînement.
+   - Sans réseau, tout reste sur l'appareil. L'envoi repart tout seul au retour d'internet.
+
+5. PASSER DE LA VERSION CLAUDE À CELLE-CI
+   - Réglages, Exporter dans la première. Réglages, Importer dans la seconde.
