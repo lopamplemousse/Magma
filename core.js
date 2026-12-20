@@ -36,7 +36,7 @@ function fusion(loin) { // import d'une sauvegarde : le plus récent gagne, él�
 }
 
 /* ---------- programmes ---------- */
-const NIV = ['', 'Débutant', 'Confirmé', 'Avancé'], DISC = Object.fromEntries(Object.entries(SPORTS).map(([k, v]) => [k, v.n]));
+const NIV = ['', 'Débutant', 'Confirmé', 'Avancé'], DISC = Object.fromEntries(Object.entries(SPORTS).map(([k, v]) => [k, v.n])); DISC.autre = 'Autre sport';
 const PERSOP = { id: 'perso', disc: 'mix', n: 'Avant le jour', by: 'Magma', own: 1, lvl: 2, days: 11, weeks: 16, goal: 'Muscu et course', d: 'Six séances de muscu le matin et cinq cardios le soir, sur seize semaines. Perdre du gras, garder le muscle, remonter la force. Les charges se règlent sur tes perfs.' };
 const CAT = [PERSOP, ...MUSCU, ...COURSE, ...CROSS, ...MIX], CATI = Object.fromEntries(CAT.map(p => [p.id, p]));
 const mesProgs = () => tous('prog').map(p => ({ ...p, disc: 'muscu', by: 'Toi', mien: 1, days: p.ses.length, weeks: p.weeks || 8, goal: p.goal || 'Personnel', lvl: p.lvl || 2, d: p.d || '', wk: () => p.ses }));
@@ -78,18 +78,53 @@ function seancePerso(w, i) { // i : 0 à 6 muscu J1..J7, 10 à 14 cardio
   const d = i + 1, s = PERSO.ses[d], k = s.wk[w - 1];
   return { n: s.n, sub: s.sub, disc: 'muscu', coach: k.c, q: PERSO.q[w - 1][i], ex: k.ex.map(e => ({ ...e, rir: e.r, r: e.t, c: NOMC[sansAccent(e.n)], max: e.ty === 'R' && e.s === 1 ? 1 : 0, restTxt: e.rest, rest: repos(e.rest) })) };
 }
-function seance(p, w, i) { if (p.id === 'perso') return seancePerso(w, i); const s = p.wk(w)[i]; return s && { ...s, disc: s.et ? 'course' : p.disc }; }
+function seance(p, w, i) { if (p.id === 'perso') return seancePerso(w, i); const s = p.wk((w - 1) % p.weeks + 1)[i]; return s && { ...s, disc: s.et ? 'course' : p.disc }; }
 const runs = () => tous('run').filter(r => prog(r.prog));
+/* ---------- pauses, reports, séances manquées ---------- */
+const pauses = id => tous('pause').filter(p => !p.run || p.run === id).sort((a, b) => a.a < b.a ? -1 : 1), semP = p => Math.ceil((ecart(p.a, p.b) + 1) / 7);
+const glisse = (id, d) => { for (const p of pauses(id)) if (d >= p.a) { if (!p.b) return null; d = plus(d, 7 * semP(p)); } return d; }; // une pause décale tout par semaines entières
+const enPause = (id, d = auj()) => pauses(id).find(p => d >= p.a && (!p.b || d <= p.b));
+const version = (r, w) => (r.v || []).reduce((a, x) => x.w <= w ? x : a, r), semaines_ = r => r.sem || prog(r.prog).weeks;
+const actifs = () => runs().filter(r => (!r.fin || r.fin >= auj()) && occurrences().some(e => e.run === r.id && !e.log && e.date >= auj()) || enPause(r.id) && !r.fin);
+const semaineRun = r => { const e = occurrences().filter(e => e.run === r.id && !e.seul), x = e.find(e => e.date >= auj() && !e.log) || e.at(-1); return x?.w || 1; };
+const manques = () => tous('rate').filter(x => ecart(x.date, auj()) < 8 && x.date <= auj());
+const forme = d => manques().filter(x => !d || x.disc === d || x.m === 'malade').reduce((a, x) => Math.min(a, { malade: .9, fatigue: .95 }[x.m] || 1), 1);
 function occurrences() {
   if (cacheOcc) return cacheOcc; const out = [], fait = {}; logs().forEach(l => l.ev && (fait[l.ev] = l));
-  for (const r of runs()) { const p = prog(r.prog), fin = r.fin || '9999', N = p.weeks;
-    for (let w = 1; w <= N; w++) { const L = p.id === 'perso' ? [0,1,2,3,4,6,10,11,12,13,14] : r.days.map((_, i) => i);
-      for (const i of L) { const key = `${r.id}.${w}.${i}`, ov = get('ov-' + key), off = p.id === 'perso' ? (i >= 10 ? i - 10 : i) : r.days[i], h = ov?.h || (p.id === 'perso' ? (i >= 10 ? r.hs?.[1] || '18:00' : r.hs?.[0] || '06:00') : r.hs?.[i] || ''), l = fait[key];
-        const date = l ? l.date : ov?.date || plus(r.start, (w - 1) * 7 + off); if (!l && (date > fin || ov?.x)) continue;
-        out.push({ key, date, h, run: r.id, prog: p.id, pn: p.n, w, i, mx: r.mins?.[i], log: l }); } } }
-  for (const e of tous('ev')) { const l = fait[e.id]; out.push({ key: e.id, ...e, date: l ? l.date : e.date, log: l, libre: 1 }); }
+  for (const r of runs()) { const p = prog(r.prog), fin = r.fin || '9999', N = semaines_(r), P = p.id === 'perso';
+    for (let w = 1; w <= N; w++) { const v = version(r, w), L = P ? [0,1,2,3,4,6,10,11,12,13,14] : v.days.map((_, i) => i);
+      for (const i of L) { const key = `${r.id}.${w}.${i}`, ov = get('ov-' + key), off = P ? (i >= 10 ? i - 10 : i) : v.days[i], h = ov?.h || (P ? (i >= 10 ? v.hs?.[1] || '18:00' : v.hs?.[0] || '06:00') : v.hs?.[i] || ''), l = fait[key];
+        const g = l ? null : glisse(r.id, plus(r.start, (w - 1) * 7 + off)), date = l ? l.date : ov?.date || g; if (!l && (!date || date > fin || ov?.x)) continue;
+        out.push({ key, date, h, run: r.id, prog: p.id, pn: p.n, w, i, mx: ov?.mx || v.mins?.[i], log: l, fixe: ov?.date ? 1 : 0, ry: r.ry }); } } }
+  for (const e of tous('ev')) { if (e.rep) { for (let n = 0; n < 40; n++) { const key = e.id + '~' + n, l = fait[key], ov = get('ov-' + key), d = plus(e.date, n * 7); if (!l && (ov?.x || d > (e.jusqu || '9999'))) continue; out.push({ ...e, key, ev0: e.id, date: l ? l.date : ov?.date || d, h: ov?.h || e.h, log: l, libre: 1, n: e.n }); } continue; }
+    const l = fait[e.id]; out.push({ key: e.id, ...e, date: l ? l.date : e.date, log: l, libre: 1 }); }
   const vus = new Set(out.map(e => e.key)); for (const l of logs()) if (!l.ev || !vus.has(l.ev)) out.push({ key: l.id, date: l.date, h: '', log: l, seul: 1 });
-  return cacheOcc = out.map(e => Object.assign(e, titre(e))).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.h || '99') < (b.h || '99') ? -1 : 1);
+  out.forEach(e => Object.assign(e, titre(e))); if (dispo().ops?.on) parOps(out);
+  return cacheOcc = out.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.h || '99') < (b.h || '99') ? -1 : 1);
+}
+
+/* ---------- temps libre : créneaux, heures refusées, rythme ops ---------- */
+const enMin = h => { const [a, b] = h.split(':').map(Number); return a * 60 + b; }, enH = m => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+const moment = h => !h ? '' : h < '11:00' ? 'm' : h < '16:00' ? 'd' : 's';
+const opsLe = (D, d) => D.ops?.on && d >= D.ops.a && (!D.ops.b || d <= D.ops.b) ? D.ops : null;
+function libres(o, d) { // rythme ops : tout ce qui n'est pas occupé devient un créneau
+  const N = o.J.length, k = ((ecart(o.j0, d) % N) + N) % N, M = new Array(1441).fill(''), pose = (a, b, t) => { for (let m = Math.max(0, a); m < Math.min(1440, b); m++) M[m] = t; };
+  if (!o.J.flat().some(b => b.t === 'sommeil')) { pose(0, 360, 'sommeil'); pose(1380, 1440, 'sommeil'); }
+  for (const b of o.J[(k + N - 1) % N]) if (b.b <= b.a) pose(0, enMin(b.b), b.t); for (const b of o.J[k]) pose(enMin(b.a), b.b <= b.a ? 1440 : enMin(b.b), b.t);
+  const nuit = M.slice(0, 300).filter(x => x === 'quart').length >= 90, S = []; M[1440] = 'fin'; let i = 0; while (i < 1440) { if (M[i]) { i++; continue; } let j = i; while (!M[j]) j++; const av = M[i - 1], a = Math.ceil((i + ({ repas: 60, sommeil: 30 }[av] ?? (i ? 15 : 360))) / 5) * 5, fin = j - 15;
+    if (fin - a >= 30 && !(M[j] === 'sommeil' && j - i < 120)) { S.push({ h: enH(a), min: Math.min(90, fin - a), l: o.l, nuit }); if (fin - a > 240) S.push({ h: enH(Math.floor((fin - 90) / 5) * 5), min: 90, l: o.l, nuit }); } i = j; }
+  return S;
+}
+function slotsDe(d, D = dispo()) {
+  const o = opsLe(D, d); if (o) return libres(o, d); const R = (D.refus || []).filter(r => !r.j?.length || r.j.includes(dow(d)));
+  return D.slots[dow(d)].flatMap(s => { let L = [[enMin(s.h), enMin(s.h) + s.min]]; for (const r of R) { const Z = r.b > r.a ? [[enMin(r.a), enMin(r.b)]] : [[enMin(r.a), 1440], [0, enMin(r.b)]]; for (const [a, b] of Z) L = L.flatMap(([x, y]) => b <= x || a >= y ? [[x, y]] : [[x, a], [b, y]].filter(([p, q]) => q - p > 0)); } const g = L.sort((a, b) => b[1] - b[0] - a[1] + a[0])[0]; return g && g[1] - g[0] >= 20 ? [{ ...s, h: enH(g[0]), min: g[1] - g[0] }] : []; });
+}
+const memoT = new Map(), traitsDe = e => { if (e.prog === 'perso' || !e.prog) return { l: ['salle', 'dehors', 'maison'], min: 55 }; const p = prog(e.prog), k = e.prog + e.i + (p.mien ? B.it[e.prog].u : ''); if (!memoT.has(k)) memoT.set(k, traits(p, e.i)); return memoT.get(k); };
+function parOps(out) { // replace chaque séance à venir dans les trous du rythme, semaine par semaine
+  const D = dispo(), au = auj(), G = {}; out.filter(e => e.run && !e.log && !e.fixe && e.date >= au && opsLe(D, e.date)).forEach(e => (G[lundi(e.date)] ||= []).push(e));
+  for (const [l, E] of Object.entries(G)) { const S = [], plein = {}; for (let n = 0; n < 7; n++) { const d = plus(l, n); if (d < au || get('off-' + d) || !opsLe(D, d)) continue; const pris = out.filter(x => x.date === d && !E.includes(x) && (x.libre || x.fixe || x.log) && x.disc !== 'note'); plein[d] = pris.length; slotsDe(d, D).forEach(s => pris.some(x => x.h && Math.abs(enMin(x.h) - enMin(s.h)) < 75) || S.push({ ...s, d })); }
+    E.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.i - b.i).forEach(e => { const t = traitsDe(e), pf = D.pref?.[e.disc]; let m = null, mc = 1e9; for (const s of S) if (!s.pris) { const c = Math.abs(ecart(e.date, s.d)) * 4 + (t.l.some(x => s.l.includes(x)) ? 0 : 300) + Math.max(0, t.min - s.min) * .3 + (plein[s.d] || 0) * (D.deux ? 7 : 60) + (s.nuit && (t.dur || t.leg) ? 8 : 0) + (pf && pf !== moment(s.h) ? 9 : 0); if (c < mc) { mc = c; m = s; } }
+      if (m) { m.pris = 1; plein[m.d] = (plein[m.d] || 0) + 1; Object.assign(e, { date: m.d, h: m.h, mx: Math.min(m.min, D.max || 999), nuit: m.nuit, dansOps: 1 }); } else Object.assign(e, { h: '', serre: 1 }); }); }
 }
 const cacheT = new Map();
 function titre(e) {
@@ -99,6 +134,7 @@ function titre(e) {
 }
 function seanceDe(e) { // séance complète d'un événement du calendrier
   let s; if (e.libre) s = e.ref?.wod ? { n: wod(e.ref.wod)?.n, disc: 'cross', wod: e.ref.wod } : e.ref?.prog ? seance(prog(e.ref.prog), e.ref.w, e.ref.i) : { n: e.n, disc: e.disc, vide: 1 }; else s = seance(prog(e.prog), e.w, e.i);
+  if (e.ry && s.ex?.length) s = { ...s, ex: s.ex.map((x, j) => x.ty === 'R' || x.p || x.max ? x : { ...x, s: e.ry < 0 ? Math.max(2, x.s - 1) : j < 2 ? x.s + 1 : x.s }) }; else if (e.ry < 0 && s.et) s = tenir(s, Math.round(duree(s) * .75));
   return tenir(s, e.mx || (e.prog === 'perso' ? 0 : get('set-dispo')?.max));
 }
 const LIEUX = { salle: 'Salle', maison: 'Chambre', dehors: 'Dehors' };
@@ -108,26 +144,26 @@ const dispo = () => get('set-dispo', DISPO0);
 function traits(p, i) { const s = p.wk(2)[i], leg = (s.ex || []).some(e => /^(sq|fsq|psq|dl|sdl|press|hack|rdl)$/.test(e.c)) && (EXOS[s.ex[0].c]?.[4] === 'Jambes' || EXOS[s.ex[0].c]?.[4] === 'Ischios' || /^(dl|sdl)$/.test(s.ex[0].c)); return { leg, dur: !!s.dur || (s.wod && p.lvl > 1), min: duree(s), run: !!s.et, l: lieux(p, s) }; }
 /* Place toutes les séances d'une semaine type dans les créneaux libres : lieu, durée, jambes et séances dures espacées */
 function placer(progs, start, D = dispo(), pris = []) {
-  const S0 = []; for (let o = 0; o < 7; o++) D.slots[(dow(start) + o) % 7].forEach(s => S0.push({ o, ...s })); const T = progs.map(p => Array.from({ length: p.days }, (_, i) => traits(p, i))), tot = T.flat().length; let best = null;
+  const S0 = []; for (let o = 0; o < 7; o++) slotsDe(plus(start, o), D).forEach(s => S0.push({ o, ...s, mo: moment(s.h) })); const PF = progs.map(p => D.pref?.[p.disc]); const T = progs.map(p => Array.from({ length: p.days }, (_, i) => traits(p, i))), tot = T.flat().length; let best = null;
   if (tot > S0.length) return { manque: tot - S0.length, total: tot, libres: S0.length };
   const essai = ids => { let c = 0, k = 0; const jr = Array.from({ length: 7 }, () => []), res = progs.map((p, q) => { const a = ids.slice(k, k += p.days).sort((x, y) => S0[x].o - S0[y].o || (S0[x].h < S0[y].h ? -1 : 1)), O = a.map(x => S0[x].o);
-        a.forEach((x, i) => { const t = T[q][i], s = S0[x]; if (!t.l.some(z => s.l.includes(z))) c += 1000; else if (!s.l.includes(t.l[0])) c += 3; const lim = Math.min(s.min, D.max || 999), d = t.min - lim; if (d > 5) c += d * (t.run ? .8 : .45); jr[s.o].push({ ...t, q }); });
+        a.forEach((x, i) => { const t = T[q][i], s = S0[x]; if (!t.l.some(z => s.l.includes(z))) c += 1000; else if (!s.l.includes(t.l[0])) c += 3; const lim = Math.min(s.min, D.max || 999), d = t.min - lim; if (d > 5) c += d * (t.run ? .8 : .45); if (PF[q] && PF[q] !== s.mo) c += 9; if (s.nuit && (t.dur || t.leg)) c += 8; jr[s.o].push({ ...t, q }); });
         for (let i = 0; i < O.length; i++) { const g = i + 1 < O.length ? O[i + 1] - O[i] : O[0] + 7 - O[i]; c += Math.abs(g - 7 / O.length) * 2.2; if (g === 0) c += 60; } return a; });
       jr.forEach((l, o) => { const n = jr[(o + 1) % 7], leg = l.some(x => x.leg), dur = l.some(x => x.dur); if (l.length > 1) c += D.deux ? 7 : 400; if (l.length > 2) c += 60; if (leg && n.some(x => x.leg)) c += 12; if (leg && n.some(x => x.dur && x.run)) c += 9; if (dur && n.some(x => x.leg)) c += 8; if (dur && n.some(x => x.dur)) c += 6; if (leg && l.some(x => x.dur && x.run)) c += 10; });
-      pris.forEach(o => jr[o].length && (c += D.deux ? 7 : 400)); if (jr.every(l => l.length)) c += 15; return { c, res }; };
+      pris.forEach(o => jr[o].length && (c += D.deux ? 7 : 30)); if (jr.every(l => l.length)) c += 15; return { c, res }; };
   const idx = S0.map((_, i) => i); for (let t = 0; t < 7000; t++) { for (let i = idx.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [idx[i], idx[j]] = [idx[j], idx[i]]; } const e = essai(idx.slice()); if (!best || e.c < best.c) best = e; }
   return { cout: best.c, conflit: best.c >= 400, runs: progs.map((p, q) => ({ prog: p.id, start, days: best.res[q].map(x => S0[x].o), hs: best.res[q].map(x => S0[x].h), lx: best.res[q].map((x, i) => T[q][i].l.find(z => S0[x].l.includes(z)) || S0[x].l[0]), mins: best.res[q].map(x => Math.min(S0[x].min, D.max || 999)), min0: T[q].map(t => t.min) })) };
 }
 /* Jour indisponible : cherche un autre créneau libre dans les six jours qui suivent ou précèdent */
-function deplacer(date) {
+function deplacer(date, seul) {
   const D = dispo(), occ = occurrences(), mouv = [], pris = new Set(occ.filter(e => e.date !== date).map(e => e.date + (e.h || '')));
-  for (const e of occ.filter(e => e.date === date && !e.log && !e.seul)) { const p = e.prog && prog(e.prog), lx = p && p.id !== 'perso' ? lieux(p, seance(p, e.w, e.i)) : ['salle', 'dehors', 'maison']; let to = null;
+  for (const e of occ.filter(e => e.date === date && !e.log && !e.seul && e.disc !== 'note' && (!seul || e.key === seul))) { const p = e.prog && prog(e.prog), lx = p && p.id !== 'perso' ? lieux(p, seance(p, e.w, e.i)) : ['salle', 'dehors', 'maison']; let to = null;
     for (const n of [1, -1, 2, -2, 3, -3, 4]) { const d = plus(date, n); if (d < auj() || get('off-' + d) || to) continue; const busy = occ.filter(x => x.date === d && !x.seul).length; if (busy && !D.deux && e.prog !== 'perso') continue;
-      const s = D.slots[dow(d)].find(s => !pris.has(d + s.h) && s.l.some(l => lx.includes(l))); if (s && busy < 2) { to = { d, h: s.h }; pris.add(d + s.h); } }
+      const s = slotsDe(d, D).find(s => !pris.has(d + s.h) && s.l.some(l => lx.includes(l))); if (s && busy < 2) { to = { d, h: s.h }; pris.add(d + s.h); } }
     mouv.push({ e, to }); }
   return mouv;
 }
-function appliquer(e, o) { if (e.libre) { const { id, ...d } = tous('ev').find(x => x.id === e.key); o.x ? del(id) : put(id, 'ev', { ...d, ...o }); } else put('ov-' + e.key, 'ov', { ...get('ov-' + e.key, {}), ...o }); }
+function appliquer(e, o) { if (e.libre && !e.ev0) { const { id, ...d } = tous('ev').find(x => x.id === e.key); o.x ? del(id) : put(id, 'ev', { ...d, ...o }); } else put('ov-' + e.key, 'ov', { ...get('ov-' + e.key, {}), ...o }); }
 
 /* ---------- charges conseillées ---------- */
 function rec(ref) { const p = profil(); return p[ref] || (ref === 'dead' && p.squat ? p.squat * 1.15 : ref === 'press' && p.bench ? p.bench * .6 : ref === 'tirage' && p.bench ? p.bench * .95 : null); }
@@ -142,12 +178,16 @@ function coef(run, k, w) { // forme : chaque séance corrige le plan de la suiva
     const [lo, hi] = l.w === 1 ? (e.ty === 'K' ? [.85, 1.15] : [.5, 1.8]) : l.w === 2 ? [.85, 1.15] : e.new ? [.65, 1.5] : [.92, 1.06]; a *= med(lo, hi, Math.abs(r - 1) <= .015 ? 1 : r); }
   return a;
 }
-function conseil(e, ctx = {}) { // renvoie { kg: [par série] , reps, txt }
+function conseil(e, ctx = {}) { // renvoie { kg: [par série] , reps, txt }, corrigé par la forme du moment
+  const c = conseil0(e, ctx); if (!c.kg) return c; const d = hist(e.n).pop()?.date || (ctx.run && logs().at(-1)?.date), j = d ? ecart(d, auj()) : 0, a = j > 28 ? .88 : j > 13 ? .94 : 1, f = Math.min(a, forme('muscu')); if (f === 1) return c;
+  const inc = e.inc || EXOS[e.c]?.[3] || 2.5; return { kg: c.kg.map(k => Math.max(inc, pas(k * f, inc))), txt: a <= f ? `Reprise après ${j} jours : un peu plus léger` : 'Allégé cette semaine, le temps de récupérer' };
+}
+function conseil0(e, ctx = {}) {
   const X = EXOS[e.c] || EXOS[NOMC[sansAccent(e.n)]], inc = e.inc || X?.[3] || 2.5, S_ = kg => ({ kg: Array(e.s).fill(kg) });
   if (e.ty === 'R') { const t = e.max ? e.t : Math.max(1, Math.round(e.t * (ctx.run ? coef(ctx.run, e.k, ctx.w) : 1))); return { tot: t, txt: e.max ? 'Une série, autant que possible' : t + ' au total, en petites séries' }; }
   if (e.f) { const R = rec(e.ref); if (!R) return { txt: 'Renseigne tes records dans le profil' }; const a = ctx.run ? coef(ctx.run, e.k, ctx.w) : 1, kg = pas(R * e.f * a / (e.ty === 'T' ? 1 : 1 + (e.t + e.rir) / 30), inc); return { ...S_(kg), txt: Math.abs(a - 1) > .012 ? (a > 1 ? 'Ajusté vers le haut selon tes dernières séances' : 'Allégé selon tes dernières séances') : '' }; }
   if (X && !X[1]) { const h = hist(e.n).pop(); return { txt: h ? 'La dernière fois : ' + h.sets.map(s => s[1]).join(', ') : '' }; }
-  if (e.p) { const R = rec(X?.[1]); if (!R) return { txt: 'Renseigne ton record pour voir les charges' }; return { kg: e.p.map(([p]) => pas(R * (e.abs ? 1 : .9) * p + (e.plus || 0), inc)), txt: '' }; }
+  if (e.p) { const ref = X?.[1], cr = { bench: 'bp', squat: 'sq', dead: 'dl', press: 'ohp' }[ref], R = Math.max(rec(ref) || 0, ...(EXOS[cr] ? hist(EXOS[cr][0]).filter(h => ecart(h.date, auj()) < 90).map(h => max1(h) * .98) : [])) || null; if (!R) return { txt: 'Renseigne ton record pour voir les charges' }; return { kg: e.p.map(([p]) => pas(R * (e.abs ? 1 : .9) * p + (e.plus || 0), inc)), txt: '' }; }
   const H0 = hist(e.n), H1 = H0.filter(h => (h.rv ?? 2) < 4), H = H1.length ? H1 : H0, L = H[H.length - 1], top = e.r2 || e.r; // une semaine allégée ne compte pas comme référence
   if (L && L.sets.some(s => s[0])) { const kg = L.sets[L.sets.length - 1][0] || L.sets[0][0], rs = L.sets.map(s => s[1]), memes = Math.abs((L.r2 || L.r || L.t || top) - top) < 3; let v;
     if (e.rir >= 4) v = [kg * .88, 'Semaine allégée']; else if (!memes) v = [max1(L) * .97 / (1 + (top + (e.rir ?? 2)) / 30), 'Calculé depuis ta dernière perf'];
@@ -159,7 +199,7 @@ function conseil(e, ctx = {}) { // renvoie { kg: [par série] , reps, txt }
   return { ...S_(Math.max(inc, pas(R * X[2] * .9 / (1 + (top + (e.rir ?? 2)) / 30), inc))), txt: 'Estimation de départ, ajuste si besoin' };
 }
 const vma = () => profil().vma || 12, vit = z => ZONES[z].p ? vma() * ZONES[z].p : 5.5, allure = v => v ? hms(3600 / v) + '/km' : '';
-function cardio(c, ctx) { const a = ctx.run ? coef(ctx.run, 'c' + c.d, ctx.w) : 1; return c.u === 'niveau' ? Math.max(1, Math.round(c.v * (profil().niv || 5) / 5 * a)) : Math.round(c.v * (profil().vma || 15) / 15 * a * 10) / 10; }
+function cardio(c, ctx) { const a = (ctx.run ? coef(ctx.run, 'c' + c.d, ctx.w) : 1) * forme('course'); return c.u === 'niveau' ? Math.max(1, Math.round(c.v * (profil().niv || 5) / 5 * a)) : Math.round(c.v * (profil().vma || 15) / 15 * a * 10) / 10; }
 const sch = e => e.ty === 'R' ? (e.max ? '1 série max' : e.t + ' au total') : e.p ? [...new Set(e.p.map(x => x[1] + (x[2] ? '+' : '')))].length === 1 ? e.s + ' × ' + e.p[0][1] + (e.p[e.s - 1][2] ? ', la dernière au max' : '') : e.p.map(x => x[1] + (x[2] ? '+' : '')).join(', ') : e.s + ' × ' + (e.max ? 'max' : e.r + (e.r2 ? ' à ' + e.r2 : '') + (e.sec ? ' s' : '')) + (e.amrap ? ', la dernière au max' : '');
 
 /* Lecture d'un programme collé ou tapé à la main */
@@ -173,3 +213,12 @@ function lireTexte(t) {
   return ses.filter(s => s.ex.length);
 }
 const versTexte = ses => ses.map(s => s.n + '\n' + s.ex.map(e => `${e.n} ${e.s}x${e.max ? 'max' : e.r + (e.r2 ? '-' + e.r2 : '') + (e.sec ? 's' : '')} ${e.rest}s`).join('\n')).join('\n\n');
+
+/* ---------- plusieurs programmes ensemble ---------- */
+const jourPerso = () => actifs().some(r => r.prog === 'perso');
+function reserves(start) { const out = new Set(); for (const e of occurrences()) { const o = ecart(start, e.date); if (o >= 0 && o < 7 && (e.prog === 'perso' || e.libre && e.disc !== 'note') && !e.log) out.add(o); } return [...out]; }
+function majRun(id, res, start, w) { // nouveaux jours à partir de la semaine w, sans toucher au passé
+  const r = get(id), L = res.days.map((o, i) => ({ o: ((dow(start) + o) % 7 - dow(r.start) + 7) % 7, h: res.hs[i], m: res.mins[i] })).sort((a, b) => a.o - b.o || (a.h < b.h ? -1 : 1)), v = { w, days: L.map(x => x.o), hs: L.map(x => x.h), mins: L.map(x => x.m) };
+  put(id, 'run', { ...r, v: [...(r.v || []).filter(x => x.w < w), v] });
+}
+const semaineAu = (r, d) => { let w = 1; while (w < semaines_(r) && (glisse(r.id, plus(r.start, (w - 1) * 7)) || '9999') < d) w++; return w; };
