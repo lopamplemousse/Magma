@@ -1,5 +1,20 @@
-// Garde l'application sur l'appareil : elle s'ouvre sans réseau. Augmenter V à chaque nouvelle version.
-const V = 'magma-9', F = ['./', 'index.html', 'compte.js', 'sports.js', 'data-perso.js', 'data-muscu.js', 'data-course.js', 'data-cross.js', 'materiel.js', 'data-plus.js', 'corps.js', 'dessins.js', 'machines.js', 'recup.js', 'sync.js', 'fiches.js', 'core.js', 'chrono.js', 'ui.js', 'manifest.json', 'icone-180.png', 'icone-192.png', 'icone-512.png', 'figtree-latin-wght-normal.woff2', 'figtree-latin-ext-wght-normal.woff2'];
-self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => Promise.all(F.map(u => c.add(new Request(u, { cache: 'reload' })).catch(e => { if (!/woff2|png/.test(u)) throw e; })))).then(() => self.skipWaiting())));
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
-self.addEventListener('fetch', e => { const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return; e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request).catch(() => caches.match('index.html')))); });
+// Garde l'application sur l'appareil : elle s'ouvre sans réseau. Augmenter V à chaque nouvelle version, ici et dans maj.js.
+const V = 'magma-10', F = ['./', 'index.html', 'compte.js', 'sports.js', 'data-perso.js', 'data-muscu.js', 'data-course.js', 'data-cross.js', 'materiel.js', 'data-mouv.js', 'data-plus.js', 'data-wods.js', 'data-seances.js', 'data-prog.js', 'corps.js', 'dessins.js', 'machines.js', 'recup.js', 'sync.js', 'fiches.js', 'mouv-dessins.js', 'core.js', 'chrono.js', 'installer.js', 'montre.js', 'ui.js', 'accueil.js', 'pip.js', 'maj.js', 'manifest.json', 'icone-180.png', 'icone-192.png', 'icone-512.png', 'vue-tel.webp', 'vue-ordi.webp', 'figtree-latin-wght-normal.woff2', 'figtree-latin-ext-wght-normal.woff2'];
+// Chaque fichier est demandé avec le numéro de version : jamais un mélange d'ancien et de nouveau.
+const prendre = async (c, u) => { const r = await fetch(u + (u.includes('?') ? '&' : '?') + 'v=' + V, { cache: 'reload' }); if (!r.ok) throw Error(u); await c.put(u, r); };
+self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => Promise.all(F.map(u => prendre(c, u).catch(x => { if (!/woff2|png|webp/.test(u)) throw x; })))).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  const k = (await caches.keys()).filter(x => /^magma-\d+$/.test(x) && x !== V), vieux = k.some(x => +x.slice(6) < 10); await Promise.all(k.map(x => caches.delete(x))); await self.clients.claim();
+  // les versions 1 à 9 ne savaient pas se recharger seules : on le fait pour elles, une fois
+  if (vieux) for (const c of await self.clients.matchAll({ type: 'window' })) c.navigate(c.url).catch(() => {}); // sans attendre : sinon la page et ce script s'attendraient l'un l'autre
+})()));
+self.addEventListener('fetch', e => { const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || u.searchParams.has('v')) return; e.respondWith(caches.open(V).then(c => c.match(e.request, { ignoreSearch: true })).then(r => r || fetch(e.request).catch(() => caches.match('index.html')))); });
+
+/* ---------- notifications : tout se passe sur l'appareil, rien n'est envoyé ---------- */
+let plan = 0; const vus = new Set();
+const montre = async m => { if (vus.has(m.id)) return; vus.add(m.id); if (vus.size > 200) vus.delete(vus.values().next().value); try { await self.registration.showNotification(m.t, { body: m.b || '', tag: m.tag || 'magma', renotify: true, icon: 'icone-192.png', badge: 'icone-192.png', vibrate: [200, 80, 200], data: { u: m.u || '' } }); } catch {} };
+self.addEventListener('message', e => { const m = e.data || {};
+  if (m.q === 'montre') e.waitUntil(montre(m));
+  if (m.q === 'annule') plan++;
+  if (m.q === 'plan') { const moi = ++plan; e.waitUntil((async () => { for (const x of m.l) { await new Promise(r => setTimeout(r, Math.max(0, x.at - Date.now()))); if (moi !== plan) return; await montre(x); } })()); } });
+self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(l => l[0] ? l[0].focus() : self.clients.openWindow('./index.html'))); });

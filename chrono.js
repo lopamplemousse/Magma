@@ -10,7 +10,7 @@ const FOND = { e:'#b8321f', r:'#1b1426', p:'#4a3a8c', c:'#1c63c9', x:'#a35c00', 
 const T = { o: LS.get(K('t'), null), der: null, ouvert: false,
   ms() { const o = this.o; return o.acc + (o.t0 ? Date.now() - o.t0 : 0); },
   /* seg : [{ n, d (secondes, 0 = libre), k: couleur, sub }] */
-  lancer(o, plein = true) { this.o = { acc: 0, t0: Date.now(), tours: 0, ...o }; this.der = null; this.fin = 0; son(660, .05, .01); eveil(true); this.sauve(); if (plein) this.ouvrir(); this.dessine(); },
+  lancer(o, plein = true) { this.o = { acc: 0, t0: Date.now(), k0: Date.now(), tours: 0, ...o }; this.der = null; this.fin = 0; son(660, .05, .01); eveil(true); this.sauve(); if (plein) this.ouvrir(); this.dessine(); },
   sauve() { LS.set(K('t'), this.o); },
   pos() { let s = this.ms() / 1000, i = 0; const g = this.o.seg; while (i < g.length && g[i].d && s >= g[i].d) { s -= g[i].d; i++; } return i >= g.length ? { fini: 1, i: g.length - 1 } : { i, s, seg: g[i], reste: g[i].d ? g[i].d - s : null }; },
   pause() { const o = this.o; if (o.t0) { o.acc = this.ms(); o.t0 = 0; eveil(false); } else { o.t0 = Date.now(); son(660, .05, .01); eveil(true); } this.sauve(); this.dessine(); },
@@ -22,8 +22,8 @@ const T = { o: LS.get(K('t'), null), der: null, ouvert: false,
   tic() {
     if (!this.o) return; const o = this.o; if (!o.t0 && !o.fini) return; const p = o.fini ? { fini: 1 } : this.pos(), k = p.fini ? 'fin' : p.i + ':' + (p.reste != null ? Math.ceil(p.reste) : Math.floor(p.s)); if (k === this.der) return;
     const av = this.der; this.der = k;
-    if (p.fini) { if (!o.fini) { o.fini = 1; o.tfin = o.seg.reduce((a, x) => a + x.d, 0) * 1000; o.acc = o.tfin; o.t0 = 0; this.sauve(); [0, 180, 360].forEach(t => setTimeout(() => son(1040, .25), t)); try { navigator.vibrate?.([200, 80, 200]); } catch {} if (o.mode === 'repos') { setTimeout(() => { if (this.o === o) this.stop(); }, 1500); } } }
-    else { if (p.seg.air != null) { if (av && +av.split(':')[0] !== p.i) son(p.seg.n === 'Inspire' ? 392 : p.seg.n === 'Souffle' ? 294 : 330, .25, .05); } else if (p.reste != null && p.reste <= 3 && p.reste > .05) son(700, .1); if (p.seg.air == null && av && +av.split(':')[0] !== p.i) { son(p.seg.k === 'r' ? 520 : 1040, .35); try { navigator.vibrate?.(120); } catch {} } }
+    if (p.fini) { if (!o.fini) { const tard = this.ms() / 1000 - o.seg.reduce((a, x) => a + x.d, 0); surPassage(o, o.seg.length - 1, this.ouvert, tard); o.fini = 1; o.tfin = o.seg.reduce((a, x) => a + x.d, 0) * 1000; o.acc = o.tfin; o.t0 = 0; this.sauve(); [0, 180, 360].forEach(t => setTimeout(() => son(1040, .25), t)); try { navigator.vibrate?.([200, 80, 200]); } catch {} if (o.mode === 'repos') { setTimeout(() => { if (this.o === o) this.stop(); }, 1500); } } }
+    else { if (p.seg.air != null) { if (av && +av.split(':')[0] !== p.i) son(p.seg.n === 'Inspire' ? 392 : p.seg.n === 'Souffle' ? 294 : 330, .25, .05); } else if (p.reste != null && p.reste <= 3 && p.reste > .05) son(700, .1); if (av && +av.split(':')[0] < p.i) surPassage(o, p.i - 1, this.ouvert, p.s); if (p.seg.air == null && av && +av.split(':')[0] !== p.i) { son(p.seg.k === 'r' ? 520 : 1040, .35); try { navigator.vibrate?.(120); } catch {} } }
     this.dessine();
   },
   dessine() {
