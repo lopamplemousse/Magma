@@ -22,8 +22,9 @@ const B = { it: LS.get(K('it'), {}), ok: true, ecoute: [] };
 let cacheOcc = null, cacheLog = null;
 const change = () => { cacheOcc = cacheLog = cachePf = null; B.ecoute.forEach(f => f()); };
 function garder() { B.ok = LS.set(K('it'), B.it); }
-function put(id, k, d) { const o = B.it[id]; B.it[id] = { k, d, u: Math.max(Date.now(), (o?.u || 0) + 1) }; garder(); change(); }
-function del(id) { const o = B.it[id]; if (!o) return; B.it[id] = { k: o.k, d: null, x: 1, u: Math.max(Date.now(), o.u + 1) }; garder(); change(); }
+function put(id, k, d) { const o = B.it[id]; B.it[id] = { k, d, u: Math.max(Date.now(), (o?.u || 0) + 1) }; garder(); change(); bouge(); }
+function del(id) { const o = B.it[id]; if (!o) return; B.it[id] = { k: o.k, d: null, x: 1, u: Math.max(Date.now(), o.u + 1) }; garder(); change(); bouge(); }
+const bouge = () => { if (typeof Sync !== 'undefined') Sync.bientot(); };
 const get = (id, d) => { const o = B.it[id]; return o && !o.x ? o.d : d; };
 const tous = k => Object.entries(B.it).filter(([, o]) => o.k === k && !o.x).map(([id, o]) => ({ id, ...o.d }));
 /* un élément par champ : deux appareils qui modifient des champs différents ne s'écrasent pas */
@@ -38,7 +39,7 @@ function fusion(loin) { // import d'une sauvegarde : le plus récent gagne, él�
 /* ---------- programmes ---------- */
 const NIV = ['', 'Débutant', 'Confirmé', 'Avancé'], DISC = Object.fromEntries(Object.entries(SPORTS).map(([k, v]) => [k, v.n])); DISC.autre = 'Autre sport';
 const PERSOP = { id: 'perso', disc: 'mix', n: 'Avant le jour', by: 'Magma', own: 1, lvl: 2, days: 11, weeks: 16, goal: 'Muscu et course', d: 'Six séances de muscu le matin et cinq cardios le soir, sur seize semaines. Perdre du gras, garder le muscle, remonter la force. Les charges se règlent sur tes perfs.' };
-const CAT = [PERSOP, ...MUSCU, ...COURSE, ...CROSS, ...MIX], CATI = Object.fromEntries(CAT.map(p => [p.id, p]));
+const CAT = [PERSOP, ...MUSCU, ...COURSE, ...CROSS, ...PLUS, ...MIX], CATI = Object.fromEntries(CAT.map(p => [p.id, p]));
 const mesProgs = () => tous('prog').map(p => ({ ...p, disc: 'muscu', by: 'Toi', mien: 1, days: p.ses.length, weeks: p.weeks || 8, goal: p.goal || 'Personnel', lvl: p.lvl || 2, d: p.d || '', wk: () => p.ses }));
 const prog = id => CATI[id] || mesProgs().find(p => p.id === id);
 const mesWods = () => tous('wod').map(w => ({ ...w, mien: 1, g: 'Mes WOD' })), wod = id => WODI[id] || mesWods().find(w => w.id === id);
@@ -55,11 +56,11 @@ function duree(s) { // en minutes, échauffement compris
   let t = 0; if (s.ex?.length) { t += 360 + s.ex.reduce((a, e) => a + dureeExo(e) + (e.ss ? 10 : 35), 0); if (/squat|couche|terre|militaire|epaule/.test(sansAccent(s.ex[0].n))) t += 150; }
   if (s.et) t += lireEtapes(s.et).reduce((a, x) => a + x.s, 0);
   if (s.wod) { const w = wod(s.wod); if (w) t += (s.ex?.length ? 180 : 480) + (s.wm || w.m) * 60 * (w.t === 'ft' ? .8 : 1); }
-  if (s.card) t += s.card.min * 60; return Math.round(t / 60);
+  if (s.flow) t += s.flow.reduce((a, x) => a + x.d, 0); if (s.card) t += s.card.min * 60; return Math.round(t / 60);
 }
 /* Fait tenir une séance dans une durée : d'abord les petits muscles, jamais le premier mouvement */
 function tenir(s, max) {
-  if (!max || duree(s) <= max) return s; const z = { ...s, ex: s.ex ? s.ex.map(e => ({ ...e })) : s.ex }, X = z.ex || [], petit = e => !e.p && (PETITS.includes(EXOS[e.c]?.[4]) || ISOL.includes(e.c) || (!e.c && e !== X[0]));
+  if (!max || duree(s) <= max) return s; if (s.flow) { const z = { ...s, flow: s.flow.slice() }; while (duree(z) > max && z.flow.length > 3) z.flow.splice(z.flow[0].air != null || z.flow.at(-1).air != null ? -2 : -3, 2); z.coupe = duree(s); return z; } const z = { ...s, ex: s.ex ? s.ex.map(e => ({ ...e })) : s.ex }, X = z.ex || [], petit = e => !e.p && (PETITS.includes(EXOS[e.c]?.[4]) || ISOL.includes(e.c) || (!e.c && e !== X[0]));
   const trop = () => duree(z) > max;
   for (let i = 1; i < X.length - 1 && trop(); i++) if (petit(X[i]) && petit(X[i + 1]) && !X[i].ss && !X[i + 1].ss && repos(X[i].rest) && X[i].ty !== 'R' && X[i + 1].ty !== 'R') { X[i].ss = X[i + 1].ss = 1; X[i].rest = 0; i++; }
   for (let i = X.length - 1; i > 0 && trop(); i--) while (petit(X[i]) && X[i].s > 2 && trop()) X[i].s--;
@@ -78,7 +79,7 @@ function seancePerso(w, i) { // i : 0 à 6 muscu J1..J7, 10 à 14 cardio
   const d = i + 1, s = PERSO.ses[d], k = s.wk[w - 1];
   return { n: s.n, sub: s.sub, disc: 'muscu', coach: k.c, q: PERSO.q[w - 1][i], ex: k.ex.map(e => ({ ...e, rir: e.r, r: e.t, c: NOMC[sansAccent(e.n)], max: e.ty === 'R' && e.s === 1 ? 1 : 0, restTxt: e.rest, rest: repos(e.rest) })) };
 }
-function seance(p, w, i) { if (p.id === 'perso') return seancePerso(w, i); const s = p.wk((w - 1) % p.weeks + 1)[i]; return s && { ...s, disc: s.et ? 'course' : p.disc }; }
+function seance(p, w, i) { if (p.id === 'perso') return seancePerso(w, i); const s = p.wk((w - 1) % p.weeks + 1)[i]; return s && { ...s, disc: s.et && p.disc !== 'velo' ? 'course' : p.disc }; }
 const runs = () => tous('run').filter(r => prog(r.prog));
 /* ---------- pauses, reports, séances manquées ---------- */
 const pauses = id => tous('pause').filter(p => !p.run || p.run === id).sort((a, b) => a.a < b.a ? -1 : 1), semP = p => Math.ceil((ecart(p.a, p.b) + 1) / 7);
@@ -129,17 +130,17 @@ function parOps(out) { // replace chaque séance à venir dans les trous du ryth
 const cacheT = new Map();
 function titre(e) {
   if (e.seul) return { n: e.log.n, sub: '', disc: e.log.disc };
-  if (e.libre) { if (e.ref?.test) { const t = TESTS.find(t => t.id === e.ref.test); return { n: t.n, sub: 'Test', disc: t.disc }; } if (e.ref?.wod) { const w = wod(e.ref.wod); return { n: w?.n || 'WOD', sub: w ? TYPES[w.t] : '', disc: 'cross' }; } if (e.ref?.prog) { const p = prog(e.ref.prog), s = p && seance(p, e.ref.w, e.ref.i); return s ? { n: s.n, sub: p.n, disc: s.disc } : { n: e.n || 'Séance', sub: '', disc: 'muscu' }; } return { n: e.n, sub: e.sub || '', disc: e.disc }; }
+  if (e.libre) { if (e.ref?.test) { const t = TESTS.find(t => t.id === e.ref.test); return { n: t.n, sub: 'Test', disc: t.disc }; } if (e.ref?.carte) { const s = CARTE[e.ref.carte[0]][e.ref.carte[1]]; return { n: s.n, sub: '', disc: e.ref.carte[0] }; } if (e.ref?.wod) { const w = wod(e.ref.wod); return { n: w?.n || 'WOD', sub: w ? TYPES[w.t] : '', disc: w?.g === 'Hyrox' ? 'hyrox' : 'cross' }; } if (e.ref?.prog) { const p = prog(e.ref.prog), s = p && seance(p, e.ref.w, e.ref.i); return s ? { n: s.n, sub: p.n, disc: s.disc } : { n: e.n || 'Séance', sub: '', disc: 'muscu' }; } return { n: e.n, sub: e.sub || '', disc: e.disc }; }
   const k = e.prog + '.' + e.w + '.' + e.i + (prog(e.prog).mien ? B.it[e.prog].u : ''); if (!cacheT.has(k)) { const s = seance(prog(e.prog), e.w, e.i) || { n: 'Séance' }; cacheT.set(k, { n: s.n, sub: s.sub || '', disc: s.disc || 'muscu', q: s.q }); } return cacheT.get(k);
 }
 function seanceDe(e) { // séance complète d'un événement du calendrier
-  let s; if (e.libre) s = e.ref?.wod ? { n: wod(e.ref.wod)?.n, disc: 'cross', wod: e.ref.wod } : e.ref?.prog ? seance(prog(e.ref.prog), e.ref.w, e.ref.i) : { n: e.n, disc: e.disc, vide: 1 }; else s = seance(prog(e.prog), e.w, e.i);
+  let s; if (e.libre) s = e.ref?.carte ? { ...CARTE[e.ref.carte[0]][e.ref.carte[1]], disc: e.ref.carte[0] } : e.ref?.wod ? { n: wod(e.ref.wod)?.n, disc: 'cross', wod: e.ref.wod } : e.ref?.prog ? seance(prog(e.ref.prog), e.ref.w, e.ref.i) : { n: e.n, disc: e.disc, vide: 1 }; else s = seance(prog(e.prog), e.w, e.i);
   if (e.ry && s.ex?.length) s = { ...s, ex: s.ex.map((x, j) => x.ty === 'R' || x.p || x.max ? x : { ...x, s: e.ry < 0 ? Math.max(2, x.s - 1) : j < 2 ? x.s + 1 : x.s }) }; else if (e.ry < 0 && s.et) s = tenir(s, Math.round(duree(s) * .75));
-  if (s?.ex?.length) s = adapte(s, lieuDe(e), e.sans);
+  if (s?.ex?.length) s = adapte(s, lieuDe(e), e.sans); if (s?.flow) s = auSol(s);
   return tenir(s, e.mx || (e.prog === 'perso' ? 0 : get('set-dispo')?.max));
 }
 const LIEUX = { salle: 'Salle', maison: 'Chambre', dehors: 'Dehors' };
-function lieux(p, s) { if (s?.et || p.disc === 'course') return ['dehors', 'salle']; if (p.goal === 'Sans matériel') return ['maison', 'dehors', 'salle']; if (p.goal === 'Haltères' || p.goal === 'Kettlebell') return ['maison', 'salle']; return ['salle']; }
+function lieux(p, s) { if (p.disc === 'velo') return ['salle', 'maison', 'dehors']; if (p.disc === 'pilates') return p.goal === 'Reformer' ? ['salle', 'maison'] : ['maison', 'salle', 'dehors']; if (p.disc === 'etir') return ['maison', 'salle', 'dehors']; if (s?.et || p.disc === 'course') return ['dehors', 'salle']; if (p.goal === 'Sans matériel') return ['maison', 'dehors', 'salle']; if (p.goal === 'Haltères' || p.goal === 'Kettlebell') return ['maison', 'salle']; return ['salle']; }
 const DISPO0 = { slots: [[{ h:'18:00', min:60, l:['salle','dehors'] }],[{ h:'18:00', min:60, l:['salle','dehors'] }],[{ h:'18:00', min:60, l:['salle','dehors'] }],[{ h:'18:00', min:60, l:['salle','dehors'] }],[{ h:'18:00', min:60, l:['salle','dehors'] }],[{ h:'10:00', min:90, l:['salle','dehors'] }],[]], max: 60, deux: 0 };
 const dispo = () => get('set-dispo', DISPO0);
 function traits(p, i) { const s = p.wk(2)[i], leg = (s.ex || []).some(e => /^(sq|fsq|psq|dl|sdl|press|hack|rdl)$/.test(e.c)) && (EXOS[s.ex[0].c]?.[4] === 'Jambes' || EXOS[s.ex[0].c]?.[4] === 'Ischios' || /^(dl|sdl)$/.test(s.ex[0].c)); return { leg, dur: !!s.dur || (s.wod && p.lvl > 1), min: duree(s), run: !!s.et, wod: !!s.wod, l: lieux(p, s) }; }

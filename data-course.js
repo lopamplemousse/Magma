@@ -14,7 +14,7 @@ const mn = s => s % 60 ? (s > 60 ? Math.floor(s / 60) + ' min ' + s % 60 : s + '
 function direEtapes(t) {
   return [...t.matchAll(/(\d+)x\(([^)]+)\)|([mrfsavc])(\d+)/g)].map(m => {
     const un = z => { const [, a, b] = z.match(/([a-z])(\d+)/); return mn(+b) + ' ' + { m:'de marche', r:'de récupération', f:'facile', s:'au seuil', a:'à allure visée', v:'à VMA', c:'vite' }[a]; };
-    return m[1] ? m[1] + ' fois : ' + m[2].trim().split(/\s+/).map(un).join(', ') : un(m[3] + m[4]); }).join(', puis ');
+    if (!m[1]) return un(m[3] + m[4]); const z = m[2].trim().split(/\s+/); let k = 1; while (z[k * 2] === z[0] && z[k * 2 + 1] === z[1]) k++; return m[1] + ' fois : ' + (k > 1 ? k + ' fois ' + un(z[0]) + ' et ' + un(z[1]) + (z.length > k * 2 ? ', puis ' + z.slice(k * 2).map(un).join(', ') : '') : z.map(un).join(', ')); }).join(', puis ');
 }
 const C = (n, etapes, dur, sub) => ({ n, sub: sub || '', et: etapes, dur: !!dur });
 const M = x => Math.round(x * 60 / 60) * 60;                      // minutes entières
