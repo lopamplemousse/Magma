@@ -4,9 +4,9 @@ MAGMA, VERSION INSTALLABLE (fonctionne sans réseau)
    - Crée un compte gratuit sur github.com
    - En haut à droite : + puis « New repository ». Nom : magma. Choisis « Public ». Valide.
      Le code est visible de tous. Tes séances, ton poids et ton nom n'y sont pas. Les phrases du programme de 16 semaines y sont, avec quelques charges prévues.
-   - Sur la page du dépôt : « uploading an existing file ». Glisse tout le CONTENU de ce dossier, sous-dossier « fonts » compris. Valide avec « Commit changes ».
+   - Sur la page du dépôt : « uploading an existing file ». Glisse tous les fichiers de ce dossier. Valide avec « Commit changes ».
    - Settings, puis Pages : Source « Deploy from a branch », Branch « main », Save.
-   - Après une à deux minutes, ton adresse est : https://TON-NOM.github.io/magma/
+   - Après une à deux minutes, ton adresse est : https://loicait.github.io/Magma/ (avec un M majuscule)
 
 2. SUR L'IPHONE
    - Ouvre cette adresse dans Safari.
