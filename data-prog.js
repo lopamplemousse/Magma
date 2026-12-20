@@ -1,4 +1,4 @@
-// Magma, développée par Loïc REHEL. Tous droits réservés.
+// Magma, par lopamplemousse. Tous droits réservés.
 // Programmes en plus : au moins vingt par sport.
 const ajP = (T, d, L) => T.push(...L.map(p => ({ disc: d, by: 'Magma', own: 1, ...p })));
 

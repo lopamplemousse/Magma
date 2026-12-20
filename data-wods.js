@@ -1,4 +1,4 @@
-// Magma, développée par Loïc REHEL. Tous droits réservés.
+// Magma, par lopamplemousse. Tous droits réservés.
 // WOD originaux en plus. Ligne : nom ; niveau ; format ; minutes ; tours ou intervalles (effort/repos x nombre) ; mouvements
 const WX = {
 'Sans matériel': `Réveil de section;1;amrap;10;;10 squats|6 pompes mains surélevées|20 jumping jacks

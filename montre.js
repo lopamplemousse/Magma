@@ -1,4 +1,4 @@
-// Magma, développée par Loïc REHEL. Tous droits réservés.
+// Magma, par lopamplemousse. Tous droits réservés.
 // Import des courses depuis une montre. Lu sur l'appareil ; seules la date, la distance, la durée et la vitesse sont gardées.
 // Les positions, les tracés, les titres et le cœur ne sont jamais lus ni enregistrés.
 const Montre = {

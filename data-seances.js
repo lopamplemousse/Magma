@@ -1,4 +1,4 @@
-// Magma, développée par Loïc REHEL. Tous droits réservés.
+// Magma, par lopamplemousse. Tous droits réservés.
 // Séances à la carte : au moins cinquante par sport. Ligne : muscles ; type ; nom ; contenu
 const lignes = (t, f) => t.trim().split('\n').map(l => { const [mus, ty, n, c, ...r] = l.split(';;'); return { ...f(n, c, ...r), mus, ty }; });
 const etiq = (d, L) => L.forEach(([mus, ty], i) => Object.assign(CARTE[d][i], { mus, ty })); // les séances déjà là gardent leur place : l'agenda s'y réfère par leur rang

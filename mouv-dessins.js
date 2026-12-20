@@ -1,4 +1,4 @@
-// Magma, développée par Loïc REHEL. Tous droits réservés.
+// Magma, par lopamplemousse. Tous droits réservés.
 // Dessins et explications des mouvements de cross ajoutés par data-mouv.js.
 Object.assign(POS, {
   suspep: ['p,96,138', [-40, 54, 104, 92, 90], [-88, 76, 102, 22, -146]], suspepc: ['p,96,138', [-40, 54, 104, 92, 90], [-66, 2, 114, 20, -146]], susparr: ['p,96,138', [-40, 54, 104, 92, 90], [-90, 88, 92, -88, -90]], susparc: ['p,96,138', [-40, 54, 104, 92, 90], [-62, 2, 114, -96, -94]], chutarr: ['p,96,138', [-88, 84, 96, 120, 290], [-62, 2, 114, 264, 266]],

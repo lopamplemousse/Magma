@@ -1,9 +1,12 @@
-// Magma, développée par Loïc REHEL. Tous droits réservés.
+// Magma, par lopamplemousse. Tous droits réservés.
 // Mises à jour automatiques et notifications. Tout se passe sur l'appareil.
-const VERSION = 10, NOUVEAU = [
-  'Un accueil : ta séance, ta semaine, tes muscles et tes progrès.', 'L’agenda en mois entier.', 'Vingt programmes ou plus et cinquante séances à la carte dans chaque sport, plus de deux cents WOD.',
-  '284 mouvements, dont ceux du CrossFit, qu’on trouve aussi par leur nom anglais.', 'Une petite fenêtre qui montre le mouvement pendant que tu le fais.',
-  'L’import de tes courses Garmin et Apple Watch, sans aucune position.', 'Des notifications de repos et de mise à jour, à régler dans Moi.', 'Un guide d’installation en images pour chaque appareil.'];
+const VERSION = 11, NOUVEAU = [
+  'Relier ses appareils avec son identifiant et son mot de passe, sans clé GitHub.',
+  'Vingt programmes par sport, dont les méthodes connues avec leurs séances et leurs titres d’origine : StrongLifts, PHUL, Arnold Split, Gironda 8×8, Tactical Barbell…',
+  'Des préparations longues : marathon, trail 50 km et ultra 100 km, avec des sorties de plusieurs heures.',
+  'En composant ta semaine, choisis ton programme : il est placé cette semaine et les suivantes.',
+  'Un style plus vif et plus sportif.',
+  'Des noms de séances qui donnent envie.']
 const NOTIF = { tout: 1, repos: 1, maj: 1, ...LS.get('mg:notif', {}) }, notifSauve = () => LS.set('mg:notif', NOTIF);
 const notifOK = () => typeof Notification !== 'undefined' && Notification.permission === 'granted';
 const notifPossible = () => typeof Notification !== 'undefined' && 'serviceWorker' in navigator;
@@ -63,3 +66,4 @@ Object.assign(ACT, {
 
 /* démarrage, une fois tous les fichiers chargés */
 if (MOI) { rendu(); T.dessine(); if (MOI.neuf) ouvre('bienvenue'); } else { document.body.classList.add('dehors'); cptStart(); }
+setTimeout(() => { try { sessionStorage.removeItem('mg:rep'); } catch {} }, 9000);

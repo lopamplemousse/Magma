@@ -2,7 +2,7 @@
 
 Application d'entraînement gratuite, en français, qui marche sans internet une fois installée.
 
-App développée par Loïc REHEL.
+Par lopamplemousse.
 
 Adresse : https://lopamplemousse.github.io/Magma/
 

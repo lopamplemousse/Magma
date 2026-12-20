@@ -1,4 +1,4 @@
-// Magma, développée par Loïc REHEL. Tous droits réservés.
+// Magma, par lopamplemousse. Tous droits réservés.
 // Mouvements de cross en plus, et noms anglais de tous les mouvements pour la recherche.
 // code | nom | record,part,pas | groupe | unité | matériel | position | outil | bras | muscles (=code ou liste) | ce qui change
 const M2 = `hpcl|Épaulé debout suspendu|squat,.55,2.5|Corps entier||barre|suspep|bar||=power|La barre part au-dessus des genoux. Réception jambes peu pliées, coudes hauts.

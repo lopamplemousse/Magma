@@ -1,4 +1,4 @@
-// Magma, développée par Loïc REHEL. Tous droits réservés.
+// Magma, par lopamplemousse. Tous droits réservés.
 // Fiches des mouvements : position de départ | mouvement | conseils ; séparés | erreur fréquente.
 const TXT = {};
 for (const l of `squat|Debout, pieds à largeur d’épaules, pointes un peu ouvertes, ventre serré.|Descends en poussant les hanches vers l’arrière et les genoux dans l’axe des pieds, jusqu’à ce que les cuisses soient au moins à l’horizontale. Remonte en poussant dans tout le pied.|Inspire et bloque l’air avant de descendre, souffle en haut ; Regarde droit devant, à deux mètres au sol|Les genoux qui rentrent ou les talons qui décollent : allège et ouvre un peu plus les pieds.

@@ -1,4 +1,4 @@
-// Magma, développée par Loïc REHEL. Tous droits réservés.
+// Magma, par lopamplemousse. Tous droits réservés.
 // Corps dessiné : volumes, vêtements, muscles colorés selon le mouvement.
 const PEAU = '#dca27d', PEAU2 = '#b77f5e', OMB = '#8a5238', MAILLOT = '#4a5a86', MAILLOT2 = '#36436a', SHORT = '#1d2749', SHORT2 = '#151c37', CHEV = '#2c1f1a', CHAUS = '#2a3354', SEM = '#f3f5fa', ROUGE = '#f0402f', ROUGE2 = '#ffb52e';
 /* muscles : quad, isch, fess, adduc, moll, abdo, obl, lomb, dors, trap, pec, delt, biceps, triceps, avbras */

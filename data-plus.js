@@ -1,4 +1,4 @@
-// Magma, développée par Loïc REHEL. Tous droits réservés.
+// Magma, par lopamplemousse. Tous droits réservés.
 // Pilates, souplesse, respiration, Hyrox, vélo et ergomètres. Programmes originaux.
 /* geste : code | nom | zone | consigne | conseil | équivalent au sol */
 const GESTES = {};

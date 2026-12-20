@@ -1,4 +1,4 @@
-// Magma, développée par Loïc REHEL. Tous droits réservés.
+// Magma, par lopamplemousse. Tous droits réservés.
 // Moteur : stockage local, durées, charges conseillées, calendrier.
 const $ = (s, r = document) => r.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
 const JOURS = ['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'], MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
@@ -24,7 +24,7 @@ const change = () => { cacheOcc = cacheLog = cachePf = null; B.ecoute.forEach(f 
 function garder() { B.ok = LS.set(K('it'), B.it); }
 function put(id, k, d) { const o = B.it[id]; B.it[id] = { k, d, u: Math.max(Date.now(), (o?.u || 0) + 1) }; garder(); change(); bouge(); }
 function del(id) { const o = B.it[id]; if (!o) return; B.it[id] = { k: o.k, d: null, x: 1, u: Math.max(Date.now(), o.u + 1) }; garder(); change(); bouge(); }
-const bouge = () => { if (typeof Sync !== 'undefined') Sync.bientot(); };
+const bouge = () => { if (typeof Sync !== 'undefined') Sync.bientot(); if (typeof Lien !== 'undefined') Lien.bientot(); };
 const get = (id, d) => { const o = B.it[id]; return o && !o.x ? o.d : d; };
 const tous = k => Object.entries(B.it).filter(([, o]) => o.k === k && !o.x).map(([id, o]) => ({ id, ...o.d }));
 /* un élément par champ : deux appareils qui modifient des champs différents ne s'écrasent pas */
@@ -39,7 +39,7 @@ function fusion(loin) { // import d'une sauvegarde : le plus récent gagne, él�
 /* ---------- programmes ---------- */
 const NIV = ['', 'Débutant', 'Confirmé', 'Avancé'], DISC = Object.fromEntries(Object.entries(SPORTS).map(([k, v]) => [k, v.n])); DISC.autre = 'Autre sport';
 const PERSOP = { id: 'perso', disc: 'mix', n: 'Avant le jour', by: 'Magma', own: 1, lvl: 2, days: 11, weeks: 16, goal: 'Muscu et course', d: 'Six séances de muscu le matin et cinq cardios le soir, sur seize semaines. Perdre du gras, garder le muscle, remonter la force. Les charges se règlent sur tes perfs.' };
-const CAT = [PERSOP, ...MUSCU, ...COURSE, ...CROSS, ...PLUS, ...MIX], CATI = Object.fromEntries(CAT.map(p => [p.id, p]));
+const TOUS_P = [PERSOP, ...MUSCU, ...COURSE, ...CROSS, ...PLUS, ...MIX], CAT = TOUS_P.filter(p => !p.cache), CATI = Object.fromEntries(TOUS_P.map(p => [p.id, p])); // les programmes « cache » ne sont plus proposés mais restent lisibles
 const mesProgs = () => tous('prog').map(p => ({ ...p, disc: 'muscu', by: 'Toi', mien: 1, days: p.ses.length, weeks: p.weeks || 8, goal: p.goal || 'Personnel', lvl: p.lvl || 2, d: p.d || '', wk: () => p.ses }));
 const prog = id => CATI[id] || mesProgs().find(p => p.id === id);
 const mesWods = () => tous('wod').map(w => ({ ...w, mien: 1, g: 'Mes WOD' })), wod = id => WODI[id] || mesWods().find(w => w.id === id);

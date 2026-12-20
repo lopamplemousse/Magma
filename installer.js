@@ -1,4 +1,4 @@
-// Magma, développée par Loïc REHEL. Tous droits réservés.
+// Magma, par lopamplemousse. Tous droits réservés.
 // Guide d'installation en images. Les appareils sont dessinés ; les vues de Magma sont de vraies captures.
 const APPAREIL = IOS ? 'iphone' : /Android/i.test(navigator.userAgent) ? 'android' : /Macintosh/.test(navigator.userAgent) ? 'mac' : 'windows';
 const G_ = (() => {

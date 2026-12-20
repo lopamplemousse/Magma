@@ -1,4 +1,4 @@
-// Magma, développée par Loïc REHEL. Tous droits réservés.
+// Magma, par lopamplemousse. Tous droits réservés.
 // Mouvements en plus, matériel, remplacements, échauffements, tests de max.
 Object.assign(EXOS, {
   smsq:['Squat à la machine guidée','squat',.9,2.5,'Jambes'], dbsq:['Squat avec haltères','squat',.17,2,'Jambes','par haltère'], rlunge:['Fentes arrière avec haltères','squat',.14,2,'Jambes','par haltère'], zer:['Squat barre aux coudes','squat',.7,2.5,'Jambes'], box:['Squat sur caisse','squat',.9,2.5,'Jambes'],

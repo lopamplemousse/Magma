@@ -1,4 +1,4 @@
-// Magma, développée par Loïc REHEL. Tous droits réservés.
+// Magma, par lopamplemousse. Tous droits réservés.
 // Synchronisation facultative entre appareils : un fichier secret et chiffré sur le compte GitHub de la personne.
 const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(s); }, deb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), oct = s => new TextEncoder().encode(s);
 const flux = async (u, F) => new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(F)).arrayBuffer());

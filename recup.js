@@ -1,4 +1,4 @@
-// Magma, développée par Loïc REHEL. Tous droits réservés.
+// Magma, par lopamplemousse. Tous droits réservés.
 // Muscles travaillés et récupération théorique ; carte du corps de face et de dos.
 const REPOS_M = { quad: 72, isch: 72, lomb: 72, fess: 66, dors: 66, pec: 66, adduc: 60, delt: 54, trap: 54, moll: 48, biceps: 48, triceps: 48, avbras: 40, abdo: 36, obl: 36 };
 const MOTS_W = [[/traction|muscle-up|corde fixe|monter? à la corde/i, 'pu'], [/pompe|burpee/i, 'psh'], [/dips|anneaux/i, 'dip'], [/squat|thruster|balle|caisse|saut/i, 'sq'], [/soulevé|épaulé|arraché|swing|kettlebell/i, 'kbs'], [/développé|jeté|thruster|équilibre|balle/i, 'dbo'], [/fente|montée/i, 'lunge'], [/buste|barre, pieds|pieds à la barre|jambes/i, 'leg'], [/course|courir|\d m de course|corde|jacks/i, 'ctap'], [/ram(eur|er)/i, 'crow1'], [/skieur/i, 'cski'], [/vélo/i, 'cair'], [/fermier|sacs en main/i, 'farm'], [/traîneau poussé/i, 'spush'], [/traîneau tiré/i, 'spull']];

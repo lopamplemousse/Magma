@@ -1,4 +1,4 @@
-// Magma, développée par Loïc REHEL. Tous droits réservés.
+// Magma, par lopamplemousse. Tous droits réservés.
 // Dessins originaux : un personnage articulé, deux positions, le mouvement entre les deux.
 // Profil : [buste, cuisse, tibia, bras, avant-bras, cuisse 2, tibia 2, bras 2, avant-bras 2, pied], en degrés (0 = droite, 90 = bas, -90 = haut).
 const SOL = 140, LG = { t: 46, a: 35, b: 35, u: 23, f: 22, p: 13 };

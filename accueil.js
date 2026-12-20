@@ -1,4 +1,4 @@
-// Magma, développée par Loïc REHEL. Tous droits réservés.
+// Magma, par lopamplemousse. Tous droits réservés.
 // Accueil : le résumé de toute l'app sur un écran.
 const TR_M = { 24: ['#e8301f', 'Dernières 24 h'], 48: ['#f2701d', '24 à 48 h'], 72: ['#f5b02e', '48 à 72 h'] };
 function recents(t = Date.now()) { // muscle -> tranches où il a vraiment travaillé

@@ -1,4 +1,4 @@
-// Magma, développée par Loïc REHEL. Tous droits réservés.
+// Magma, par lopamplemousse. Tous droits réservés.
 // Machines dessinées : bâtis, colonnes de poids, câbles et leviers qui bougent avec le mouvement.
 const BA = 'light-dark(#8b95b0,#66718f)', BA2 = 'light-dark(#b9c1d4,#465070)', NO = 'light-dark(#262d49,#10152a)', COU = 'light-dark(#39436a,#2a3356)', AC = 'light-dark(#aeb7cb,#aab2c8)', BOIS = '#c99a63', BOIS2 = '#a97b48';
 const mr = (x, y, w, h, c = BA, r = 2) => `<rect x="${n1(x)}" y="${n1(y)}" width="${n1(Math.max(0, w))}" height="${n1(Math.max(0, h))}" rx="${r}" fill="${c}"/>`, mt = (a, b, w = 5, c = BA) => LI(a, b, c, w), mc = (p, r, c = NO, c2 = '') => `<circle cx="${n1(p[0])}" cy="${n1(p[1])}" r="${r}" fill="${c}" ${c2 ? `stroke="${c2}" stroke-width="1.6"` : ''}/>`;
