@@ -5,13 +5,13 @@ const I = { cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10
 let audio = null, verrou = null;
 function son(f = 880, d = .13, v = .35) { if (profil().son === 0) return; try { audio ||= new (window.AudioContext || webkitAudioContext)(); if (audio.state === 'suspended') audio.resume(); const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = f; g.gain.setValueAtTime(v, audio.currentTime); g.gain.exponentialRampToValueAtTime(.001, audio.currentTime + d); o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + d); } catch {} }
 const eveil = async on => { try { if (on && !verrou) { verrou = await navigator.wakeLock.request('screen'); verrou.addEventListener('release', () => verrou = null); } if (!on && verrou) { verrou.release(); verrou = null; } } catch {} };
-const FOND = { e:'#3d3a9e', r:'#141a33', p:'#8a4a12', c:'#cf3f3a', x:'#0b7470', f:'#0f5b3d' };
+const FOND = { e:'#b8321f', r:'#1b1426', p:'#4a3a8c', c:'#1c63c9', x:'#a35c00', f:'#1f6b46' };
 
-const T = { o: LS.get('avj1t', null), der: null, ouvert: false,
+const T = { o: LS.get(K('t'), null), der: null, ouvert: false,
   ms() { const o = this.o; return o.acc + (o.t0 ? Date.now() - o.t0 : 0); },
   /* seg : [{ n, d (secondes, 0 = libre), k: couleur, sub }] */
   lancer(o, plein = true) { this.o = { acc: 0, t0: Date.now(), tours: 0, ...o }; this.der = null; this.fin = 0; son(660, .05, .01); eveil(true); this.sauve(); if (plein) this.ouvrir(); this.dessine(); },
-  sauve() { LS.set('avj1t', this.o); },
+  sauve() { LS.set(K('t'), this.o); },
   pos() { let s = this.ms() / 1000, i = 0; const g = this.o.seg; while (i < g.length && g[i].d && s >= g[i].d) { s -= g[i].d; i++; } return i >= g.length ? { fini: 1, i: g.length - 1 } : { i, s, seg: g[i], reste: g[i].d ? g[i].d - s : null }; },
   pause() { const o = this.o; if (o.t0) { o.acc = this.ms(); o.t0 = 0; eveil(false); } else { o.t0 = Date.now(); son(660, .05, .01); eveil(true); } this.sauve(); this.dessine(); },
   saute(n) { const p = this.pos(), g = this.o.seg; if (p.fini) return; const v = Math.max(0, Math.min(g.length, p.i + n)); let t = 0; for (let i = 0; i < v; i++) t += g[i].d; if (n < 0 && p.s > 3) t = g.slice(0, p.i).reduce((a, x) => a + x.d, 0); this.o.acc = t * 1000; if (this.o.t0) this.o.t0 = Date.now(); this.sauve(); this.dessine(); },

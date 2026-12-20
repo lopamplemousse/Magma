@@ -1,4 +1,5 @@
-// Moteur : stockage local d'abord, synchronisation, durées, charges conseillées, calendrier.
+// Magma, développée par Loïc REHEL. Tous droits réservés.
+// Moteur : stockage local, durées, charges conseillées, calendrier.
 const $ = (s, r = document) => r.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
 const JOURS = ['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'], MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -17,60 +18,26 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 
 /* ---------- stockage : tout est écrit sur l'appareil, la synchro vient après ---------- */
 const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } } };
-const ART = window.parent !== window || /claude/.test(location.hostname) || !!window.claude;
-const B = { it: LS.get('avj1', {}), sale: new Set(LS.get('avj1d', [])), sync: { e: 'local', t: 0 }, ok: true, ecoute: [] };
+const B = { it: LS.get(K('it'), {}), ok: true, ecoute: [] };
 let cacheOcc = null, cacheLog = null;
 const change = () => { cacheOcc = cacheLog = cachePf = null; B.ecoute.forEach(f => f()); };
-function garder() { B.ok = LS.set('avj1', B.it); LS.set('avj1d', [...B.sale]); }
-function put(id, k, d) { const o = B.it[id]; B.it[id] = { k, d, u: Math.max(Date.now(), (o?.u || 0) + 1) }; B.sale.add(id); garder(); change(); Sync.bientot(); }
-function del(id) { const o = B.it[id]; if (!o) return; B.it[id] = { k: o.k, d: null, x: 1, u: Math.max(Date.now(), o.u + 1) }; B.sale.add(id); garder(); change(); Sync.bientot(); }
+function garder() { B.ok = LS.set(K('it'), B.it); }
+function put(id, k, d) { const o = B.it[id]; B.it[id] = { k, d, u: Math.max(Date.now(), (o?.u || 0) + 1) }; garder(); change(); }
+function del(id) { const o = B.it[id]; if (!o) return; B.it[id] = { k: o.k, d: null, x: 1, u: Math.max(Date.now(), o.u + 1) }; garder(); change(); }
 const get = (id, d) => { const o = B.it[id]; return o && !o.x ? o.d : d; };
 const tous = k => Object.entries(B.it).filter(([, o]) => o.k === k && !o.x).map(([id, o]) => ({ id, ...o.d }));
 /* un élément par champ : deux appareils qui modifient des champs différents ne s'écrasent pas */
 let cachePf = null;
 const profil = () => cachePf ||= Object.fromEntries(tous('pf').map(o => [o.id.slice(3), o.v])), setProfil = o => { for (const k in o) if ((profil()[k] ?? null) !== (o[k] ?? null)) put('pf-' + k, 'pf', { v: o[k] }); };
 const logs = () => cacheLog ||= tous('log').sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.ts || 0) - (b.ts || 0));
-function fusion(loin) { // le plus récent gagne, élément par élément
-  let n = 0; for (const [id, r] of Object.entries(loin)) { if (!r || !r.k || !(r.u > 0)) continue; const l = B.it[id]; if (!l || r.u > l.u) { B.it[id] = r; B.sale.delete(id); n++; } else if (l.u > r.u) B.sale.add(id); }
+function fusion(loin) { // import d'une sauvegarde : le plus récent gagne, élément par élément
+  let n = 0; for (const [id, r] of Object.entries(loin)) { if (!r || !r.k || !(r.u > 0)) continue; const l = B.it[id]; if (!l || r.u > l.u) { B.it[id] = r; n++; } }
   if (n) { garder(); change(); } return n;
 }
 
-const Sync = {
-  t: 0, en: false, col: null,
-  etat(e) { B.sync = { e, t: e === 'ok' ? Date.now() : B.sync.t, n: B.sale.size }; document.dispatchEvent(new Event('sync')); },
-  bientot(ms = 1500) { clearTimeout(this.t); if (this.col || this.cle()) { if (B.sale.size && !this.en) this.etat(navigator.onLine ? 'attente' : 'horsligne'); this.t = setTimeout(() => this.go(), ms); } },
-  cle: () => LS.get('avj1g', null),
-  async go() {
-    if (this.en) return; if (!navigator.onLine) { this.etat('horsligne'); return; } this.en = true;
-    try { if (this.col) await this.versClaude(); else if (this.cle()) await this.versGist(); else { this.en = false; return; } this.etat(B.sale.size ? 'attente' : 'ok'); }
-    catch (e) { this.etat(navigator.onLine ? 'erreur' : 'horsligne'); this.msg = e.message || e.code; }
-    this.en = false; if (B.sale.size && B.sync.e !== 'erreur') this.bientot(1200); else if (B.sync.e === 'erreur') this.bientot(30000);
-  },
-  async versClaude() { for (const id of [...B.sale]) { const o = B.it[id], u = o.u; await this.col.doc(id).set({ k: o.k, j: JSON.stringify(o.d), u, x: o.x ? 1 : 0 }); if (B.it[id].u === u) B.sale.delete(id); LS.set('avj1d', [...B.sale]); } },
-  async claude() { // version ouverte dans Claude : base privée du compte
-    if (!window.claude?.use) return; const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]); if (!db || !user) return;
-    const id = await user.id(); if (!id) return; this.col = db.collection('data/users/' + id);
-    this.col.orderBy('u', 'desc').limit(1000).onSnapshot(s => { const r = {}; s.docs.forEach(d => { const v = d.data(); try { r[d.id] = { k: v.k, d: JSON.parse(v.j), u: v.u, ...(v.x ? { x: 1 } : {}) }; } catch {} }); fusion(r);
-      if (!s.metadata.fromCache) { if (s.size < 1000) for (const i in B.it) if (!r[i]) B.sale.add(i); if (B.sale.size) this.bientot(300); else this.etat('ok'); } }, () => { this.col = null; this.etat('erreur'); });
-    this.etat('attente');
-  },
-  async api(u, o = {}) { const r = await fetch('https://api.github.com' + u, { ...o, cache: 'no-store', headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + this.cle().tok } }); if (!r.ok) throw Error(r.status === 401 ? 'Clé refusée par GitHub' : 'GitHub a répondu ' + r.status); return r.json(); },
-  async versGist() { // version installée : un fichier privé sur le compte GitHub de la personne
-    const F = 'magma.json', g = this.cle(); let rec;
-    if (!g.id) { for (let p = 1; p < 5 && !g.id; p++) { const l = await this.api('/gists?per_page=100&page=' + p); g.id = l.find(x => x.files[F])?.id; if (l.length < 100) break; } if (g.id) LS.set('avj1g', g); }
-    if (!g.id) { rec = await this.api('/gists', { method: 'POST', body: JSON.stringify({ description: 'Données Magma', public: false, files: { [F]: { content: JSON.stringify(B.it) } } }) }); g.id = rec.id; LS.set('avj1g', g); B.sale.clear(); garder(); return; }
-    rec = await this.api('/gists/' + g.id); const f = rec.files[F]; let txt = f?.content || '{}'; if (f?.truncated) txt = await (await fetch(f.raw_url, { cache: 'no-store' })).text();
-    const loin = JSON.parse(txt); fusion(loin); for (const i in B.it) if (!loin[i]) B.sale.add(i);
-    if (B.sale.size) { const env = [...B.sale].map(i => [i, B.it[i].u]); await this.api('/gists/' + g.id, { method: 'PATCH', body: JSON.stringify({ files: { [F]: { content: JSON.stringify(B.it) } } }) }); env.forEach(([i, u]) => B.it[i].u === u && B.sale.delete(i)); garder(); }
-  },
-};
-addEventListener('online', () => Sync.go()); addEventListener('offline', () => Sync.etat('horsligne'));
-document.addEventListener('visibilitychange', () => document.hidden || (Sync.cle() && Sync.go()));
-setInterval(() => document.hidden || (Sync.cle() && Sync.go()), 90000);
-
 /* ---------- programmes ---------- */
-const NIV = ['', 'Débutant', 'Confirmé', 'Avancé'], DISC = { muscu: 'Muscu', course: 'Course', cross: 'Cross', mix: 'Mixte' };
-const PERSOP = { id: 'perso', disc: 'mix', n: 'Avant le jour', by: 'Magma', own: 1, lvl: 2, days: 11, weeks: 16, goal: 'Muscu et course', d: 'Le programme du livret : six séances de muscu le matin et cinq cardios le soir, sur seize semaines. Perdre du gras, garder le muscle, remonter la force. Les charges se règlent sur tes perfs.' };
+const NIV = ['', 'Débutant', 'Confirmé', 'Avancé'], DISC = Object.fromEntries(Object.entries(SPORTS).map(([k, v]) => [k, v.n]));
+const PERSOP = { id: 'perso', disc: 'mix', n: 'Avant le jour', by: 'Magma', own: 1, lvl: 2, days: 11, weeks: 16, goal: 'Muscu et course', d: 'Six séances de muscu le matin et cinq cardios le soir, sur seize semaines. Perdre du gras, garder le muscle, remonter la force. Les charges se règlent sur tes perfs.' };
 const CAT = [PERSOP, ...MUSCU, ...COURSE, ...CROSS, ...MIX], CATI = Object.fromEntries(CAT.map(p => [p.id, p]));
 const mesProgs = () => tous('prog').map(p => ({ ...p, disc: 'muscu', by: 'Toi', mien: 1, days: p.ses.length, weeks: p.weeks || 8, goal: p.goal || 'Personnel', lvl: p.lvl || 2, d: p.d || '', wk: () => p.ses }));
 const prog = id => CATI[id] || mesProgs().find(p => p.id === id);
@@ -184,7 +151,8 @@ function conseil(e, ctx = {}) { // renvoie { kg: [par série] , reps, txt }
   const H0 = hist(e.n), H1 = H0.filter(h => (h.rv ?? 2) < 4), H = H1.length ? H1 : H0, L = H[H.length - 1], top = e.r2 || e.r; // une semaine allégée ne compte pas comme référence
   if (L && L.sets.some(s => s[0])) { const kg = L.sets[L.sets.length - 1][0] || L.sets[0][0], rs = L.sets.map(s => s[1]), memes = Math.abs((L.r2 || L.r || L.t || top) - top) < 3; let v;
     if (e.rir >= 4) v = [kg * .88, 'Semaine allégée']; else if (!memes) v = [max1(L) * .97 / (1 + (top + (e.rir ?? 2)) / 30), 'Calculé depuis ta dernière perf'];
-    else if (rs.length >= Math.min(e.s, L.s || e.s) && rs.every(r => r >= top) && (L.rir ?? 1) >= 1) v = [Math.max(kg + inc, pas(kg + inc, inc)), 'Tu montes : toutes tes séries étaient complètes'];
+    else if (rs.length >= Math.min(e.s, L.s || e.s) && rs.every(r => r >= top) && ((L.rir ?? 1) >= 1 || L.rv === 0 && !L.sets.some(q => q[2] === 'e'))) { const p = L.rir >= 4 ? Math.max(inc, pas(Math.min(inc * 2, kg * .075), inc)) : inc; v = [Math.max(kg + inc, pas(kg + p, inc)), L.rir >= 4 ? 'C’était facile la dernière fois : on monte franchement' : 'Tu montes : toutes tes séries étaient complètes']; }
+    else if (L.rir === 0 && rs.every(r => r >= top)) v = [kg, 'Tu étais à la limite : même charge, pour la rendre solide'];
     else { const P = H[H.length - 2], rate = x => x && x.sets.some(s => s[1] < (e.r || 1)); v = rate(L) && rate(P) ? [kg * .9, 'On redescend un peu pour repartir'] : [kg, 'Même charge, vise une rep de plus']; }
     return { ...S_(pas(v[0], inc)), txt: v[1] }; }
   const R = X && rec(X[1]); if (!R) return { txt: 'Commence léger et note ta charge' };
