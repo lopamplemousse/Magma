@@ -1,6 +1,7 @@
 // Magma, par lopamplemousse. Tous droits réservés.
 // Mises à jour automatiques et notifications. Tout se passe sur l'appareil.
-const VERSION = 11, NOUVEAU = [
+const VERSION = 12, NOUVEAU = [
+  'Les bips du chrono passent par-dessus ta musique sans la couper.',
   'Relier ses appareils avec son identifiant et son mot de passe, sans clé GitHub.',
   'Vingt programmes par sport, dont les méthodes connues avec leurs séances et leurs titres d’origine : StrongLifts, PHUL, Arnold Split, Gironda 8×8, Tactical Barbell…',
   'Des préparations longues : marathon, trail 50 km et ultra 100 km, avec des sorties de plusieurs heures.',
