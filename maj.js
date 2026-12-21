@@ -1,13 +1,13 @@
 // Magma, par lopamplemousse. Tous droits réservés.
 // Mises à jour automatiques et notifications. Tout se passe sur l'appareil.
-const VERSION = 14, NOUVEAU = [
-  'Les bips du chrono passent par-dessus ta musique sans la couper.',
-  'Relier ses appareils avec son identifiant et son mot de passe, sans clé GitHub.',
-  'Vingt programmes par sport, dont les méthodes connues avec leurs séances et leurs titres d’origine : StrongLifts, PHUL, Arnold Split, Gironda 8×8, Tactical Barbell…',
-  'Des préparations longues : marathon, trail 50 km et ultra 100 km, avec des sorties de plusieurs heures.',
-  'En composant ta semaine, choisis ton programme : il est placé cette semaine et les suivantes.',
-  'Un style plus vif et plus sportif.',
-  'Des noms de séances qui donnent envie.']
+const VERSION = 15, NOUVEAU = [
+  'Alimentation : tes besoins, tes macros, tes compléments, et un journal rapide où quelques mots suffisent.',
+  'Blessures et santé, avec la croix rouge : les exercices à risque prennent un *, ceux qui aident passent en vert.',
+  'Les calories dépensées à côté de chaque séance.',
+  'Le WOD du jour, numéroté, dans Cross et sur l’accueil.',
+  'Composer ta semaine à partir de la date de ton choix.',
+  'Une citation par jour, une présentation au premier lancement, et une page Aide et liens utiles.',
+  'Propose tes idées ou signale un bug, sans compte ni adresse.'];
 const NOTIF = { tout: 1, repos: 1, maj: 1, ...LS.get('mg:notif', {}) }, notifSauve = () => LS.set('mg:notif', NOTIF);
 const notifOK = () => typeof Notification !== 'undefined' && Notification.permission === 'granted';
 const notifPossible = () => typeof Notification !== 'undefined' && 'serviceWorker' in navigator;
@@ -68,3 +68,5 @@ Object.assign(ACT, {
 /* démarrage, une fois tous les fichiers chargés */
 if (MOI) { rendu(); T.dessine(); if (MOI.neuf) ouvre('bienvenue'); } else { document.body.classList.add('dehors'); cptStart(); }
 setTimeout(() => { try { sessionStorage.removeItem('mg:rep'); } catch {} }, 9000);
+/* demande au navigateur de ne jamais effacer les données de Magma, même s'il manque de place */
+try { navigator.storage?.persist?.(); } catch {}
