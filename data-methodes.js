@@ -99,6 +99,22 @@ ajP(COURSE, 'course', [
         C('Dos à dos', `f${montee(60, 180, w, T) * 60}`, 0, sub || 'Le lendemain de la longue, marche dans les côtes')]; } },
 ]);
 
+
+/* ---------- fat burner : perdre un maximum de gras, selon le nombre de séances ---------- */
+cacheP(COURSE, ['c-retour', 'c-court', 'c-cooper1', 'c-cotes']);
+{ const T = 10, FB = {
+    hiit: w => C('Brûleur 30/30', `f600 ${Math.min(16, 8 + w)}x(v30 r30) f600`, 1, 'Fort mais régulier : la dernière répétition aussi vite que la première'),
+    long: w => C('Grand feu doux', `f${montee(40, 75, w, T) * 60}`, 0, 'Lent, en aisance : tu peux parler'),
+    tempo: w => C('Tempo brasier', `f600 ${w < 4 ? 3 : w < 7 ? 4 : 5}x(s300 r120) f600`, 1, 'Allure soutenue, souffle court mais contrôlé'),
+    metab: w => C('Footing métabo', `f${montee(30, 45, w, T) * 60}`, 0, 'Le matin si tu peux, en aisance'),
+    cotes: w => C('Côtes explosives', `f900 ${Math.min(12, 6 + Math.floor(w / 2))}x(v20 r70) f600`, 1, 'Sprint en côte 20 secondes, retour en marchant') };
+  const fb = (n, L) => ({ id: 'c-fb' + n, n: 'Fat burner : ' + n + ' séances', lvl: n < 4 ? 1 : 2, days: n, weeks: T, goal: 'Perte de gras',
+    d: `Dix semaines pour brûler un maximum de gras en ${n} séances par semaine : de l’endurance lente qui dure, du fractionné court qui fait monter la dépense, une semaine allégée toutes les quatre. La perte de gras se joue surtout à table : active Sèche dans Alimentation.`,
+    wk: w => L.map(k => { const s = FB[k](w); return allg(w, T) < 1 ? { ...s, sub: 'Semaine allégée : la même séance, plus courte' } : s; }) });
+  ajP(COURSE, 'course', [fb(2, ['hiit', 'long']), fb(3, ['hiit', 'tempo', 'long']), fb(4, ['hiit', 'metab', 'tempo', 'long']), fb(5, ['hiit', 'metab', 'tempo', 'cotes', 'long'])]);
+  BUTS['Perte de gras'] = 'Perdre du gras sans perdre ses muscles : endurance lente, fractionné court et alimentation en sèche.';
+}
+
 /* ---------- vingt programmes au plus par sport ---------- */
 cacheP(PLUS, ['v-21']); cacheP(MIX, ['h-19']);
 for (const m of MIX) m.of = m.of.map(i => ({ 'm-fb3':'g-sl', 'm-ul2':'g-ul', 'm-fb3i':'g-madcow', 'm-c2':'g-fbsm', 'm-ul3':'g-phul', 'm-h3':'g-kb', 'm-c1':'g-fbsm', 'm-f3':'g-sl', 'm-f4':'g-531bbb', 'm-ppl5':'g-phat', 'c-mar2':'c-gmar' })[i] || i);

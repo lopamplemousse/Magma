@@ -1,14 +1,12 @@
 // Magma, par lopamplemousse. Tous droits réservés.
 // Mises à jour automatiques et notifications. Tout se passe sur l'appareil.
-const VERSION = 16, NOUVEAU = [
-  'Les messages pour proposer une idée partent en arrière-plan, sans attendre.',
-  'Alimentation : tes besoins, tes macros, tes compléments, et un journal rapide où quelques mots suffisent.',
-  'Blessures et santé, avec la croix rouge : les exercices à risque prennent un *, ceux qui aident passent en vert.',
-  'Les calories dépensées à côté de chaque séance.',
-  'Le WOD du jour, numéroté, dans Cross et sur l’accueil.',
-  'Composer ta semaine à partir de la date de ton choix.',
-  'Une citation par jour, une présentation au premier lancement, et une page Aide et liens utiles.',
-  'Propose tes idées ou signale un bug, sans compte ni adresse.'];
+const VERSION = 17, NOUVEAU = [
+  'Deux nouveaux sports : la calisthénie et les sports de combat.',
+  'Calisthénie : quatorze figures à apprendre palier par palier, et des programmes qui suivent tes progrès.',
+  'Combat : vingt programmes par sport, de la boxe au jiu-jitsu, et des séances en rounds comme au club.',
+  'Course : des programmes fat burner, de deux à cinq séances par semaine.',
+  'L’histoire de chaque sport, à la fin de sa page.',
+  'Lancement plus sûr sur ordinateur.'];
 const NOTIF = { tout: 1, repos: 1, maj: 1, ...LS.get('mg:notif', {}) }, notifSauve = () => LS.set('mg:notif', NOTIF);
 const notifOK = () => typeof Notification !== 'undefined' && Notification.permission === 'granted';
 const notifPossible = () => typeof Notification !== 'undefined' && 'serviceWorker' in navigator;

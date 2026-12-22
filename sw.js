@@ -1,16 +1,18 @@
 // Garde l'application sur l'appareil : elle s'ouvre sans réseau. Augmenter V à chaque nouvelle version, ici et dans maj.js.
-const V = 'magma-16', F = ['./', 'index.html', 'compte.js', 'sports.js', 'data-perso.js', 'data-muscu.js', 'data-course.js', 'data-cross.js', 'materiel.js', 'data-mouv.js', 'data-plus.js', 'data-wods.js', 'data-seances.js', 'data-prog.js', 'corps.js', 'dessins.js', 'machines.js', 'recup.js', 'sync.js', 'lien.js', 'peerjs.min.js', 'fiches.js', 'mouv-dessins.js', 'data-methodes.js', 'core.js', 'chrono.js', 'installer.js', 'montre.js', 'ui.js', 'accueil.js', 'pip.js', 'nutri.js', 'sante.js', 'aide.js', 'data-aliments.js', 'maj.js', 'manifest.json', 'icone-180.png', 'icone-192.png', 'icone-512.png', 'vue-tel.webp', 'vue-ordi.webp', 'figtree-latin-wght-normal.woff2', 'figtree-latin-ext-wght-normal.woff2'];
+const V = 'magma-17', F = ['./', 'index.html', 'compte.js', 'sports.js', 'data-perso.js', 'data-muscu.js', 'data-course.js', 'data-cross.js', 'materiel.js', 'data-mouv.js', 'data-plus.js', 'data-wods.js', 'data-seances.js', 'data-prog.js', 'corps.js', 'dessins.js', 'machines.js', 'recup.js', 'sync.js', 'lien.js', 'peerjs.min.js', 'fiches.js', 'mouv-dessins.js', 'data-methodes.js', 'data-calis.js', 'data-combat.js', 'core.js', 'chrono.js', 'installer.js', 'montre.js', 'ui.js', 'accueil.js', 'pip.js', 'nutri.js', 'sante.js', 'aide.js', 'sports2.js', 'data-aliments.js', 'maj.js', 'manifest.json', 'icone-180.png', 'icone-192.png', 'icone-512.png', 'vue-tel.webp', 'vue-ordi.webp', 'figtree-latin-wght-normal.woff2', 'figtree-latin-ext-wght-normal.woff2'];
 // Chaque fichier est demandé avec le numéro de version : jamais un mélange d'ancien et de nouveau.
 const prendre = async (c, u) => { const r = await fetch(u + (u.includes('?') ? '&' : '?') + 'swv=' + V, { cache: 'reload' }); if (!r.ok) throw Error(u); await c.put(u, r); };
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => Promise.all(F.map(u => prendre(c, u).catch(x => { if (!/woff2|png|webp/.test(u)) throw x; })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil((async () => {
-  const k = (await caches.keys()).filter(x => /^magma-\d+$/.test(x) && x !== V), vieux = k.some(x => +x.slice(6) < 10); await Promise.all(k.map(x => caches.delete(x))); await self.clients.claim();
-  // les versions 1 à 9 ne savaient pas se recharger seules : on le fait pour elles, une fois
+  const k = (await caches.keys()).filter(x => /^magma-\d+$/.test(x) && x !== V), vieux = k.some(x => +x.slice(6) < 10 || [12].includes(+x.slice(6))); await Promise.all(k.map(x => caches.delete(x))); await self.clients.claim();
+  // les versions 1 à 9 ne savaient pas se recharger seules, et la 12 avait un fichier cassé : on le fait pour elles, une fois
   if (vieux) for (const c of await self.clients.matchAll({ type: 'window' })) c.navigate(c.url).catch(() => {}); // sans attendre : sinon la page et ce script s'attendraient l'un l'autre
 })()));
 self.addEventListener('fetch', e => { const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || u.searchParams.has('swv')) return;
   // ?r= : relance de secours, on va chercher la page sur le réseau
-  if (e.request.mode === 'navigate' && u.searchParams.has('r')) return e.respondWith(fetch(e.request).catch(() => caches.open(V).then(c => c.match('index.html')))); e.respondWith(caches.open(V).then(c => c.match(e.request, { ignoreSearch: true })).then(r => r || fetch(e.request).catch(() => caches.match('index.html')))); });
+  if (e.request.mode === 'navigate' && u.searchParams.has('r')) return e.respondWith(fetch(e.request).catch(() => caches.open(V).then(c => c.match('index.html')))); // un fichier d'une autre version que celle gardée ici : on le prend sur le réseau, pour ne jamais mélanger
+  const v = u.searchParams.get('v'); if (v && v !== V.slice(6)) return e.respondWith(fetch(e.request).catch(() => caches.open(V).then(c => c.match(e.request, { ignoreSearch: true }))));
+  e.respondWith(caches.open(V).then(c => c.match(e.request, { ignoreSearch: true })).then(r => r || fetch(e.request).catch(() => caches.match('index.html')))); });
 
 /* ---------- notifications : tout se passe sur l'appareil, rien n'est envoyé ---------- */
 let plan = 0; const vus = new Set();
