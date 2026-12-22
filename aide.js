@@ -53,3 +53,12 @@ Object.assign(ACT, {
   tourav() { V.tour = (V.tour || 0) + 1; feuille(); }, tourfin() { V.tour = 0; LS.set('mg:tour', 1); retour(); },
 });
 document.addEventListener('input', e => { if (e.target.id === 'itx' && V.idee) V.idee.x = e.target.value; });
+
+/* installer depuis l'app, sans chercher : accueil, Moi et menu de côté */
+const carteInst = () => INSTALLE || LS.get('mg:inst0', 0) ? '' : `<div class="coach r cinst2" style="align-items:flex-start;margin-top:14px">${puce('tel', 'rouge')}<div class="f1"><strong>Installer Magma sur ${APPAREIL === 'windows' || APPAREIL === 'mac' ? 'cet ordinateur' : 'ce téléphone'}</strong><p class="g p">Une vraie app, dans le menu Démarrer ou sur l’écran d’accueil. Elle marche sans internet.</p><div class="r" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="pil" aria-pressed="true" data-a="instgo">${invite ? 'Installer maintenant' : 'Voir comment faire'}</button><button class="pil" data-a="instnon">Plus tard</button></div></div></div>`;
+Object.assign(ACT, {
+  async instgo() { if (invite) { const i = invite; invite = null; i.prompt(); try { const r = await i.userChoice; if (r.outcome === 'accepted') toast('Magma s’installe : elle s’ouvrira dans sa propre fenêtre'); } catch {} rendu(); } else ouvre('install'); },
+  instnon() { LS.set('mg:inst0', 1); toast('Tu le retrouves dans Moi, Aide et informations'); rendu(); },
+});
+document.addEventListener('invite', () => { if (typeof MOI !== 'undefined' && MOI && !F.length) rendu(); });
+addEventListener('appinstalled', () => { LS.set('mg:inst0', 1); try { rendu(); } catch {} });
