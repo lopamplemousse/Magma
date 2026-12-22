@@ -1,8 +1,8 @@
 // Magma, par lopamplemousse. Tous droits réservés.
 // Mises à jour automatiques et notifications. Tout se passe sur l'appareil.
-const VERSION = 24, NOUVEAU = [
-  'Nouveaux grands dossiers : sport et armées, grandes aventures en montagne et en mer, histoire de la boxe en France, de l’athlétisme, du sport féminin.',
-  'Le corps et la science : gainage, respiration, pieds, chaussures, sommeil, immunité, génétique.'];
+const VERSION = 25, NOUVEAU = [
+  'Encyclopédie : 40 nouveaux grands dossiers. Aventures (Philippe Petit, Alex Honnold, Junko Tabei, Mike Horn, apnée), légendes de l’athlétisme (Bannister, Bikila, Beamon, Bubka, Duplantis), Kipchoge, Kilian Jornet, Léon Marchand.',
+  'Le corps et la science : cerveau, hormones, courbatures et crampes, VO2max, zones d’entraînement, enfants, mitochondries. Guides : crawl, corde à sauter, yoga, haltérophilie, organiser sa semaine, reprendre après une pause, mobilité.'];
 const NOTIF = { tout: 1, repos: 1, maj: 1, ...LS.get('mg:notif', {}) }, notifSauve = () => LS.set('mg:notif', NOTIF);
 const notifOK = () => typeof Notification !== 'undefined' && Notification.permission === 'granted';
 const notifPossible = () => typeof Notification !== 'undefined' && 'serviceWorker' in navigator;
