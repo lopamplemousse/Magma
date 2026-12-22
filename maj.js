@@ -1,6 +1,7 @@
 // Magma, par lopamplemousse. Tous droits réservés.
 // Mises à jour automatiques et notifications. Tout se passe sur l'appareil.
-const VERSION = 15, NOUVEAU = [
+const VERSION = 16, NOUVEAU = [
+  'Les messages pour proposer une idée partent en arrière-plan, sans attendre.',
   'Alimentation : tes besoins, tes macros, tes compléments, et un journal rapide où quelques mots suffisent.',
   'Blessures et santé, avec la croix rouge : les exercices à risque prennent un *, ceux qui aident passent en vert.',
   'Les calories dépensées à côté de chaque séance.',

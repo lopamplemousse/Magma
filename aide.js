@@ -18,11 +18,21 @@ PG.idee = () => { const o = V.idee ||= { t: 'idee', app: 1 }, att = LS.get('mg:i
   ${seg([['bug', 'Un bug'], ['idee', 'Une idée'], ['mieux', 'Une amélioration']], o.t, 'ideet')}
   <label style="margin-top:12px">${o.t === 'bug' ? 'Que s’est-il passé ? Qu’attendais-tu ?' : 'Décris ton idée'}<textarea id="itx" rows="6" maxlength="3000" placeholder="${o.t === 'bug' ? 'Sur la page Agenda, quand je touche…' : 'J’aimerais pouvoir…'}">${esc(o.x || '')}</textarea></label>
   <label class="r" style="gap:10px;align-items:center;margin-top:8px"><input type="checkbox" id="iap" ${o.app ? 'checked' : ''}><span>Joindre le type d’appareil (${appareil()}) et la version de Magma</span></label>
-  <div class="btns">${btn(V.ienv ? 'Envoi…' : 'Envoyer', 'ideeok')}</div>
+  <div class="btns">${btn('Envoyer', 'ideeok')}</div>
   ${att.length ? `<p class="coach">${pl(att.length, 'message attend', 'messages attendent')} internet : ${att.length > 1 ? 'ils partiront' : 'il partira'} tout seul${att.length > 1 ? 's' : ''}.</p>` : ''}
   ${plis('idp', [['Ta vie privée', 'Aucun compte, aucune adresse e-mail demandée. Ton identifiant Magma n’est jamais joint. Le message passe par un service d’envoi gratuit (FormSubmit) qui le transmet à l’auteur : l’auteur ne voit ni ton adresse internet, ni qui tu es. N’écris rien qui permette de te reconnaître.', 'bouclier', 'vert'], ['Envoyer avec ma propre messagerie', `Si tu préfères, écris à <a href="mailto:${ADR_IDEE}?subject=Magma">${ADR_IDEE}</a>. Ton adresse sera alors visible.`, 'lettre', 'bleu']])}`; };
-async function envoieIdee(m) { const r = await fetch('https://formsubmit.co/ajax/' + ADR_IDEE, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: 'Magma : ' + m.type, Type: m.type, Message: m.msg, Appareil: m.app || 'non indiqué', Version: m.v, _template: 'box', _captcha: 'false' }) }); if (!r.ok) throw Error(r.status); return r.json(); }
-async function videIdees() { const L = LS.get('mg:idees', []); if (!L.length || !navigator.onLine) return; const reste = []; for (const m of L) { try { await envoieIdee(m); } catch { reste.push(m); } } LS.set('mg:idees', reste); if (reste.length < L.length) toast(L.length - reste.length > 1 ? 'Tes messages sont partis' : 'Ton message est parti'); }
+const CLE_W3F = ''; // clé publique Web3Forms de l'adresse Magma : faite pour être visible, elle ne donne accès à rien
+async function envoieIdee(m) {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 9000);
+  try {
+    const r = CLE_W3F ? await fetch('https://api.web3forms.com/submit', { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: CLE_W3F, subject: 'Magma : ' + m.type, from_name: 'Magma', Type: m.type, message: m.msg, Appareil: m.app || 'non indiqué', Version: m.v, botcheck: false }) })
+      : await fetch('https://formsubmit.co/ajax/e1e5bd051cdadf50bf8d298c7ebc8477', { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: 'Magma : ' + m.type, Type: m.type, Message: m.msg, Appareil: m.app || 'non indiqué', Version: m.v, _template: 'box', _captcha: 'false' }) });
+    const j = await r.json().catch(() => ({})); if (!r.ok || j.success === false || j.success === 'false') throw Error(j.message || r.status); return j;
+  } finally { clearTimeout(t); }
+}
+let envIdee = 0;
+async function videIdees() { const L = LS.get('mg:idees', []); if (envIdee || !L.length || !navigator.onLine) return; envIdee = 1; const reste = []; for (const m of L) { try { await envoieIdee(m); } catch { reste.push(m); } } const n = LS.get('mg:idees', []).filter(x => !L.includes(x) && !L.some(y => y.t === x.t)); LS.set('mg:idees', [...reste, ...n]); envIdee = 0; if (reste.length < L.length) toast(L.length - reste.length > 1 ? 'Tes messages sont partis' : 'Ton message est parti'); }
+setInterval(videIdees, 120000);
 addEventListener('online', videIdees); setTimeout(videIdees, 5000);
 
 /* ---------- aide et liens utiles ---------- */
@@ -37,8 +47,9 @@ PG.tour = () => { const i = V.tour || 0, [t, d, ic] = TOUR[i];
 Object.assign(ACT, {
   liens() { ouvre('liens'); }, idee() { ouvre('idee'); },
   ideet(t) { V.idee = { ...V.idee, t, x: v_('itx') }; feuille(); },
-  async ideeok() { const o = V.idee, x = v_('itx'); if (x.length < 8) return toast('Décris un peu plus, en quelques mots'); const m = { type: { bug: 'Bug', idee: 'Idée', mieux: 'Amélioration' }[o.t], msg: x, app: $('#iap')?.checked ? appareil() : '', v: 'Magma ' + VERSION };
-    V.ienv = 1; feuille(); try { if (!navigator.onLine) throw 0; await envoieIdee(m); V.idee = null; V.ienv = 0; retour(); toast('Merci, ton message est parti'); } catch { LS.set('mg:idees', [...LS.get('mg:idees', []), m]); V.idee = null; V.ienv = 0; retour(); toast('Pas de réseau : il partira tout seul au retour d’internet'); } },
+  ideeok() { const o = V.idee, x = v_('itx'); if (x.length < 8) return toast('Décris un peu plus, en quelques mots'); const m = { type: { bug: 'Bug', idee: 'Idée', mieux: 'Amélioration' }[o.t], msg: x, app: $('#iap')?.checked ? appareil() : '', v: 'Magma ' + VERSION, t: Date.now() };
+    /* l'envoi se fait en arrière-plan : rien n'attend, et sans réseau le message part plus tard tout seul */
+    LS.set('mg:idees', [...LS.get('mg:idees', []), m]); V.idee = null; retour(); toast('Merci, ton message est enregistré'); videIdees(); },
   tourav() { V.tour = (V.tour || 0) + 1; feuille(); }, tourfin() { V.tour = 0; LS.set('mg:tour', 1); retour(); },
 });
 document.addEventListener('input', e => { if (e.target.id === 'itx' && V.idee) V.idee.x = e.target.value; });
