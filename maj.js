@@ -1,8 +1,9 @@
 // Magma, par lopamplemousse. Tous droits réservés.
 // Mises à jour automatiques et notifications. Tout se passe sur l'appareil.
-const VERSION = 19, NOUVEAU = [
-  'Magma reconnaît quand elle est déjà installée sur l’ordinateur et te dit comment l’ouvrir.',
-  'Installer l’app : un bouton sur l’accueil, dans Moi et dans le menu de côté sur ordinateur.'];
+const VERSION = 20, NOUVEAU = [
+  'Encyclopédie du sport : 53 grands articles et 57 faits divers, du marathon le plus fou de l’histoire aux légendes de la boxe.',
+  'Une recherche dans l’encyclopédie, et un article ou un fait divers au hasard.',
+  'Chaque page d’histoire d’un sport propose ses grands articles et ses faits divers.'];
 const NOTIF = { tout: 1, repos: 1, maj: 1, ...LS.get('mg:notif', {}) }, notifSauve = () => LS.set('mg:notif', NOTIF);
 const notifOK = () => typeof Notification !== 'undefined' && Notification.permission === 'granted';
 const notifPossible = () => typeof Notification !== 'undefined' && 'serviceWorker' in navigator;
