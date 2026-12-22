@@ -1,8 +1,8 @@
 // Magma, par lopamplemousse. Tous droits réservés.
 // Mises à jour automatiques et notifications. Tout se passe sur l'appareil.
-const VERSION = 31, NOUVEAU = [
-  'Encyclopédie : guides de musculation (soulevé de terre, développé couché, séries et répétitions, corps entier ou séances séparées, vingt façons de faire des pompes, tempo) et de course (footing lent, foulée, renforcement du coureur, tapis, courir à jeun, 5 km plus vite).',
-  'Légendes : Cruyff, Beckenbauer, Kopa, Platini, Billie Jean King, Arthur Ashe, Althea Gibson, Navratilova. Science : sauna, commotion cérébrale, âge du pic de performance, ampoules, à quelle heure s’entraîner, la vision du sportif, musculation et tension.'];
+const VERSION = 32, NOUVEAU = [
+  'Encyclopédie : héros paralympiques (classifications, Zanardi, Marie-Amélie Le Fur, Trischa Zorn, rugby fauteuil, cécifoot, Tatyana McFadden) et grandes aventures (Catherine Destivelle, Kukuczka, Nirmal Purja, Lynne Cox, Diana Nyad, Alain Robert).',
+  'Sport et armées : chasseurs alpins, rompre le pas sur les ponts, pompiers de Paris, plan 5BX, sport et blessures invisibles, centre commando. Bien manger : repas avant compétition, petit-déjeuner, boissons, végétarien, ultra-transformés, sel.'];
 const NOTIF = { tout: 1, repos: 1, maj: 1, ...LS.get('mg:notif', {}) }, notifSauve = () => LS.set('mg:notif', NOTIF);
 const notifOK = () => typeof Notification !== 'undefined' && Notification.permission === 'granted';
 const notifPossible = () => typeof Notification !== 'undefined' && 'serviceWorker' in navigator;
