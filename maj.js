@@ -1,8 +1,8 @@
 // Magma, par lopamplemousse. Tous droits réservés.
 // Mises à jour automatiques et notifications. Tout se passe sur l'appareil.
-const VERSION = 30, NOUVEAU = [
-  'Encyclopédie : près de cent nouveaux faits divers dans les grands thèmes (science, guides, légendes, aventures, armées, Jeux). Combat : kendo, aïkido, Karéline contre Gardner, le combat de 110 rounds, Hagler contre Hearns, Sarah Ourahmoune, les gants de boxe.',
-  'Souplesse et respiration : Bob Anderson, cohérence cardiaque, méthode Feldenkrais, pilates au sol, la souplesse des gymnastes, yin yoga. Grands Jeux : Berlin 1936, Melbourne 1956, Munich 1972, Séoul 1988, Babe Didrikson, Atlanta 1996, Athènes 2004.'];
+const VERSION = 31, NOUVEAU = [
+  'Encyclopédie : guides de musculation (soulevé de terre, développé couché, séries et répétitions, corps entier ou séances séparées, vingt façons de faire des pompes, tempo) et de course (footing lent, foulée, renforcement du coureur, tapis, courir à jeun, 5 km plus vite).',
+  'Légendes : Cruyff, Beckenbauer, Kopa, Platini, Billie Jean King, Arthur Ashe, Althea Gibson, Navratilova. Science : sauna, commotion cérébrale, âge du pic de performance, ampoules, à quelle heure s’entraîner, la vision du sportif, musculation et tension.'];
 const NOTIF = { tout: 1, repos: 1, maj: 1, ...LS.get('mg:notif', {}) }, notifSauve = () => LS.set('mg:notif', NOTIF);
 const notifOK = () => typeof Notification !== 'undefined' && Notification.permission === 'granted';
 const notifPossible = () => typeof Notification !== 'undefined' && 'serviceWorker' in navigator;
