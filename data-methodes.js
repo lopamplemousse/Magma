@@ -107,7 +107,7 @@ function g6vivant(s, e) { // ajuste la séance du jour : toujours quatre exercic
       if (j) { const out = ex[j].n; ex[j] = { ...aj, s: 8, r: 8, rest: ex[j].rest, rir: ex[j].rir, ss: 0 }; dit.push(`${pq} : aujourd’hui, « ${aj.n.toLowerCase()} » remplace « ${out.toLowerCase()} ». Toujours quatre exercices.`); } } }
   return { ...s, ex, coach: [s.coach, ...dit].filter(Boolean).join(' ') };
 }
-MUSCU.push({ id:'g-gironda6', disc:'muscu', n:'Classic Physique 8×8', by:'Vince Gironda, version Magma', own:1, lvl:3, days:6, weeks:12, goal:'Masse', vivant: g6vivant,
+MUSCU.push({ id:'g-gironda6', disc:'muscu', n:'VI', by:'Vince Gironda, version Magma', own:1, lvl:3, days:6, weeks:12, goal:'Masse', vivant: g6vivant,
   d:'Six séances par semaine et un jour de repos. Quatre exercices par séance, toujours huit séries de huit avec 30 secondes de repos. Pensé pour un physique complet et esthétique : haut des pecs, largeur du dos, épaules rondes, bras, jambes et abdos, chacun travaillé deux fois par semaine. Les exercices changent toutes les quatre semaines ; la quatrième semaine garde le 8 × 8 avec des charges plus légères. Chaque séance s’adapte à tes séries notées, à la fatigue de tes muscles et aux séances manquées.',
   wk: g6wk });
 
