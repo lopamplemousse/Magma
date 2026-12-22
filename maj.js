@@ -1,8 +1,8 @@
 // Magma, par lopamplemousse. Tous droits réservés.
 // Mises à jour automatiques et notifications. Tout se passe sur l'appareil.
-const VERSION = 26, NOUVEAU = [
-  'Encyclopédie : de grands récits longs à lire. Sandow et Arnold, l’histoire du marathon, du Tour de France, de la Coupe du monde, du CrossFit, de la force athlétique, de l’escalade, K2 et Nanga Parbat, la Manche à la nage, le Paris-Dakar, la Route du Rhum.',
-  'Nouveaux portraits : Suzanne Lenglen, les Mousquetaires, Killy, Lomu, Tony Parker, Yannick Noah, Laure Manaudou, Jeannie Longo. Sport et armées : Georges Hébert, les sportifs de 14-18, rester en forme en espace confiné. Science : graisses, fer et vitamine D, force et cerveau, os, douleur, balance.'];
+const VERSION = 27, NOUVEAU = [
+  'Encyclopédie : grands récits du combat (Ali contre Foreman à Kinshasa, la trilogie Ali-Frazier, la boxe cubaine, l’histoire du MMA, Shaolin, le judo en France) et des grands Jeux (Rome 1960, Tokyo 1964, Lake Placid 1980, Albertville 1992, Pékin 2008, Londres 2012).',
+  'Guides pour la vraie vie : sieste et sommeil en morceaux, décalage horaire et travail de nuit, bien manger sans choix, sprinter, abdominaux, côtes et escaliers. Portraits : Djokovic, Messi, Ronaldo, Kobe Bryant, Tom Brady, Sébastien Loeb, Antoine Dupont.'];
 const NOTIF = { tout: 1, repos: 1, maj: 1, ...LS.get('mg:notif', {}) }, notifSauve = () => LS.set('mg:notif', NOTIF);
 const notifOK = () => typeof Notification !== 'undefined' && Notification.permission === 'granted';
 const notifPossible = () => typeof Notification !== 'undefined' && 'serviceWorker' in navigator;
