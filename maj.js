@@ -1,8 +1,8 @@
 // Magma, par lopamplemousse. Tous droits réservés.
 // Mises à jour automatiques et notifications. Tout se passe sur l'appareil.
-const VERSION = 34, NOUVEAU = [
-  'Encyclopédie : légendes de l’hiver (Eddie l’Aigle, bobsleigh jamaïcain, curling, Sonja Henie, Marit Bjørgen, Bjørndalen) et du vélo (Indurain, Fignon, Pogačar, Marianne Vos, Chris Hoy, Pauline Ferrand-Prévot).',
-  'Force et hybride : géants du strongman, pierres d’Atlas, girevoy sport, ski-erg, stratégie Hyrox, ceinture et sangles. Poids du corps et récupération : muscle-up, pistol squat, L-sit et dips, huit semaines de calisthénie, sophrologie, massage, méthode Wim Hof et ses dangers.'];
+const VERSION = 35, NOUVEAU = [
+  'L’encyclopédie atteint 20 heures de lecture : près de 600 grands articles et plus de 300 faits divers, tous lisibles hors ligne dans l’onglet Lire.',
+  'Derniers ajouts : légendes des sports collectifs (Gretzky, Magic et Bird, Chamberlain, Babe Ruth, Jackie Robinson, Tendulkar), grands chemins (Patrouille des glaciers, sentiers américains, Compostelle, GR20), la tête du sportif, histoires olympiques, guides d’endurance, portraits (Isinbayeva, Mo Farah, Vezzali, Lavillenie, Estanguet, Manaudou), idées reçues, naissance du basket, du volley et du badminton.'];
 const NOTIF = { tout: 1, repos: 1, maj: 1, ...LS.get('mg:notif', {}) }, notifSauve = () => LS.set('mg:notif', NOTIF);
 const notifOK = () => typeof Notification !== 'undefined' && Notification.permission === 'granted';
 const notifPossible = () => typeof Notification !== 'undefined' && 'serviceWorker' in navigator;
