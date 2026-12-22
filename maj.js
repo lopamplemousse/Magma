@@ -1,8 +1,8 @@
 // Magma, par lopamplemousse. Tous droits réservés.
 // Mises à jour automatiques et notifications. Tout se passe sur l'appareil.
-const VERSION = 33, NOUVEAU = [
-  'Encyclopédie : légendes de la piste (Fraser-Pryce, Allyson Felix, Faith Kipyegon, Sifan Hassan, Bekele, Tirunesh Dibaba) et du combat (Saori Yoshida, Ryoko Tani, Lomachenko, Laila Ali, Kayla Harrison, Clarisse Agbégnénou).',
-  'Histoires du sport moderne : naissance du football en 1863, Thomas Arnold, premiers championnats de France, Léo Lagrange, sport ouvrier, Tour de France des femmes, piscines Tournesol. Guides pour durer : objectifs, reprendre après une maladie, courir en club, carnet, dix minutes le matin, s’échauffer selon son sport, choisir sa salle.'];
+const VERSION = 34, NOUVEAU = [
+  'Encyclopédie : légendes de l’hiver (Eddie l’Aigle, bobsleigh jamaïcain, curling, Sonja Henie, Marit Bjørgen, Bjørndalen) et du vélo (Indurain, Fignon, Pogačar, Marianne Vos, Chris Hoy, Pauline Ferrand-Prévot).',
+  'Force et hybride : géants du strongman, pierres d’Atlas, girevoy sport, ski-erg, stratégie Hyrox, ceinture et sangles. Poids du corps et récupération : muscle-up, pistol squat, L-sit et dips, huit semaines de calisthénie, sophrologie, massage, méthode Wim Hof et ses dangers.'];
 const NOTIF = { tout: 1, repos: 1, maj: 1, ...LS.get('mg:notif', {}) }, notifSauve = () => LS.set('mg:notif', NOTIF);
 const notifOK = () => typeof Notification !== 'undefined' && Notification.permission === 'granted';
 const notifPossible = () => typeof Notification !== 'undefined' && 'serviceWorker' in navigator;
