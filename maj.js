@@ -1,8 +1,8 @@
 // Magma, par lopamplemousse. Tous droits réservés.
 // Mises à jour automatiques et notifications. Tout se passe sur l'appareil.
-const VERSION = 28, NOUVEAU = [
-  'Encyclopédie, sport et armées : le commando Kieffer, le pentathlon militaire, la Hell Week, les Gurkhas, préparer un test physique, la Légion étrangère, l’armée des champions.',
-  'Histoires d’autres sports (ping-pong, pétanque, golf, handball, Six Nations, skate, échecs), science (blessures musculaires, arthrose, ventre du coureur, sueur, poigne, apprendre un geste, cœur du sportif) et guides du petit matériel (élastiques, sangles, gilet lesté, rouleau, marche nordique, eau libre, vélo de route).'];
+const VERSION = 29, NOUVEAU = [
+  'Encyclopédie, grandes aventures : Tabarly, Slocum, Annie Londonderry à vélo, Ranulph Fiennes, Erling Kagge, Robyn Davidson et ses chameaux, l’Atlantique à la rame. Courses légendaires : Western States, UTMB, Barkley, Badwater, ekiden, parkrun, les Rarámuri.',
+  'Force : les hommes forts de la Belle Époque, Katie Sandwina, Muscle Beach, street workout, planche et front lever, musculation après 50 ans. Vélo et épreuves combinées : record de l’heure, Tour des Flandres, pentathlon moderne, décathlon, l’histoire d’Hyrox, Tia-Clair Toomey.'];
 const NOTIF = { tout: 1, repos: 1, maj: 1, ...LS.get('mg:notif', {}) }, notifSauve = () => LS.set('mg:notif', NOTIF);
 const notifOK = () => typeof Notification !== 'undefined' && Notification.permission === 'granted';
 const notifPossible = () => typeof Notification !== 'undefined' && 'serviceWorker' in navigator;
