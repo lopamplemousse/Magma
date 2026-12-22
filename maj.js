@@ -1,8 +1,6 @@
 // Magma, par lopamplemousse. Tous droits réservés.
 // Mises à jour automatiques et notifications. Tout se passe sur l'appareil.
-const VERSION = 35, NOUVEAU = [
-  'L’encyclopédie atteint 20 heures de lecture : près de 600 grands articles et plus de 300 faits divers, tous lisibles hors ligne dans l’onglet Lire.',
-  'Derniers ajouts : légendes des sports collectifs (Gretzky, Magic et Bird, Chamberlain, Babe Ruth, Jackie Robinson, Tendulkar), grands chemins (Patrouille des glaciers, sentiers américains, Compostelle, GR20), la tête du sportif, histoires olympiques, guides d’endurance, portraits (Isinbayeva, Mo Farah, Vezzali, Lavillenie, Estanguet, Manaudou), idées reçues, naissance du basket, du volley et du badminton.'];
+const VERSION = 36, NOUVEAU = ["Nouveau programme : Gironda 8×8 sur six jours, avec un jour de repos. Chaque séance s’adapte à tes séries notées, à la fatigue de tes muscles et aux séances manquées.", "Avant le jour est aussi rangé dans la liste Muscu."];
 const NOTIF = { tout: 1, repos: 1, maj: 1, ...LS.get('mg:notif', {}) }, notifSauve = () => LS.set('mg:notif', NOTIF);
 const notifOK = () => typeof Notification !== 'undefined' && Notification.permission === 'granted';
 const notifPossible = () => typeof Notification !== 'undefined' && 'serviceWorker' in navigator;

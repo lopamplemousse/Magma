@@ -70,6 +70,45 @@ const METHODES = [
 ].map(p => ({ disc: 'muscu', ...p }));
 MUSCU.push(...METHODES);
 
+/* ---------- Gironda 8×8 sur six jours : six jours de travail, un jour de repos, des séances qui suivent ta fatigue ---------- */
+const G6 = [ // trois séances faites deux fois, trois versions selon le cycle de quatre semaines
+  ['Pectoraux, dos, épaules', ['idb tir lat rear', 'ibp cltir dbo face', 'dbp tir lat rear']],
+  ['Jambes et abdos', ['hack lcurl lext calf', 'sq lcurl press scalf', 'press rdl lext calf'], 1],
+  ['Bras', ['pcurl tri ham otri', 'curl skull icurl tri', 'pcurl otri ham bdip']],
+  ['Pectoraux, dos, épaules (bis)', ['dbp srow dbo pull', 'idb row lat rear', 'ibp srow dbo face']],
+  ['Jambes et abdos (bis)', ['press rdl lext scalf', 'hack rdl lext calf', 'hack lcurl press scalf'], 1],
+  ['Bras (bis)', ['curl skull icurl bdip', 'pcurl otri ham bdip', 'curl tri icurl skull']] ];
+const G6_SEM = [[6, 45, 3, 'Mise en route', 'Six séries de huit, 45 s de repos. Prends une charge que tu pourrais lever une quinzaine de fois : la densité fera le travail.'],
+  [8, 45, 2, 'Huit séries', 'Huit séries de huit, 45 s de repos. Garde la même charge sur toutes les séries, même si les dernières piquent.'],
+  [8, 30, 2, 'Le vrai 8×8', 'Le vrai 8×8 : 30 s de repos. Lance le chrono dès que tu reposes la charge.'],
+  [4, 60, 4, 'Semaine allégée', 'Semaine allégée : quatre séries, charges plus légères. Tu encaisses les trois semaines d’avant pour repartir plus fort.']];
+const g6wk = w => { const c = Math.floor((w - 1) / 4) % 3, [n, r, rir, t, coach] = G6_SEM[(w - 1) % 4];
+  return G6.map(([nom, L, ab], j) => ({ ...S('Jour ' + (j + 1) + ' — ' + nom, L[c].split(' ').map(x => `${x} ${n}x8 ${r} r${rir}`).join(';') + (ab ? `;leg ${n < 6 ? 2 : 3}x15 30` : ''), t), coach })); };
+const G6_TES = { pec: 'tes pectoraux', dors: 'ton dos', delt: 'tes épaules', quad: 'tes quadriceps', isch: 'tes ischios', biceps: 'tes biceps', triceps: 'tes triceps' };
+const G6_EX = { pec: 'dbp', dors: 'srow', delt: 'lat', quad: 'lext', isch: 'lcurl', biceps: 'ham', triceps: 'tri' };
+function g6vivant(s, e) { // ajuste la séance du jour selon tes dernières séances, tes muscles et ce que tu as manqué
+  const wc = (e.w - 1) % 4, hh = e.h ? +e.h.slice(0, 2) + +e.h.slice(3, 5) / 60 : 18, t = Math.max(Date.now(), jour(e.date).getTime() + hh * 36e5), F = fatigue(t);
+  const prin = c => Object.entries(muscles(c)).filter(x => x[1] >= .8).map(x => x[0]), libre = c => prin(c).every(m => (F[m] || 0) < .3);
+  const L = logs().filter(l => l.run === e.run && l.ex?.length && l.date <= e.date && ecart(l.date, e.date) <= 8).slice(-3);
+  let n = 0, dur = 0, fac = 0; for (const l of L) for (const x of l.ex) { if (x.c === 'leg' || x.ty === 'R') continue; n++; const manque = x.sets.length < (x.s || 0) || x.sets.some(q => q[1] < (x.r || 8)); if (x.rir === 0 || manque || x.sets.some(q => q[2] === 'e')) dur++; else if (x.rir >= 4) fac++; }
+  const ex = s.ex.map(x => ({ ...x })), dit = [], gros = x => x.c !== 'leg', fat = forme('muscu') < 1, ral = wc < 3 && (fat || L.length >= 2 && n && dur / n >= .5), tendu = n && dur / n >= .25, facile = L.length >= 2 && n && !dur && fac / n >= .6;
+  if (ral) { ex.filter(gros).forEach(x => { x.s = Math.min(x.s, 5); x.rest = Math.max(x.rest, 45); x.rir = 4; }); dit.push(fat ? 'Tu as signalé de la fatigue : séance allégée, cinq séries de huit, 45 s de repos et des charges un peu plus légères.' : 'Tes dernières séances ont été dures : aujourd’hui cinq séries de huit, 45 s de repos et des charges un peu plus légères. Tu repars à fond à la suivante.'); }
+  else if (wc < 3 && tendu) { ex.filter(gros).forEach(x => { x.rest += 15; }); dit.push('Quelques séries ont coincé dernièrement : 15 s de repos en plus aujourd’hui. Même charge, vise toutes les reps.'); }
+  else if (wc < 3 && facile) { if (ex.some(x => gros(x) && x.rest > 30)) { ex.filter(gros).forEach(x => { x.rest = 30; }); dit.push('Tout passait facilement : repos ramené à 30 s, comme le vrai 8×8.'); } else dit.push('Tout passait facilement : les charges montent aujourd’hui.'); }
+  if (wc < 3 && !ral) { const las = new Set(); ex.filter(gros).forEach(x => { const m = prin(x.c).filter(m => (F[m] || 0) >= .6); if (m.length && x.s > 4) { x.s = Math.max(4, x.s - 2); m.forEach(k => las.add(k)); } }); if (las.size) dit.push(`Encore fatigués : ${[...las].map(m => MUS[m].toLowerCase()).join(', ')}. Deux séries de moins sur ces exercices.`); }
+  if (wc < 3 && !ral && !tendu) { const p = prog(e.prog), deja = new Set(ex.flatMap(x => prin(x.c))); let aj = null, pq = '';
+    const rat = [...tous('rate').filter(x => x.id?.startsWith('rate-' + e.run + '.') && x.date <= e.date && ecart(x.date, e.date) <= 6).map(x => x.id.slice(5)),
+      ...occurrences().filter(o => o.run === e.run && !o.log && o.key !== e.key && o.date < auj() && o.date < e.date && ecart(o.date, e.date) <= 6).map(o => o.key)];
+    for (const k of rat) { const [w, i] = k.split('.').slice(-2).map(Number), s0 = w && seance(p, w, i), x0 = s0?.ex?.find(x => gros(x) && prin(x.c).every(m => !deja.has(m)) && libre(x.c)); if (x0) { aj = x0; pq = `${x0.n.toLowerCase()}, de la séance « ${s0.n.replace(/^Jour \d+ — /, '').toLowerCase()} » que tu n’as pas faite`; break; } }
+    if (!aj && facile) { const V = {}; for (const l of logs()) if (l.date <= e.date && ecart(l.date, e.date) <= 6) for (const [m, v] of Object.entries(effort(l))) V[m] = (V[m] || 0) + v;
+      const m = Object.keys(G6_EX).filter(m => !deja.has(m) && (F[m] || 0) < .3 && (V[m] || 0) < 12).sort((a, b) => (V[a] || 0) - (V[b] || 0))[0]; if (m) { aj = lireExo(G6_EX[m] + ' 5x8 30 r2'); pq = `${aj.n.toLowerCase()}, parce que ${G6_TES[m]} ont peu travaillé ces sept derniers jours`.replace('ton dos ont', 'ton dos a'); } }
+    if (aj) { ex.push({ ...aj, s: 5, r: 8, rest: 30, rir: 2, ss: 0 }); dit.push('Ajouté en fin de séance : ' + pq + '. Cinq séries de huit.'); } }
+  return { ...s, ex, coach: [s.coach, ...dit].filter(Boolean).join(' ') };
+}
+MUSCU.push({ id:'g-gironda6', disc:'muscu', n:'Gironda 8×8, six jours', by:'Vince Gironda, version Magma', own:1, lvl:3, days:6, weeks:12, goal:'Masse', vivant: g6vivant,
+  d:'Six jours de travail, un jour de repos. Trois séances faites deux fois par semaine : haut du corps, jambes et abdos, bras. Huit séries de huit, avec un repos qui descend de 45 à 30 secondes. Les exercices changent toutes les quatre semaines, la quatrième semaine est allégée. Chaque séance s’adapte : à tes dernières séries notées, à la fatigue de tes muscles, et aux séances manquées, que l’app rattrape en ajoutant un exercice.',
+  wk: g6wk });
+
 /* ---------- course : vingt programmes, dont des préparations longues ---------- */
 const cacheP = (T, ids) => T.forEach(p => { if (ids.includes(p.id)) p.cache = 1; });
 cacheP(COURSE, ['c-base2', 'c-5k3', 'c-10k3', 'c-semi3', 'c-mar2', 'c-vma3', 'c-8k', 'c-base5']);

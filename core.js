@@ -38,7 +38,7 @@ function fusion(loin) { // import d'une sauvegarde : le plus récent gagne, él�
 
 /* ---------- programmes ---------- */
 const NIV = ['', 'Débutant', 'Confirmé', 'Avancé'], DISC = Object.fromEntries(Object.entries(SPORTS).map(([k, v]) => [k, v.n])); DISC.autre = 'Autre sport';
-const PERSOP = { id: 'perso', disc: 'mix', n: 'Avant le jour', by: 'Magma', own: 1, lvl: 2, days: 11, weeks: 16, goal: 'Muscu et course', d: 'Six séances de muscu le matin et cinq cardios le soir, sur seize semaines. Perdre du gras, garder le muscle, remonter la force. Les charges se règlent sur tes perfs.' };
+const PERSOP = { id: 'perso', disc: 'mix', aussi: 'muscu', n: 'Avant le jour', by: 'Magma', own: 1, lvl: 2, days: 11, weeks: 16, goal: 'Muscu et course', d: 'Six séances de muscu le matin et cinq cardios le soir, sur seize semaines. Perdre du gras, garder le muscle, remonter la force. Les charges se règlent sur tes perfs.' };
 const TOUS_P = [PERSOP, ...MUSCU, ...COURSE, ...CROSS, ...PLUS, ...MIX], CAT = TOUS_P.filter(p => !p.cache), CATI = Object.fromEntries(TOUS_P.map(p => [p.id, p])); // les programmes « cache » ne sont plus proposés mais restent lisibles
 const mesProgs = () => tous('prog').map(p => ({ ...p, disc: 'muscu', by: 'Toi', mien: 1, days: p.ses.length, weeks: p.weeks || 8, goal: p.goal || 'Personnel', lvl: p.lvl || 2, d: p.d || '', wk: () => p.ses }));
 const prog = id => CATI[id] || mesProgs().find(p => p.id === id);
@@ -134,7 +134,7 @@ function titre(e) {
   const k = e.prog + '.' + e.w + '.' + e.i + (prog(e.prog).mien ? B.it[e.prog].u : ''); if (!cacheT.has(k)) { const s = seance(prog(e.prog), e.w, e.i) || { n: 'Séance' }; cacheT.set(k, { n: s.n, sub: s.sub || '', disc: s.disc || 'muscu', q: s.q }); } return cacheT.get(k);
 }
 function seanceDe(e) { // séance complète d'un événement du calendrier
-  let s; if (e.libre) s = e.ref?.carte ? { ...CARTE[e.ref.carte[0]][e.ref.carte[1]], disc: e.ref.carte[0] } : e.ref?.wod ? { n: wod(e.ref.wod)?.n, disc: 'cross', wod: e.ref.wod } : e.ref?.prog ? seance(prog(e.ref.prog), e.ref.w, e.ref.i) : { n: e.n, disc: e.disc, vide: 1 }; else s = seance(prog(e.prog), e.w, e.i);
+  let s; if (e.libre) s = e.ref?.carte ? { ...CARTE[e.ref.carte[0]][e.ref.carte[1]], disc: e.ref.carte[0] } : e.ref?.wod ? { n: wod(e.ref.wod)?.n, disc: 'cross', wod: e.ref.wod } : e.ref?.prog ? seance(prog(e.ref.prog), e.ref.w, e.ref.i) : { n: e.n, disc: e.disc, vide: 1 }; else { s = seance(prog(e.prog), e.w, e.i); const p_ = prog(e.prog); if (p_?.vivant && s?.ex?.length) s = p_.vivant(s, e); }
   if (e.ry && s.ex?.length) s = { ...s, ex: s.ex.map((x, j) => x.ty === 'R' || x.p || x.max ? x : { ...x, s: e.ry < 0 ? Math.max(2, x.s - 1) : j < 2 ? x.s + 1 : x.s }) }; else if (e.ry < 0 && s.et) s = tenir(s, Math.round(duree(s) * .75));
   if (s?.ex?.length) s = adapte(s, lieuDe(e), e.sans); if (s?.flow) s = auSol(s);
   return tenir(s, e.mx || (e.prog === 'perso' ? 0 : get('set-dispo')?.max));
