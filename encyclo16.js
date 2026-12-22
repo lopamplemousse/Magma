@@ -1,0 +1,156 @@
+// Magma, par lopamplemousse. Tous droits réservés.
+// Encyclopédie du sport, partie 16 : légendes et histoires des autres sports (1).
+
+art('leg', 'Une histoire du football', 'Dossier', [
+  "Le football est le sport le plus populaire de la planète. Des milliards de personnes le regardent, des centaines de millions le pratiquent. Son histoire commence pourtant dans le chaos des jeux de village, bien avant les stades géants.",
+  "## Des jeux de balle très anciens",
+  "Presque toutes les civilisations ont connu des jeux de balle au pied. En Chine, le cuju se pratiquait il y a plus de deux mille ans, avec une balle de cuir à faire passer dans un filet. Au Japon, le kemari consistait à garder la balle en l’air le plus longtemps possible, entre nobles.",
+  "En Europe, au Moyen Âge, la soule opposait des villages entiers dans des parties sans règles précises, où l’on se disputait une balle à travers champs et rivières. Les blessés étaient fréquents, et plusieurs rois tentèrent d’interdire ces jeux.",
+  "## La naissance des règles en Angleterre",
+  "Au XIXe siècle, les écoles anglaises jouent chacune à leur façon : certaines autorisent à prendre le ballon à la main, d’autres non. Le 26 octobre 1863, dans une taverne de Londres, des représentants de clubs fondent la Football Association et adoptent des règles communes, qui interdisent de porter le ballon à la main.",
+  "Ceux qui veulent continuer à jouer à la main se séparent : ils formeront le rugby. Le football association, qu’on appelle soccer dans les pays anglophones, se répand ensuite dans tout l’Empire britannique, porté par les marins, les ingénieurs et les commerçants.",
+  "## La conquête du monde",
+  "En 1904, plusieurs fédérations européennes, dont la France, fondent à Paris la Fédération internationale de football association, la FIFA. En 1930, en Uruguay, se dispute la première Coupe du monde, gagnée par le pays hôte.",
+  "Le football devient le sport roi en Amérique du Sud, où il prend un style propre, plus technique, plus créatif. Le Brésil, avec Pelé, remporte trois Coupes du monde entre 1958 et 1970, et fait du football un art.",
+  "## Les grandes évolutions",
+  "Au fil des décennies, le jeu change profondément. Dans les années 1970, les Pays-Bas de Johan Cruyff inventent le « football total », où chaque joueur peut occuper n’importe quel poste. Les entraîneurs deviennent des tacticiens.",
+  "La préparation physique transforme aussi le sport : un joueur de haut niveau parcourt aujourd’hui environ dix à douze kilomètres par match, avec de nombreux sprints. L’arrivée de la télévision, puis des droits télévisés, fait exploser les budgets des clubs.",
+  "Les règles évoluent : les cartons jaunes et rouges apparaissent à la Coupe du monde de 1970, la règle de la passe en retrait au gardien en 1992, l’assistance vidéo à l’arbitrage à la fin des années 2010.",
+  "## La France et le football",
+  "La France connaît ses premiers grands moments avec l’équipe de Raymond Kopa et Just Fontaine, troisième de la Coupe du monde 1958, où Fontaine marque treize buts, un record qui tient toujours. Puis viennent Michel Platini et le titre européen de 1984.",
+  "En 1998, l’équipe de France remporte sa première Coupe du monde, à domicile, avec deux buts de Zinédine Zidane en finale contre le Brésil. Vingt ans plus tard, en 2018, elle gagne à nouveau en Russie, portée notamment par Kylian Mbappé.",
+  "## Le football féminin",
+  "Le football féminin connaît un premier essor en Angleterre pendant et après la Première Guerre mondiale : certains matchs attirent des dizaines de milliers de spectateurs. En 1921, la fédération anglaise interdit aux femmes de jouer sur les terrains de ses clubs. L’interdiction ne sera levée qu’en 1971.",
+  "La première Coupe du monde féminine officielle a lieu en 1991. Depuis, le football féminin grandit très vite, avec des stades pleins et des audiences records.",
+  "## Ce qu’il faut retenir",
+  "Né des jeux de village et codifié dans une taverne londonienne en 1863, le football est devenu le sport universel. Il demande endurance, vitesse, explosivité et intelligence de jeu. Un milieu de terrain moderne fait chaque semaine un travail physique comparable à celui d’un coureur de demi-fond."
+], [W_('Football'), W_('Histoire du football'), W_('Fédération internationale de football association')]);
+
+art('leg', 'Une histoire du rugby', 'Dossier', [
+  "Le rugby est né, dit la légende, d’un geste de désobéissance. Il est devenu un sport mondial, réputé pour son engagement physique extrême et son respect de l’arbitre. Ce dossier retrace son histoire.",
+  "## La légende de William Webb Ellis",
+  "Selon la légende, en 1823, dans l’école de la ville de Rugby, en Angleterre, un élève nommé William Webb Ellis aurait pris le ballon à la main pendant une partie de football et couru avec. Cette histoire n’a été racontée que des décennies plus tard, et les historiens doutent fortement qu’elle soit vraie.",
+  "Mais la légende a eu du succès : le trophée de la Coupe du monde de rugby porte aujourd’hui le nom de Webb Ellis. Ce qui est certain, c’est que l’école de Rugby a joué un rôle important dans la mise au point des premières règles écrites du jeu à la main, dans les années 1840.",
+  "## La séparation avec le football",
+  "En 1863, quand la Football Association interdit de porter le ballon à la main, les partisans du jeu à la main se séparent. En 1871, ils fondent la Rugby Football Union, en Angleterre. Le premier match international oppose l’Écosse à l’Angleterre la même année.",
+  "En 1895, une nouvelle séparation a lieu : des clubs du nord de l’Angleterre, plus populaires, veulent pouvoir indemniser leurs joueurs, souvent ouvriers, pour les journées de travail perdues. Ils créent une ligue qui donnera naissance au rugby à XIII. Le rugby à XV restera officiellement amateur jusqu’en 1995.",
+  "## Le rugby dans le monde",
+  "Le rugby se répand dans l’Empire britannique : Nouvelle-Zélande, Australie, Afrique du Sud, et dans certaines régions de France, en particulier le Sud-Ouest. En Nouvelle-Zélande, il devient presque une religion. Les All Blacks, l’équipe nationale, exécutent avant chaque match le haka, une danse traditionnelle maorie.",
+  "La première Coupe du monde a lieu en 1987, organisée par la Nouvelle-Zélande et l’Australie. En 1995, en Afrique du Sud, qui sort de l’apartheid, Nelson Mandela remet le trophée au capitaine sud-africain François Pienaar, en portant le maillot de l’équipe. Ce moment est resté l’un des plus symboliques de l’histoire du sport.",
+  "## La France et le rugby",
+  "La France rejoint le Tournoi des Cinq Nations, aujourd’hui des Six Nations, au début du XXe siècle. Le championnat de France est l’un des plus anciens, et le Sud-Ouest en est le berceau. Les Bleus ont atteint plusieurs finales de Coupe du monde sans la gagner, et ont organisé l’édition 2023.",
+  "## Un sport physique extrême",
+  "Le rugby moderne demande un mélange rare de qualités : force pour les mêlées et les rucks, vitesse pour les ailiers, endurance pour tenir 80 minutes, résistance aux chocs répétés. Les joueurs professionnels sont parmi les athlètes les plus complets du sport.",
+  "Le passage au professionnalisme, en 1995, a transformé les corps : les joueurs sont devenus plus lourds, plus rapides et plus musclés. Cela a aussi augmenté la violence des chocs, et les instances du rugby ont mis en place des protocoles stricts pour les commotions cérébrales.",
+  "## Les valeurs du rugby",
+  "Le rugby est connu pour son respect de l’arbitre, à qui seul le capitaine peut parler, et pour sa tradition de la « troisième mi-temps », où les deux équipes se retrouvent après le match. Ces valeurs sont souvent mises en avant comme un modèle pour les autres sports.",
+  "## Ce qu’il faut retenir",
+  "Né, selon la légende, d’un élève désobéissant, codifié dans les écoles anglaises, le rugby est devenu un sport mondial. Il demande force, vitesse, endurance et courage. Les programmes de préparation physique des rugbymen sont parmi les plus complets du sport, mêlant musculation, sprints et travail de conditionnement."
+], [W_('Rugby à XV'), W_('William Webb Ellis'), W_('Coupe du monde de rugby à XV')]);
+
+art('leg', 'Une histoire du tennis', 'Dossier', [
+  "Avant les raquettes en carbone et les services à plus de 200 km/h, il y avait le jeu de paume, joué à mains nues par les moines et les rois de France. Ce dossier retrace l’histoire du tennis, de la paume à Roland-Garros.",
+  "## Le jeu de paume",
+  "Au Moyen Âge, en France, on joue à la paume : on se renvoie une balle avec la paume de la main, d’abord dans les cloîtres, puis dans des salles construites exprès. Au XVIe siècle, la raquette apparaît. Le jeu devient la passion des rois et des nobles. On compte des centaines de salles de paume à Paris.",
+  "Le mot tennis viendrait du français « tenez », que l’on criait en servant. Le décompte des points, 15, 30, 40, viendrait peut-être des quarts d’une horloge, mais son origine exacte reste mystérieuse. Le mot « love », qui désigne zéro en anglais, viendrait selon une hypothèse de « l’œuf », pour sa forme.",
+  "Le 20 juin 1789, les députés du tiers état, chassés de leur salle, se réunissent dans la salle du jeu de paume de Versailles et jurent de donner une constitution à la France. Le serment du Jeu de paume est l’un des actes fondateurs de la Révolution.",
+  "## La naissance du tennis moderne",
+  "En 1874, un officier britannique, le major Walter Wingfield, dépose le brevet d’un jeu de plein air qu’il appelle sphairistikè, joué sur gazon avec des balles en caoutchouc. Le nom est vite oublié, mais le jeu, rebaptisé lawn tennis, tennis sur gazon, connaît un succès immédiat.",
+  "En 1877, le club de croquet de Wimbledon, près de Londres, organise le premier tournoi. Le tournoi de Wimbledon est aujourd’hui le plus ancien et le plus prestigieux du monde. Les quatre grands tournois, appelés Grand Chelem, sont l’Open d’Australie, Roland-Garros, Wimbledon et l’US Open.",
+  "## Roland-Garros et les Mousquetaires",
+  "Dans les années 1920, quatre joueurs français dominent le tennis mondial : René Lacoste, Henri Cochet, Jean Borotra et Jacques Brugnon. On les surnomme les Quatre Mousquetaires. En 1927, ils remportent la Coupe Davis, la compétition par équipes nationales, aux États-Unis.",
+  "Pour défendre le trophée à domicile l’année suivante, la France construit un nouveau stade près de la porte d’Auteuil, à Paris. Il porte le nom de Roland Garros, aviateur pionnier mort pendant la Première Guerre mondiale. René Lacoste, surnommé le crocodile, créera plus tard une célèbre marque de vêtements avec un crocodile brodé.",
+  "## Suzanne Lenglen, la Divine",
+  "Dans les années 1920, la Française Suzanne Lenglen révolutionne le tennis féminin. Elle joue de façon athlétique, saute, court, attaque, alors que les joueuses de l’époque jouent souvent en longues robes. Elle porte des jupes au genou, les bras nus et un bandeau dans les cheveux, ce qui fait scandale.",
+  "Elle remporte six fois Wimbledon et perd très peu de matchs en carrière. Le court numéro deux de Roland-Garros porte aujourd’hui son nom, et le trophée féminin s’appelle la coupe Suzanne-Lenglen.",
+  "## L’ère Open et les grandes rivalités",
+  "Jusqu’en 1968, les grands tournois sont réservés aux amateurs. Cette année-là, ils s’ouvrent aux professionnels : c’est le début de l’ère Open. Les rivalités deviennent légendaires : Björn Borg contre John McEnroe, Chris Evert contre Martina Navrátilová, puis Pete Sampras contre Andre Agassi.",
+  "Au XXIe siècle, trois hommes dominent le tennis comme jamais : Roger Federer, Rafael Nadal et Novak Djokovic, qui se partagent plus de soixante titres du Grand Chelem. Chez les femmes, Serena Williams marque une époque avec sa puissance et ses vingt-trois titres du Grand Chelem.",
+  "## Un sport très exigeant",
+  "Un match de tennis peut durer plus de quatre heures. Les joueurs enchaînent des milliers de sprints courts, de changements de direction et de frappes explosives. Ils doivent combiner endurance, vitesse, puissance, souplesse et une énorme résistance mentale.",
+  "## Ce qu’il faut retenir",
+  "Né du jeu de paume des moines et des rois, le tennis moderne a été inventé en Angleterre en 1874. Roland-Garros, Wimbledon et les grands champions ont fait sa légende. C’est l’un des sports les plus complets, physiquement et mentalement."
+], [W_('Tennis'), W_('Jeu de paume'), W_('Suzanne Lenglen'), W_('Quatre Mousquetaires')]);
+
+art('leg', 'Une histoire de la natation', 'Dossier', [
+  "Les humains nagent depuis la préhistoire : des peintures rupestres vieilles de plusieurs milliers d’années, dans le désert égyptien, montrent déjà des nageurs. Pourtant, la natation sportive est née très récemment. Ce dossier en retrace l’histoire.",
+  "## De la survie au loisir",
+  "Pendant l’Antiquité, savoir nager est une compétence militaire. Les Grecs et les Romains considèrent qu’un homme qui ne sait ni lire ni nager n’est pas vraiment éduqué. Au Moyen Âge, en Europe, la natation recule, en partie à cause de la peur des épidémies liées à l’eau.",
+  "Au XIXe siècle, les bains publics et les piscines se développent en Angleterre. En 1837, des compétitions de natation sont organisées à Londres. La brasse est alors la nage la plus pratiquée en Europe.",
+  "## Le crawl, une technique venue d’ailleurs",
+  "En 1844, à Londres, deux nageurs amérindiens participent à une compétition et nagent une nage étrange, en battant des jambes et en faisant des mouvements de bras alternés au-dessus de l’eau. Ils battent facilement les nageurs britanniques. Le public trouve leur nage peu élégante.",
+  "À la fin du XIXe siècle, des nageurs ramènent d’Amérique du Sud et du Pacifique des techniques de nage alternée. Le crawl moderne est perfectionné en Australie au début du XXe siècle. Il devient la nage la plus rapide, utilisée en nage libre.",
+  "## Les premiers exploits",
+  "En 1875, le capitaine de la marine marchande britannique Matthew Webb devient le premier à traverser la Manche à la nage, sans aide, de Douvres à Calais, en près de 22 heures, en nageant la brasse. Il devient une célébrité mondiale.",
+  "En 1926, l’Américaine Gertrude Ederle devient la première femme à traverser la Manche. Elle bat le record masculin de l’époque de près de deux heures. À son retour à New York, des millions de personnes l’acclament dans la rue.",
+  "## La natation olympique",
+  "La natation est au programme des premiers Jeux modernes, à Athènes en 1896, en pleine mer. Les femmes nagent aux Jeux à partir de 1912. Les quatre nages, crawl, dos, brasse et papillon, se fixent au milieu du XXe siècle. Le papillon est d’ailleurs né d’une variante de la brasse, avant de devenir une nage à part entière dans les années 1950.",
+  "Johnny Weissmuller, cinq fois champion olympique dans les années 1920, devient ensuite le Tarzan le plus célèbre du cinéma. Mark Spitz remporte sept médailles d’or aux Jeux de Munich en 1972. Michael Phelps fait mieux en 2008 à Pékin, avec huit médailles d’or, et termine sa carrière avec vingt-trois titres olympiques, un record absolu.",
+  "## La France et la natation",
+  "La France a connu de grands nageurs, comme Jean Boiteux, champion olympique en 1952, dont le père, emporté par l’émotion, saute tout habillé dans la piscine pour le féliciter. Laure Manaudou est championne olympique du 400 mètres en 2004. Alain Bernard, Florent Manaudou, Camille Lacourt et beaucoup d’autres ont suivi.",
+  "Aux Jeux de Paris, en 2024, Léon Marchand remporte quatre titres olympiques individuels, devenant l’un des plus grands nageurs de l’histoire française.",
+  "## Un sport complet",
+  "La natation fait travailler presque tous les muscles du corps, sans choc pour les articulations. Elle développe l’endurance, la respiration et la coordination. C’est aussi l’un des sports les plus techniques : à niveau physique égal, un bon nageur va beaucoup plus vite qu’un nageur à la technique approximative.",
+  "## Ce qu’il faut retenir",
+  "La natation est une compétence ancienne devenue un sport moderne au XIXe siècle. Le crawl, venu d’ailleurs, est devenu la nage reine. De Matthew Webb à Léon Marchand, ses héros ont repoussé les limites. Et c’est l’un des meilleurs sports pour compléter l’entraînement, sans fatiguer les articulations."
+], [W_('Natation'), W_('Matthew Webb'), W_('Gertrude Ederle'), W_('Michael Phelps')]);
+
+art('leg', 'Une histoire du ski', 'Dossier', [
+  "Les plus anciens skis connus ont des milliers d’années. Pendant longtemps, ils ont servi à chasser, voyager et combattre dans la neige. Le ski de loisir et de compétition n’est apparu qu’à la fin du XIXe siècle. Ce dossier retrace cette histoire.",
+  "## Des skis millénaires",
+  "Des fragments de skis vieux de plusieurs milliers d’années ont été retrouvés dans des tourbières de Russie, de Scandinavie et de Finlande. Des gravures rupestres en Norvège montrent des chasseurs à ski. En Chine, dans les montagnes de l’Altaï, des peintures anciennes représentent aussi des skieurs.",
+  "Au Moyen Âge, les armées scandinaves utilisent les skis pour se déplacer en hiver. En 1206, selon une histoire célèbre en Norvège, deux soldats à ski auraient sauvé le jeune prince Haakon en le portant à travers les montagnes. La course de la Birkebeiner, qui existe encore, commémore cet exploit.",
+  "## La naissance du ski moderne",
+  "Au XIXe siècle, dans la région de Telemark, en Norvège, un homme nommé Sondre Norheim met au point des fixations qui tiennent le talon et des skis aux bords incurvés, plus faciles à faire tourner. Il invente aussi des techniques de virage. On le considère comme le père du ski moderne.",
+  "En 1888, l’explorateur norvégien Fridtjof Nansen traverse le Groenland à ski. Son récit, publié dans toute l’Europe, donne envie à beaucoup d’essayer. Le ski arrive dans les Alpes, où des Britanniques en vacances l’adoptent avec enthousiasme.",
+  "## Le ski alpin",
+  "Dans les Alpes, la pente est plus raide qu’en Scandinavie. Des pionniers, comme l’Autrichien Mathias Zdarsky puis Hannes Schneider, mettent au point des techniques pour descendre en contrôlant sa vitesse. Le Britannique Arnold Lunn invente le slalom moderne dans les années 1920.",
+  "Le ski alpin entre aux Jeux olympiques d’hiver en 1936. Les remontées mécaniques se développent après la Seconde Guerre mondiale et transforment les montagnes : des stations entières sont construites pour accueillir les skieurs.",
+  "## Les légendes",
+  "En 1968, aux Jeux de Grenoble, le Français Jean-Claude Killy remporte les trois épreuves de ski alpin : descente, slalom géant et slalom. Il devient une star mondiale. Plus tard, l’Italien Alberto Tomba, le Suédois Ingemar Stenmark, l’Autrichien Hermann Maier, les Américains Lindsey Vonn et Mikaela Shiffrin marquent leur époque.",
+  "En ski de fond, les Norvégiens dominent largement, avec des champions comme Bjørn Dæhlie et Marit Bjørgen, qui collectionnent les médailles olympiques. Le ski de fond est souvent cité comme le sport où l’on mesure les VO2max les plus élevées.",
+  "## Le ski et l’armée",
+  "Le ski a longtemps été une compétence militaire. Pendant la guerre d’Hiver, en 1939 et 1940, les soldats finlandais à ski, vêtus de blanc, ont tenu tête à une armée bien plus nombreuse. De nombreuses armées ont des troupes de montagne entraînées au ski, comme les chasseurs alpins en France.",
+  "## Ce qu’il faut retenir",
+  "Les skis existent depuis des millénaires, mais le ski moderne est né en Norvège au XIXe siècle. Le ski alpin s’est développé dans les Alpes, le ski de fond est resté la spécialité des pays nordiques. Le ski de fond est l’un des sports d’endurance les plus complets, qui sollicite tout le corps."
+], [W_('Ski'), W_('Sondre Norheim'), W_('Jean-Claude Killy'), W_('Birkebeinerrennet')]);
+
+art('leg', 'Une histoire du basket', 'Dossier', [
+  "Le basket est l’un des rares grands sports dont on connaît précisément l’inventeur et la date de naissance. Il a été créé en une après-midi, pour occuper des étudiants pendant l’hiver. Ce dossier retrace son histoire.",
+  "## Des paniers à pêches",
+  "En décembre 1891, à Springfield, dans le Massachusetts, un professeur d’éducation physique d’origine canadienne, James Naismith, doit trouver une activité pour une classe turbulente pendant l’hiver, quand il fait trop froid pour jouer dehors.",
+  "Il imagine un jeu sans contact violent, où l’on marque en lançant un ballon dans une cible placée en hauteur. Il demande au gardien des caisses, mais celui-ci lui apporte des paniers à pêches. Naismith les fixe à la balustrade du gymnase, à environ trois mètres de haut, la hauteur des paniers actuels. Il écrit treize règles, et le basket est né.",
+  "Au début, les paniers ont encore leur fond : il faut récupérer le ballon avec une échelle après chaque panier. Les filets ouverts n’apparaîtront que plus tard.",
+  "## La conquête du monde",
+  "Le basket se répand très vite grâce au réseau des associations chrétiennes de jeunes gens, les YMCA, qui l’enseignent dans le monde entier. Il entre aux Jeux olympiques en 1936, à Berlin. James Naismith, alors âgé, assiste au tournoi.",
+  "La ligue professionnelle américaine, la NBA, est fondée en 1946. Elle devient au fil des décennies l’une des ligues sportives les plus riches et les plus suivies au monde.",
+  "## Les légendes",
+  "Dans les années 1960, Bill Russell remporte onze titres avec les Celtics de Boston, un record. Wilt Chamberlain marque cent points dans un seul match en 1962. Dans les années 1980, les duels entre Magic Johnson et Larry Bird relancent la popularité de la NBA.",
+  "Puis vient Michael Jordan, six fois champion avec les Chicago Bulls dans les années 1990, souvent considéré comme le plus grand joueur de l’histoire. Plus tard, LeBron James, Kobe Bryant et Stephen Curry, qui révolutionne le jeu avec ses tirs à trois points de très loin, marquent leur époque.",
+  "## La France et le basket",
+  "Tony Parker remporte quatre titres NBA avec les Spurs de San Antonio et devient le premier Européen élu meilleur joueur d’une finale NBA, en 2007. L’équipe de France décroche des médailles olympiques et mondiales, et l’équipe de France féminine est l’une des meilleures d’Europe.",
+  "Plus récemment, Victor Wembanyama, très grand et très mobile, fait sensation dès ses débuts en NBA, en devenant le premier choix de la draft en 2023.",
+  "## Un sport explosif",
+  "Le basket demande des sprints courts, des changements de direction, des sauts répétés, et une grande précision technique sous la fatigue. Les joueurs professionnels sont parmi les athlètes les plus explosifs du sport, avec des détentes verticales impressionnantes.",
+  "## Ce qu’il faut retenir",
+  "Inventé en 1891 par un professeur avec deux paniers à pêches, le basket est devenu l’un des sports les plus populaires du monde. Il demande vitesse, détente, agilité et adresse. Les exercices de pliométrie, de sauts et de changements de direction des préparateurs de basket sont utiles à tous les sportifs."
+], [W_('Basket-ball'), W_('James Naismith'), W_('Michael Jordan'), W_('Tony Parker')]);
+
+art('leg', 'Les grands sports collectifs français : handball et volley', 'Dossier', [
+  "Si le football et le rugby sont les sports collectifs les plus médiatisés en France, le handball et le volley-ball ont offert parmi les plus belles victoires du sport français. Ce dossier revient sur leur histoire.",
+  "## La naissance du handball",
+  "Le handball moderne est né à la fin du XIXe siècle et au début du XXe en Europe du Nord, en particulier au Danemark et en Allemagne. Il se joue d’abord en plein air, sur des terrains de football, à onze joueurs. Il entre aux Jeux olympiques en 1936, dans cette version.",
+  "Le handball en salle, à sept joueurs, se développe surtout dans les pays scandinaves, où le climat rend le jeu en plein air difficile une grande partie de l’année. Il devient la forme dominante et revient aux Jeux en 1972, à Munich.",
+  "## Les Experts, une domination historique",
+  "L’équipe de France masculine de handball domine le monde comme rarement une équipe a dominé un sport. Entre 2008 et 2017, elle remporte deux titres olympiques, plusieurs titres mondiaux et européens. On la surnomme les Experts.",
+  "Le gardien Thierry Omeyer et l’arrière Nikola Karabatic sont parmi les plus grands joueurs de l’histoire du handball. Les Bleus remportent un troisième titre olympique à Tokyo, en 2021. L’équipe de France féminine, elle, devient championne olympique à Tokyo, en 2021, et championne du monde à plusieurs reprises.",
+  "## L’histoire du volley-ball",
+  "Le volley-ball a été inventé en 1895, quatre ans après le basket, et dans la même région : à Holyoke, dans le Massachusetts. William Morgan, professeur d’éducation physique, cherche une activité moins physique que le basket pour des hommes d’affaires. Il imagine un jeu où l’on se renvoie un ballon par-dessus un filet.",
+  "Le volley-ball entre aux Jeux olympiques en 1964, à Tokyo. Le beach-volley, né sur les plages de Californie, les rejoint en 1996.",
+  "## Les volleyeurs français champions olympiques",
+  "Longtemps, l’équipe de France de volley-ball est restée dans l’ombre des grandes nations. Puis, dans les années 2010, une génération talentueuse émerge, avec des joueurs comme Earvin Ngapeth. Elle remporte le titre olympique à Tokyo en 2021, puis le conserve à Paris en 2024, devant son public.",
+  "## Des sports très physiques",
+  "Le handball demande vitesse, puissance de tir, contacts répétés et endurance. Le volley-ball demande une détente exceptionnelle, des réflexes rapides et une grande précision. Les deux sports utilisent beaucoup de pliométrie, de musculation et de travail des épaules dans leur préparation physique.",
+  "## Ce qu’il faut retenir",
+  "Le handball et le volley-ball sont nés il y a plus d’un siècle et ont offert à la France des moments historiques, des Experts aux volleyeurs doubles champions olympiques. Leur préparation physique, axée sur l’explosivité et la protection des épaules, inspire de nombreux autres sports."
+], [W_('Handball'), W_('Volley-ball'), W_('Équipe de France masculine de handball')]);

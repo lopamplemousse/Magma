@@ -1,8 +1,9 @@
 // Magma, par lopamplemousse. Tous droits réservés.
 // Mises à jour automatiques et notifications. Tout se passe sur l'appareil.
-const VERSION = 22, NOUVEAU = [
-  'Encyclopédie : de grands dossiers à lire sur le corps et la science : muscle, cœur, énergie, sommeil, nutrition, blessures, mental.',
-  'D’autres dossiers arrivent à chaque mise à jour.'];
+const VERSION = 23, NOUVEAU = [
+  'Nouvel onglet Lire : toute l’encyclopédie en un clic, en bas sur téléphone, à gauche sur ordinateur.',
+  'L’article du jour sur l’accueil, un nouveau chaque jour.',
+  'De nouveaux grands dossiers : guides d’entraînement, histoire du football, du rugby, du tennis, de la natation, du ski, du basket, légendes et grandes aventures.'];
 const NOTIF = { tout: 1, repos: 1, maj: 1, ...LS.get('mg:notif', {}) }, notifSauve = () => LS.set('mg:notif', NOTIF);
 const notifOK = () => typeof Notification !== 'undefined' && Notification.permission === 'granted';
 const notifPossible = () => typeof Notification !== 'undefined' && 'serviceWorker' in navigator;

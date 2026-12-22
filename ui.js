@@ -1,7 +1,7 @@
 // Magma, par lopamplemousse. Tous droits réservés.
 // Interface : quatre onglets, des feuilles qui s'empilent, un seul gestionnaire de clics (data-a="action:argument").
 const V = { tab: 'accueil', cal: 'mois', tri: {}, trp: {}, rec: 'tout', s: '', od: {}, date: auj(), filt: 'tout', l: { hyrox: { niv: 0, js: 0, but: '' }, velo: { niv: 0, js: 0, but: '' }, pilates: { niv: 0, js: 0, but: '' }, etir: { niv: 0, js: 0, but: '' }, muscu: { niv: 0, js: 0, but: '' }, course: { niv: 0, js: 0, but: '' }, cross: { niv: 0, js: 0, but: '' } }, wt: '', wq: '', d: 'vue', dx: '', dw: '' };
-const TABS = [['accueil', 'Accueil', '<path d="m4 11.500 8-7 8 7M6 10v9.500h12V10M10 19.500v-5h4v5"/>'], ['agenda', 'Agenda', I.cal], ['sports', 'Sports', I.halt], ['data', 'Data', I.data], ['moi', 'Moi', '<circle cx="12" cy="8.500" r="4"/><path d="M4.500 20.500c1-4 4-6 7.500-6s6.500 2 7.500 6"/>']];
+const TABS = [['accueil', 'Accueil', '<path d="m4 11.500 8-7 8 7M6 10v9.500h12V10M10 19.500v-5h4v5"/>'], ['agenda', 'Agenda', I.cal], ['sports', 'Sports', I.halt], ['data', 'Data', I.data], ['lire', 'Lire', '<path d="M4 5.500c3-1 6-.5 8 1.500 2-2 5-2.500 8-1.500V18c-3-1-6-.5-8 1.500-2-2-5-2.500-8-1.500ZM12 7v12.500"/>'], ['moi', 'Moi', '<circle cx="12" cy="8.500" r="4"/><path d="M4.500 20.500c1-4 4-6 7.500-6s6.500 2 7.500 6"/>']];
 const DISCS = ['muscu', 'course', 'cross', 'hyrox', 'velo', 'pilates'];
 const F = []; let toastT;
 const cap = t => t[0].toUpperCase() + t.slice(1);
