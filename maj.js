@@ -1,8 +1,8 @@
 // Magma, par lopamplemousse. Tous droits réservés.
 // Mises à jour automatiques et notifications. Tout se passe sur l'appareil.
-const VERSION = 29, NOUVEAU = [
-  'Encyclopédie, grandes aventures : Tabarly, Slocum, Annie Londonderry à vélo, Ranulph Fiennes, Erling Kagge, Robyn Davidson et ses chameaux, l’Atlantique à la rame. Courses légendaires : Western States, UTMB, Barkley, Badwater, ekiden, parkrun, les Rarámuri.',
-  'Force : les hommes forts de la Belle Époque, Katie Sandwina, Muscle Beach, street workout, planche et front lever, musculation après 50 ans. Vélo et épreuves combinées : record de l’heure, Tour des Flandres, pentathlon moderne, décathlon, l’histoire d’Hyrox, Tia-Clair Toomey.'];
+const VERSION = 30, NOUVEAU = [
+  'Encyclopédie : près de cent nouveaux faits divers dans les grands thèmes (science, guides, légendes, aventures, armées, Jeux). Combat : kendo, aïkido, Karéline contre Gardner, le combat de 110 rounds, Hagler contre Hearns, Sarah Ourahmoune, les gants de boxe.',
+  'Souplesse et respiration : Bob Anderson, cohérence cardiaque, méthode Feldenkrais, pilates au sol, la souplesse des gymnastes, yin yoga. Grands Jeux : Berlin 1936, Melbourne 1956, Munich 1972, Séoul 1988, Babe Didrikson, Atlanta 1996, Athènes 2004.'];
 const NOTIF = { tout: 1, repos: 1, maj: 1, ...LS.get('mg:notif', {}) }, notifSauve = () => LS.set('mg:notif', NOTIF);
 const notifOK = () => typeof Notification !== 'undefined' && Notification.permission === 'granted';
 const notifPossible = () => typeof Notification !== 'undefined' && 'serviceWorker' in navigator;
