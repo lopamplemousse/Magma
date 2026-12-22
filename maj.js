@@ -1,9 +1,8 @@
 // Magma, par lopamplemousse. Tous droits réservés.
 // Mises à jour automatiques et notifications. Tout se passe sur l'appareil.
-const VERSION = 18, NOUVEAU = [
-  'Installer l’app est plus simple : un bouton sur l’accueil, dans Moi et dans le menu de côté sur ordinateur.',
-  'Sur ordinateur, un seul clic installe Magma quand le navigateur le permet.',
-  'Guide Windows plus clair pour Edge et Chrome.'];
+const VERSION = 19, NOUVEAU = [
+  'Magma reconnaît quand elle est déjà installée sur l’ordinateur et te dit comment l’ouvrir.',
+  'Installer l’app : un bouton sur l’accueil, dans Moi et dans le menu de côté sur ordinateur.'];
 const NOTIF = { tout: 1, repos: 1, maj: 1, ...LS.get('mg:notif', {}) }, notifSauve = () => LS.set('mg:notif', NOTIF);
 const notifOK = () => typeof Notification !== 'undefined' && Notification.permission === 'granted';
 const notifPossible = () => typeof Notification !== 'undefined' && 'serviceWorker' in navigator;
