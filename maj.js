@@ -1,6 +1,6 @@
 // Magma, par lopamplemousse. Tous droits réservés.
 // Mises à jour automatiques et notifications. Tout se passe sur l'appareil.
-const VERSION = 37, NOUVEAU = ["Gironda 8×8, six jours : quatre exercices par séance, toujours huit séries de huit, pour un physique complet et esthétique.", "Pendant une séance, un gros bouton « Changer d’exercice » si une machine est prise ou absente."];
+const VERSION = 38, NOUVEAU = ["Le programme Gironda sur six jours s’appelle maintenant Glow Up 8×8.", "Pendant une séance, un gros bouton « Changer d’exercice » si une machine est prise ou absente."];
 const NOTIF = { tout: 1, repos: 1, maj: 1, ...LS.get('mg:notif', {}) }, notifSauve = () => LS.set('mg:notif', NOTIF);
 const notifOK = () => typeof Notification !== 'undefined' && Notification.permission === 'granted';
 const notifPossible = () => typeof Notification !== 'undefined' && 'serviceWorker' in navigator;
