@@ -1,8 +1,8 @@
 // Magma, par lopamplemousse. Tous droits réservés.
 // Mises à jour automatiques et notifications. Tout se passe sur l'appareil.
-const VERSION = 32, NOUVEAU = [
-  'Encyclopédie : héros paralympiques (classifications, Zanardi, Marie-Amélie Le Fur, Trischa Zorn, rugby fauteuil, cécifoot, Tatyana McFadden) et grandes aventures (Catherine Destivelle, Kukuczka, Nirmal Purja, Lynne Cox, Diana Nyad, Alain Robert).',
-  'Sport et armées : chasseurs alpins, rompre le pas sur les ponts, pompiers de Paris, plan 5BX, sport et blessures invisibles, centre commando. Bien manger : repas avant compétition, petit-déjeuner, boissons, végétarien, ultra-transformés, sel.'];
+const VERSION = 33, NOUVEAU = [
+  'Encyclopédie : légendes de la piste (Fraser-Pryce, Allyson Felix, Faith Kipyegon, Sifan Hassan, Bekele, Tirunesh Dibaba) et du combat (Saori Yoshida, Ryoko Tani, Lomachenko, Laila Ali, Kayla Harrison, Clarisse Agbégnénou).',
+  'Histoires du sport moderne : naissance du football en 1863, Thomas Arnold, premiers championnats de France, Léo Lagrange, sport ouvrier, Tour de France des femmes, piscines Tournesol. Guides pour durer : objectifs, reprendre après une maladie, courir en club, carnet, dix minutes le matin, s’échauffer selon son sport, choisir sa salle.'];
 const NOTIF = { tout: 1, repos: 1, maj: 1, ...LS.get('mg:notif', {}) }, notifSauve = () => LS.set('mg:notif', NOTIF);
 const notifOK = () => typeof Notification !== 'undefined' && Notification.permission === 'granted';
 const notifPossible = () => typeof Notification !== 'undefined' && 'serviceWorker' in navigator;
