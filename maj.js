@@ -1,9 +1,9 @@
 // Magma, par lopamplemousse. Tous droits réservés.
 // Mises à jour automatiques et notifications. Tout se passe sur l'appareil.
-const VERSION = 20, NOUVEAU = [
-  'Encyclopédie du sport : 53 grands articles et 57 faits divers, du marathon le plus fou de l’histoire aux légendes de la boxe.',
-  'Une recherche dans l’encyclopédie, et un article ou un fait divers au hasard.',
-  'Chaque page d’histoire d’un sport propose ses grands articles et ses faits divers.'];
+const VERSION = 21, NOUVEAU = [
+  'Encyclopédie : plus de 200 grands articles et 200 faits divers.',
+  'Nouveaux thèmes : les Jeux olympiques, et bientôt le corps et la science, le sport et les armées, les grandes aventures.',
+  'L’accueil affiche « par Loïc.R ».'];
 const NOTIF = { tout: 1, repos: 1, maj: 1, ...LS.get('mg:notif', {}) }, notifSauve = () => LS.set('mg:notif', NOTIF);
 const notifOK = () => typeof Notification !== 'undefined' && Notification.permission === 'granted';
 const notifPossible = () => typeof Notification !== 'undefined' && 'serviceWorker' in navigator;
