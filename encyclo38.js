@@ -1,0 +1,155 @@
+// Magma, par lopamplemousse. Tous droits réservés.
+// Encyclopédie du sport, partie 38 : histoires d'autres sports.
+
+art('leg', 'La diplomatie du ping-pong', 'Grand récit', [
+  "En 1971, en pleine guerre froide, la Chine et les États-Unis n’ont plus de relations diplomatiques depuis plus de vingt ans. C’est une petite balle de celluloïd qui va contribuer à les rapprocher. L’histoire de la diplomatie du ping-pong est l’un des plus beaux exemples du pouvoir du sport.",
+  "## Un jeu de salon devenu sport",
+  "Le tennis de table naît en Angleterre à la fin du XIXe siècle, comme un jeu de salon pratiqué après le dîner dans les familles aisées. On utilise d’abord des livres en guise de filet, des bouchons de bouteille comme balles, des couvercles de boîtes comme raquettes. Le nom ping-pong, inspiré du bruit de la balle, est déposé comme marque commerciale par un fabricant. La Fédération internationale est créée en 1926.",
+  "Après la Seconde Guerre mondiale, le tennis de table devient très populaire en Asie, en particulier en Chine, où le dirigeant Mao Zedong en fait un sport national. Il est peu coûteux, se joue en intérieur, et convient à un pays qui manque d’équipements sportifs. Les joueurs chinois commencent à dominer les compétitions internationales.",
+  "## Le bus de Nagoya",
+  "En avril 1971, les championnats du monde de tennis de table ont lieu à Nagoya, au Japon. Un jeune joueur américain, Glenn Cowan, 19 ans, aux cheveux longs, rate le bus de son équipe après un entraînement. Il monte par erreur dans le bus de l’équipe chinoise. Les joueurs chinois, à qui on a appris à se méfier des Américains, restent silencieux et gênés.",
+  "Mais le champion chinois Zhuang Zedong, triple champion du monde, se lève, va vers lui, et lui offre un cadeau : un tissu de soie représentant les montagnes de Huangshan. Quand le bus arrive, des photographes immortalisent la scène. Le lendemain, Cowan offre à Zhuang un tee-shirt avec un symbole de paix et les paroles d’une chanson des Beatles.",
+  "## L’invitation",
+  "Les images font le tour du monde. Mao Zedong, informé, décide d’inviter l’équipe américaine de tennis de table en Chine. Quelques jours plus tard, en avril 1971, une délégation d’une quinzaine de joueurs et officiels américains entre en Chine. Ce sont les premiers Américains invités officiellement dans le pays depuis la prise de pouvoir communiste en 1949.",
+  "Ils jouent des matchs amicaux, visitent la Grande Muraille et le palais d’Été, et sont reçus par le Premier ministre Zhou Enlai, qui leur déclare qu’ils ont ouvert une nouvelle page dans les relations entre les deux peuples. Les Chinois laissent parfois gagner leurs invités par courtoisie, selon le principe « l’amitié d’abord, la compétition ensuite ».",
+  "## Le voyage de Nixon",
+  "En coulisses, les diplomates des deux pays négociaient déjà secrètement un rapprochement. Le ping-pong offre une occasion publique et symbolique. Quelques mois plus tard, le conseiller américain Henry Kissinger se rend secrètement à Pékin. En février 1972, le président américain Richard Nixon effectue une visite historique en Chine et rencontre Mao Zedong. Les relations diplomatiques officielles seront établies en 1979.",
+  "La même année 1972, une équipe chinoise de tennis de table fait une tournée aux États-Unis.",
+  "## Le tennis de table aujourd’hui",
+  "Le tennis de table devient sport olympique en 1988, à Séoul. La Chine domine la discipline de façon écrasante, remportant la grande majorité des titres olympiques et mondiaux. En France, le jeune Félix Lebrun et son frère Alexis ont fait sensation à partir de 2023, jusqu’à des médailles olympiques à Paris en 2024, relançant l’intérêt pour ce sport.",
+  "Le tennis de table est l’un des sports les plus rapides : les balles peuvent dépasser 100 kilomètres par heure, et les joueurs de haut niveau ont des temps de réaction de quelques dixièmes de seconde. Il développe les réflexes, la coordination, la concentration et l’explosivité des appuis.",
+  "## Ce qu’on retient",
+  "Un bus manqué, un cadeau de soie et une invitation ont contribué à rapprocher deux superpuissances. La diplomatie du ping-pong montre que le sport peut créer des ponts entre des peuples que la politique oppose. Et elle rappelle qu’un simple geste d’amitié peut avoir des conséquences immenses."
+], [W_('Diplomatie du ping-pong'), W_('Zhuang Zedong'), W_('Glenn Cowan'), W_('Tennis de table')]);
+
+art('leg', 'La pétanque, née d’un rhumatisme', 'Dossier', [
+  "La pétanque est l’un des jeux les plus populaires de France. Elle se pratique sur les places de village, sur les plages et dans les jardins, mais aussi en compétition, avec des championnats du monde. Son histoire commence en 1907, à La Ciotat, près de Marseille, avec un joueur qui ne pouvait plus courir.",
+  "## Le jeu provençal",
+  "Au début du XXe siècle, dans le sud de la France, on joue au jeu provençal, appelé aussi longue. Pour lancer sa boule, le joueur doit prendre de l’élan en faisant trois pas, puis tirer en sautant, sur un terrain long de quinze à vingt mètres. C’est un jeu physique, qui demande de l’agilité.",
+  "## Jules Lenoir et les pieds tanqués",
+  "À La Ciotat, un ancien champion de jeu provençal, Jules Lenoir, souffre de rhumatismes qui l’empêchent de courir et de sauter. Il ne peut plus jouer normalement. En 1907, son ami Ernest Pitiot, patron d’un café, a une idée : réduire la longueur du terrain, et jouer en restant immobile, les pieds joints à l’intérieur d’un cercle tracé au sol.",
+  "En provençal, on dit « pès tancats », ce qui signifie pieds ancrés ou pieds plantés. L’expression donne naissance au mot pétanque. Le nouveau jeu, plus accessible à tous, se répand rapidement dans toute la Provence, puis dans toute la France.",
+  "## Les règles",
+  "On joue en tête-à-tête, à un contre un, en doublette ou en triplette. Une petite boule de bois, appelée but, cochonnet ou petit, est lancée entre six et dix mètres. Chaque joueur cherche à placer ses boules le plus près possible du cochonnet, en pointant, ou à chasser les boules adverses, en tirant. Les boules sont en acier. Chaque manche rapporte des points à l’équipe dont les boules sont les plus proches. La partie se joue en treize points.",
+  "Le pointeur doit avoir une grande précision dans le dosage de sa boule, en tenant compte du terrain. Le tireur, lui, vise directement la boule adverse pour la frapper. Le tir parfait s’appelle le carreau : la boule du tireur prend exactement la place de la boule chassée.",
+  "## Embrasser Fanny",
+  "Une tradition célèbre de la pétanque veut que l’équipe qui perd 13 à 0 doive « embrasser Fanny », c’est-à-dire embrasser les fesses d’une figurine, d’un tableau ou d’une statue représentant une jeune femme nommée Fanny. L’origine de cette tradition serait une serveuse d’un café du Dauphiné, au début du XXe siècle, qui consolait ainsi les joueurs malheureux. Dans les clubs et les cafés, on trouve souvent une Fanny accrochée au mur.",
+  "## Un sport de compétition",
+  "La Fédération française de pétanque et jeu provençal est fondée en 1945. Elle compte aujourd’hui plusieurs centaines de milliers de licenciés, ce qui en fait l’une des grandes fédérations sportives françaises. Des championnats du monde sont organisés depuis 1959. Des concours géants, comme le Mondial la Marseillaise à pétanque, qui se tient chaque été à Marseille, rassemblent des milliers de joueurs.",
+  "La France, Madagascar, la Thaïlande, la Belgique et d’autres pays sont de grandes nations de la pétanque. À Madagascar et en Thaïlande, la pétanque est extrêmement populaire.",
+  "## Un sport de précision et de tête",
+  "La pétanque est souvent vue comme un loisir détendu, mais à haut niveau, elle demande une précision exceptionnelle, une grande concentration et une gestion du stress, comme le tir à l’arc ou le golf. Elle se pratique à tout âge, des enfants aux personnes âgées, et favorise la convivialité.",
+  "## Ce qu’on retient",
+  "La pétanque est née de l’amitié et de l’adaptation : un jeu modifié pour qu’un ami malade puisse continuer à jouer. C’est un bel exemple de sport inclusif. Elle allie précision, stratégie et convivialité, et se pratique partout, à tout âge."
+], [W_('Pétanque'), W_('Jeu provençal'), W_('Fanny (pétanque)')]);
+
+art('leg', 'Une histoire du golf', 'Dossier', [
+  "Le golf est l’un des sports les plus anciens encore pratiqués aujourd’hui. Né en Écosse au Moyen Âge, il est devenu un sport mondial, joué par des dizaines de millions de personnes, et revenu aux Jeux olympiques en 2016 après plus d’un siècle d’absence.",
+  "## Les origines écossaises",
+  "Des jeux consistant à frapper une balle avec un bâton existaient dans plusieurs pays d’Europe au Moyen Âge, notamment aux Pays-Bas. Mais c’est en Écosse que le golf moderne prend forme, au XVe siècle, sur les terrains sablonneux et herbeux des côtes, appelés links.",
+  "En 1457, le roi d’Écosse Jacques II interdit le golf et le football, car ses sujets les pratiquent tellement qu’ils négligent l’entraînement au tir à l’arc, indispensable pour défendre le royaume. L’interdiction est renouvelée plusieurs fois, sans grand succès. Plus tard, des rois et reines d’Écosse deviennent eux-mêmes joueurs de golf, comme Marie Stuart.",
+  "## Saint Andrews",
+  "La petite ville de Saint Andrews, sur la côte est de l’Écosse, est considérée comme le berceau du golf. Le Royal and Ancient Golf Club y est fondé en 1754. Il devient l’autorité de référence pour les règles du golf dans une grande partie du monde.",
+  "C’est aussi à Saint Andrews qu’est fixé le nombre de trous d’un parcours : à l’origine, le parcours comptait 22 trous. En 1764, certains trous sont regroupés, et le parcours passe à 18 trous. Ce nombre devient la norme.",
+  "## Les règles du jeu",
+  "Le principe du golf est simple : envoyer une balle dans un trou, en un minimum de coups, en partant d’une zone de départ. Chaque trou a un par, le nombre de coups qu’un bon joueur devrait mettre : 3, 4 ou 5 en général. Un coup de moins que le par s’appelle un birdie, deux coups de moins un eagle. Un trou réalisé en un seul coup est un trou en un.",
+  "Les joueurs utilisent des clubs différents selon la distance et la situation : bois et drivers pour les longs coups, fers pour les coups moyens, wedges pour les coups courts et les sorties de bunkers, putter pour faire rouler la balle sur le green.",
+  "## Les grands tournois",
+  "Le British Open, le plus ancien tournoi majeur, est créé en 1860 à Prestwick, en Écosse. Les quatre tournois majeurs actuels chez les hommes sont le Masters, à Augusta, l’US Open, l’Open britannique et le championnat de la PGA.",
+  "Les grandes légendes du golf s’appellent Bobby Jones, Ben Hogan, Arnold Palmer, Jack Nicklaus, qui a remporté 18 tournois majeurs, et Tiger Woods, qui en a remporté 15. Tiger Woods a transformé le golf à partir de la fin des années 1990, en y apportant une préparation physique d’athlète, avec de la musculation et du cardio, à une époque où peu de golfeurs s’entraînaient physiquement.",
+  "## Le golf sur la Lune",
+  "En février 1971, lors de la mission Apollo 14, l’astronaute américain Alan Shepard a frappé deux balles de golf sur la Lune, avec une tête de club fixée sur un outil de prélèvement. Avec la faible gravité, il a affirmé que les balles étaient parties très loin. Des analyses récentes des images ont montré qu’elles avaient parcouru quelques dizaines de mètres.",
+  "## Les Jeux olympiques",
+  "Le golf a figuré aux Jeux de 1900, à Paris, et de 1904, à Saint-Louis, avant de disparaître. Il revient au programme olympique en 2016, à Rio. Lors des Jeux de Paris, en 2024, le tournoi se joue au Golf national, à Saint-Quentin-en-Yvelines, qui avait accueilli la Ryder Cup en 2018.",
+  "## Un sport pour toute la vie",
+  "Le golf est un sport de précision, de concentration et de patience. Un parcours de 18 trous représente souvent 8 à 10 kilomètres de marche, en quatre heures environ, ce qui en fait aussi une bonne activité d’endurance douce. Le swing, très rapide et en rotation, sollicite le dos, les hanches et les épaules : la mobilité et le renforcement du tronc aident à prévenir les blessures.",
+  "## Ce qu’on retient",
+  "Le golf est né sur les côtes écossaises au Moyen Âge et a survécu aux interdictions royales. Il est devenu un sport mondial, de Saint Andrews à la Lune. Il allie précision, mental, marche et technique, et se pratique toute la vie."
+], [W_('Golf'), W_('Royal and Ancient Golf Club of St Andrews'), W_('Tiger Woods'), W_('Alan Shepard')]);
+
+art('leg', 'Des Barjots aux Experts : le handball français', 'Dossier', [
+  "Le handball est l’un des sports où la France a obtenu le plus de succès. L’équipe de France masculine a remporté plusieurs titres olympiques, mondiaux et européens, et l’équipe féminine est aussi devenue l’une des meilleures du monde. Cette réussite s’est construite en plusieurs générations, chacune avec son surnom.",
+  "## Un sport né en Europe du Nord",
+  "Le handball moderne naît à la fin du XIXe siècle et au début du XXe siècle, au Danemark, en Allemagne et en Suède. Il se joue d’abord en extérieur, sur de grands terrains, à onze joueurs. La version en salle, à sept joueurs, s’impose après la Seconde Guerre mondiale. Elle entre aux Jeux olympiques en 1972, à Munich.",
+  "Le handball combine la course, le saut, le lancer et le contact. Les joueurs doivent tirer au but en évitant les défenseurs, sans entrer dans la zone réservée au gardien, à six mètres. C’est un sport rapide, physique et spectaculaire.",
+  "## Les Barjots",
+  "Au début des années 1990, l’équipe de France masculine, longtemps modeste, réalise une percée. Sous la direction de l’entraîneur Daniel Costantini, une génération de joueurs au caractère bien trempé, surnommée les Barjots, remporte la médaille de bronze aux Jeux de Barcelone en 1992. Puis, en 1995, en Islande, elle devient championne du monde, le premier titre mondial d’une équipe de France dans un sport collectif.",
+  "## Les Costauds",
+  "En 2001, la France, à domicile, remporte un deuxième titre mondial. La génération de l’époque est surnommée les Costauds.",
+  "## Les Experts",
+  "À partir de 2008, une nouvelle génération, emmenée par l’entraîneur Claude Onesta, le gardien Thierry Omeyer et l’arrière Nikola Karabatic, domine le handball mondial. On les surnomme les Experts, en référence à une série télévisée.",
+  "Ils remportent la médaille d’or olympique à Pékin en 2008, puis à Londres en 2012. Ils sont champions du monde et d’Europe à plusieurs reprises. Pendant un temps, la France détient en même temps les titres olympique, mondial et européen, un exploit rarissime dans un sport collectif. En 2021, à Tokyo, ils remportent un troisième titre olympique.",
+  "Nikola Karabatic, élu à plusieurs reprises meilleur joueur du monde, termine sa carrière après les Jeux de Paris, en 2024, avec un palmarès parmi les plus riches de l’histoire du sport collectif.",
+  "## Les Bleues",
+  "L’équipe de France féminine s’est elle aussi imposée parmi les meilleures nations. Elle devient championne du monde en 2003, puis de nouveau en 2017 et en 2023, et remporte la médaille d’or olympique à Tokyo en 2021. Des joueuses comme Allison Pineau, Estelle Nze Minko ou la gardienne Cléopâtre Darleux ont marqué cette période.",
+  "## Les secrets de la réussite",
+  "Le succès du handball français s’explique par plusieurs facteurs : une formation des jeunes très structurée, avec des pôles espoirs et des centres de formation dans les clubs ; une continuité dans l’encadrement technique, les entraîneurs successifs ayant souvent été des adjoints de leurs prédécesseurs ; une culture de la défense et du collectif ; et une capacité à transmettre l’expérience d’une génération à la suivante.",
+  "## Les qualités du handballeur",
+  "Le handball demande des qualités physiques variées : vitesse et accélération pour les contre-attaques, détente pour les tirs en suspension, force du haut du corps pour les lancers et les contacts, endurance pour répéter les efforts pendant deux mi-temps de trente minutes. Les épaules, les genoux et les chevilles sont particulièrement sollicités, d’où l’importance du renforcement et de l’échauffement.",
+  "## Ce qu’on retient",
+  "Des Barjots aux Experts, le handball français a construit l’un des palmarès les plus impressionnants du sport collectif. Sa réussite repose sur la formation, la transmission entre générations et la force du collectif."
+], [W_('Équipe de France masculine de handball'), W_('Équipe de France féminine de handball'), W_('Nikola Karabatic'), W_('Les Barjots')]);
+
+art('leg', 'Le Tournoi des Six Nations', 'Dossier', [
+  "Chaque hiver, de février à mars, six équipes européennes de rugby s’affrontent dans l’une des plus anciennes compétitions sportives internationales du monde : le Tournoi des Six Nations. Né au XIXe siècle entre les nations britanniques et irlandaise, il réunit aujourd’hui l’Angleterre, l’Écosse, le pays de Galles, l’Irlande, la France et l’Italie.",
+  "## Les origines",
+  "Le premier match international de rugby a lieu en 1871, à Édimbourg, entre l’Écosse et l’Angleterre. En 1883, l’Angleterre, l’Écosse, l’Irlande et le pays de Galles organisent un championnat entre elles, appelé le Tournoi britannique. Il s’agit de l’une des plus anciennes compétitions internationales régulières du sport mondial.",
+  "## L’arrivée de la France",
+  "La France rejoint la compétition en 1910, qui devient le Tournoi des Cinq Nations. Pendant de longues années, la France perd souvent. Elle remporte sa première victoire en 1911 contre l’Écosse.",
+  "En 1931, la France est exclue du Tournoi. Les fédérations britanniques l’accusent de rémunérer ses joueurs, alors que le rugby est strictement amateur, et dénoncent la violence de son championnat. Elle ne réintègre la compétition qu’après la Seconde Guerre mondiale, en 1947.",
+  "La France remporte son premier Grand Chelem, c’est-à-dire une victoire contre tous ses adversaires, en 1968. Elle en ajoute d’autres au fil des décennies, notamment en 1977, 1981, 1987, 1997, 1998, 2002, 2004, 2010 et 2022.",
+  "## L’Italie et les Six Nations",
+  "En 2000, l’Italie rejoint la compétition, qui devient le Tournoi des Six Nations. L’Italie connaît des débuts difficiles, avec de nombreuses défaites, mais progresse au fil des années.",
+  "## Les traditions du Tournoi",
+  "Le Tournoi est riche en traditions et en trophées. Le Grand Chelem récompense l’équipe qui gagne tous ses matchs. La Triple Couronne est disputée entre les quatre nations britanniques et irlandaise : celle qui bat les trois autres la remporte. La Calcutta Cup, l’un des plus anciens trophées du rugby, est disputée chaque année entre l’Angleterre et l’Écosse depuis 1879. Elle a été fabriquée en faisant fondre des pièces d’argent d’un club de rugby de Calcutta, en Inde, qui fermait. L’équipe qui termine dernière reçoit symboliquement la cuillère de bois.",
+  "Les matchs se déroulent dans des stades mythiques : Twickenham à Londres, Murrayfield à Édimbourg, le stade de la Principauté à Cardiff, l’Aviva Stadium à Dublin, le Stade de France à Saint-Denis et le stade olympique de Rome. Les hymnes chantés par des dizaines de milliers de spectateurs, en particulier à Cardiff, font partie de la légende.",
+  "## Le passage au professionnalisme",
+  "Le rugby à XV devient professionnel en 1995. Le Tournoi entre dans une nouvelle ère, avec des joueurs de plus en plus puissants et rapides. Les matchs sont aujourd’hui suivis par des millions de téléspectateurs. Un Tournoi féminin des Six Nations est organisé depuis 2002, et un Tournoi des moins de 20 ans existe aussi.",
+  "## Le rugby, un sport exigeant",
+  "Le rugby moderne demande une condition physique très complète : force et puissance pour les contacts et les mêlées, vitesse et accélération pour les ailiers et les arrières, endurance pour répéter les efforts intenses pendant 80 minutes. Les joueurs de haut niveau s’entraînent comme des athlètes, avec des séances de musculation, de sprint et de conditionnement très précises.",
+  "## Ce qu’on retient",
+  "Le Tournoi des Six Nations est l’une des plus anciennes compétitions internationales du sport mondial. Il est riche d’histoires, de traditions et de rivalités. Pour la France, c’est un rendez-vous passionnel chaque hiver, marqué par de grands Grands Chelems."
+], [W_('Tournoi des Six Nations'), W_('Calcutta Cup'), W_('Grand Chelem (rugby à XV)')]);
+
+art('leg', 'Le skateboard, des piscines vides aux Jeux', 'Dossier', [
+  "Le skateboard est né dans les rues de Californie, inventé par des surfeurs qui voulaient surfer même quand l’océan était plat. Longtemps considéré comme une activité marginale, voire rebelle, il est devenu un sport olympique à Tokyo, en 2021, avec des champions parfois âgés de seulement treize ans.",
+  "## Le surf sur le trottoir",
+  "Dans les années 1950, en Californie, des surfeurs fixent des roues de patins à roulettes sous des planches de bois. Ils appellent cela le surf de trottoir. Les premières planches commerciales apparaissent vers la fin de la décennie. Mais les roues, en métal ou en argile, sont dures et peu adhérentes, et les chutes sont nombreuses. La mode passe vite.",
+  "## La révolution des roues",
+  "Au début des années 1970, l’arrivée des roues en polyuréthane change tout. Elles adhèrent bien, absorbent les vibrations et permettent d’aller vite, de tourner, de glisser. Le skateboard renaît.",
+  "## Les Z-Boys et les piscines",
+  "Au milieu des années 1970, une sécheresse frappe la Californie. Beaucoup de propriétaires vident leurs piscines. De jeunes skaters de Santa Monica et Venice, surnommés les Z-Boys, du nom de leur boutique de surf, Zephyr, commencent à skater dans ces piscines vides, souvent sans autorisation. Les parois arrondies leur permettent de monter, de s’envoler au-dessus du bord et de redescendre. C’est la naissance du skate vertical.",
+  "Parmi eux, Tony Alva, Stacy Peralta et Jay Adams deviennent des figures légendaires. Leur histoire inspire plusieurs films.",
+  "## L’ollie",
+  "En 1978, un jeune skater de Floride, Alan Gelfand, invente une figure qui va révolutionner le skate : le ollie. En frappant l’arrière de la planche contre le sol et en faisant glisser son pied avant vers le haut, le skater fait décoller la planche avec lui, sans la tenir avec les mains. Le ollie est ensuite adapté au sol plat par Rodney Mullen, et devient la base de presque toutes les figures de skate de rue.",
+  "## Tony Hawk et le 900",
+  "Dans les années 1980 et 1990, le skateboard se développe dans le monde entier, avec des compétitions, des magazines, des vidéos et des marques. L’Américain Tony Hawk devient la star mondiale du skate vertical. En 1999, lors des X Games, il réussit pour la première fois un 900, une rotation de deux tours et demi en l’air, au-dessus d’une rampe. Il lui avait fallu des années d’essais.",
+  "## Les Jeux olympiques",
+  "Le skateboard entre aux Jeux olympiques à Tokyo, en 2021, avec deux disciplines : le street, sur un parcours qui imite le mobilier urbain, avec des marches, des rampes et des barres, et le park, dans un bol aux parois arrondies, héritier des piscines californiennes.",
+  "Les épreuves voient des champions très jeunes : la Japonaise Momiji Nishiya remporte l’or en street à 13 ans. Des athlètes de moins de quinze ans montent sur plusieurs podiums. Le skateboard est aussi présent à Paris en 2024, sur la place de la Concorde.",
+  "## Un sport de persévérance",
+  "Le skateboard demande de l’équilibre, de la coordination, de la force des jambes et du tronc, et surtout une grande persévérance : les figures s’apprennent en tombant des centaines, voire des milliers de fois. Les skaters développent une grande résistance à l’échec, chaque chute étant une étape de l’apprentissage.",
+  "Le port d’un casque et de protections est fortement recommandé, en particulier pour les débutants et dans les bols.",
+  "## Ce qu’on retient",
+  "Le skateboard est passé des trottoirs californiens aux Jeux olympiques en un demi-siècle. Il est né de la créativité et de la débrouillardise. Il enseigne une leçon précieuse : tomber fait partie de l’apprentissage, et c’est en se relevant qu’on progresse."
+], [W_('Skateboard'), W_('Z-Boys'), W_('Ollie (skateboard)'), W_('Tony Hawk')]);
+
+art('leg', 'Les échecs sont-ils un sport ?', 'Dossier', [
+  "Les échecs sont reconnus comme un sport par le Comité international olympique depuis 1999, et par de nombreux pays, dont la France. Pourtant, beaucoup de gens s’étonnent : comment un jeu où l’on reste assis pourrait-il être un sport ? La réponse est plus intéressante qu’il n’y paraît.",
+  "## Un jeu millénaire",
+  "Les échecs viennent probablement d’un jeu indien, le chaturanga, apparu vers le VIe siècle. Ils passent ensuite en Perse, puis dans le monde arabe, et arrivent en Europe vers l’an mille. Les règles modernes, avec une dame puissante qui peut se déplacer de plusieurs cases dans toutes les directions, apparaissent en Espagne et en Italie à la fin du XVe siècle.",
+  "La Fédération internationale des échecs, la FIDE, est fondée à Paris en 1924, pendant les Jeux olympiques. Les échecs ont leurs propres olympiades, une compétition par équipes nationales organisée tous les deux ans.",
+  "## La guerre froide sur l’échiquier",
+  "Pendant la guerre froide, les échecs deviennent un enjeu politique. L’Union soviétique domine le jeu pendant des décennies et en fait une vitrine de sa puissance intellectuelle. En 1972, à Reykjavik, en Islande, l’Américain Bobby Fischer bat le Soviétique Boris Spassky et devient champion du monde. Le match est suivi dans le monde entier comme un affrontement entre les deux blocs.",
+  "En 1997, l’ordinateur Deep Blue, conçu par la société IBM, bat le champion du monde Garry Kasparov dans un match en six parties. C’est la première fois qu’une machine bat un champion du monde en titre dans un match aux conditions classiques. Aujourd’hui, les programmes d’échecs sont devenus bien plus forts que n’importe quel humain, et servent d’outils d’entraînement.",
+  "## Un effort réel",
+  "Une partie d’échecs de haut niveau peut durer cinq, six heures, voire plus, avec une concentration intense. Les joueurs vivent un stress important : des mesures ont montré que leur fréquence cardiaque et leur pression artérielle peuvent augmenter fortement pendant les moments critiques d’une partie.",
+  "On lit parfois que les joueurs d’échecs brûleraient des milliers de calories par jour pendant les tournois. Ces chiffres sont très exagérés : le cerveau consomme beaucoup d’énergie, mais sa consommation n’augmente que modestement lors d’une réflexion intense. En revanche, le stress, le manque de sommeil, l’appétit perturbé et la longueur des tournois peuvent faire perdre du poids à certains joueurs.",
+  "## La préparation physique des joueurs",
+  "Les meilleurs joueurs du monde ont compris que la condition physique comptait. Le Norvégien Magnus Carlsen, plusieurs fois champion du monde, pratique de nombreux sports, comme le football, le basket, le ski, la course et la natation. D’autres grands joueurs font de la course à pied, du yoga ou de la musculation. Une bonne condition physique aide à rester concentré pendant de longues heures, à mieux dormir et à mieux gérer le stress.",
+  "Garry Kasparov, dans les années 1980 et 1990, s’entraînait physiquement avec sérieux avant ses matchs de championnat du monde, avec de la natation, de la course et de la musculation.",
+  "## Sport ou pas ?",
+  "La définition du sport varie selon les pays et les organisations. Pour certains, un sport doit impliquer une activité physique importante. Pour d’autres, il suffit d’une compétition organisée, avec des règles, des classements et un entraînement. Les échecs remplissent ces derniers critères. Ils ont été présentés comme sport de démonstration à certains grands événements, mais ne font pas partie des Jeux olympiques.",
+  "## Ce qu’on retient",
+  "Les échecs sont un sport de l’esprit, reconnu par le Comité international olympique. Ils demandent une concentration extrême et une gestion du stress. Et les meilleurs joueurs du monde prennent soin de leur condition physique, preuve que le corps et l’esprit travaillent ensemble."
+], [W_('Échecs'), W_('Fédération internationale des échecs'), W_('Championnat du monde d’échecs 1972'), W_('Deep Blue')]);

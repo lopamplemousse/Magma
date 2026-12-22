@@ -1,8 +1,8 @@
 // Magma, par lopamplemousse. Tous droits réservés.
 // Mises à jour automatiques et notifications. Tout se passe sur l'appareil.
-const VERSION = 27, NOUVEAU = [
-  'Encyclopédie : grands récits du combat (Ali contre Foreman à Kinshasa, la trilogie Ali-Frazier, la boxe cubaine, l’histoire du MMA, Shaolin, le judo en France) et des grands Jeux (Rome 1960, Tokyo 1964, Lake Placid 1980, Albertville 1992, Pékin 2008, Londres 2012).',
-  'Guides pour la vraie vie : sieste et sommeil en morceaux, décalage horaire et travail de nuit, bien manger sans choix, sprinter, abdominaux, côtes et escaliers. Portraits : Djokovic, Messi, Ronaldo, Kobe Bryant, Tom Brady, Sébastien Loeb, Antoine Dupont.'];
+const VERSION = 28, NOUVEAU = [
+  'Encyclopédie, sport et armées : le commando Kieffer, le pentathlon militaire, la Hell Week, les Gurkhas, préparer un test physique, la Légion étrangère, l’armée des champions.',
+  'Histoires d’autres sports (ping-pong, pétanque, golf, handball, Six Nations, skate, échecs), science (blessures musculaires, arthrose, ventre du coureur, sueur, poigne, apprendre un geste, cœur du sportif) et guides du petit matériel (élastiques, sangles, gilet lesté, rouleau, marche nordique, eau libre, vélo de route).'];
 const NOTIF = { tout: 1, repos: 1, maj: 1, ...LS.get('mg:notif', {}) }, notifSauve = () => LS.set('mg:notif', NOTIF);
 const notifOK = () => typeof Notification !== 'undefined' && Notification.permission === 'granted';
 const notifPossible = () => typeof Notification !== 'undefined' && 'serviceWorker' in navigator;

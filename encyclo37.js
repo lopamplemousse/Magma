@@ -1,0 +1,156 @@
+// Magma, par lopamplemousse. Tous droits réservés.
+// Encyclopédie du sport, partie 37 : sport et armées (3).
+
+art('mil', 'Le commando Kieffer, 6 juin 1944', 'Grand récit', [
+  "Le 6 juin 1944, au matin du débarquement de Normandie, 177 soldats français débarquent sur la plage de Sword, à Colleville, aux côtés des commandos britanniques. Ils sont menés par le capitaine de corvette Philippe Kieffer. Ce sont les seuls Français à débarquer sur les plages ce jour-là. Leur histoire est aussi celle d’un entraînement physique hors norme.",
+  "## Un homme de 40 ans",
+  "Philippe Kieffer naît en 1899 en Haïti, dans une famille alsacienne. Il travaille dans la banque. En 1939, à la déclaration de guerre, il a 40 ans et s’engage dans la marine comme officier de réserve. Après la défaite de juin 1940, il refuse l’armistice et rejoint le général de Gaulle à Londres, dans les Forces navales françaises libres.",
+  "Il découvre l’existence des commandos britanniques, des unités créées pour mener des raids sur les côtes occupées. Il est convaincu que des Français doivent en faire partie. Il obtient l’autorisation de former une unité de fusiliers marins commandos.",
+  "## Achnacarry",
+  "Les volontaires français sont envoyés à Achnacarry, dans les Highlands d’Écosse, au centre d’entraînement des commandos britanniques. L’entraînement y est d’une dureté légendaire : marches rapides de plusieurs dizaines de kilomètres avec armes et équipement, courses dans les collines sous la pluie, franchissement de rivières glacées sur des cordes, escalade de falaises, combat au corps à corps, tirs à balles réelles au-dessus des têtes pour habituer au feu.",
+  "Kieffer lui-même, à plus de quarante ans, suit l’entraînement aux côtés d’hommes qui ont souvent vingt ans de moins. Il obtient le béret vert des commandos. Beaucoup de volontaires échouent et sont renvoyés. Ceux qui réussissent forment une unité soudée, fière et très bien entraînée.",
+  "Les commandos français participent à plusieurs raids sur les côtes de France et des Pays-Bas avant le débarquement. Ils s’entraînent aussi intensivement aux débarquements depuis des barges, aux combats de rue et à l’orientation de nuit.",
+  "## Le jour J",
+  "Le 6 juin 1944, les 177 Français sont intégrés au 4e commando britannique, sous les ordres du lieutenant-colonel Robert Dawson. Par délicatesse, les Britanniques laissent les barges françaises toucher la plage les premières. Les hommes débarquent sous le feu, traversent la plage, franchissent les obstacles et les barbelés.",
+  "Leur mission : prendre Ouistreham, et en particulier un ancien casino transformé en point fortifié par les Allemands. Les combats sont violents. Kieffer, blessé, continue à diriger ses hommes. Avec l’aide d’un char britannique, le casino est pris. Les commandos rejoignent ensuite les parachutistes britanniques qui tiennent les ponts sur l’Orne, dont le célèbre pont de Bénouville, aujourd’hui appelé Pegasus Bridge.",
+  "Les commandos français restent en ligne pendant des semaines, dans des combats difficiles. À la fin de la bataille de Normandie, une grande partie d’entre eux a été tuée ou blessée.",
+  "## L’héritage",
+  "Après la guerre, les commandos marine français sont créés, héritiers directs des hommes de Kieffer. L’un d’eux porte aujourd’hui le nom de commando Kieffer. Les commandos marine portent toujours le béret vert, porté à la britannique, insigne à gauche, en souvenir de leurs origines.",
+  "Le dernier vétéran du commando Kieffer, Léon Gautier, est mort en 2023, à 100 ans. Chaque année, des cérémonies leur rendent hommage à Ouistreham et à Colleville.",
+  "## La préparation physique au cœur de l’histoire",
+  "L’histoire du commando Kieffer montre le rôle central de la préparation physique et mentale dans les unités d’élite. Les marches longues et rapides avec charge, la capacité à enchaîner les efforts dans le froid et la fatigue, la natation, l’escalade et le combat rapproché formaient la base de l’entraînement. Ces fondamentaux restent au cœur de la préparation militaire moderne.",
+  "## Ce qu’on retient",
+  "Philippe Kieffer a montré qu’on pouvait, à plus de quarante ans, suivre l’un des entraînements les plus durs du monde quand la motivation est forte. Ses hommes, préparés à Achnacarry, ont pris part à l’un des moments les plus importants de l’histoire de France. Leur héritage vit dans les commandos marine d’aujourd’hui."
+], [W_('Philippe Kieffer'), W_('1er bataillon de fusiliers marins commandos'), W_('Commandos marine'), W_('Léon Gautier')]);
+
+art('mil', 'Le pentathlon militaire', 'Dossier', [
+  "Le pentathlon militaire est une compétition sportive créée après la Seconde Guerre mondiale pour mettre à l’épreuve les qualités physiques et techniques utiles à un soldat. Il comprend cinq épreuves très différentes et est pratiqué dans de nombreux pays, lors de compétitions internationales entre armées.",
+  "## Les origines",
+  "Le pentathlon militaire est imaginé à la fin des années 1940 par un officier français, le capitaine Henri Debrus, à partir des épreuves d’entraînement des parachutistes. L’idée est de créer une compétition qui reflète les exigences du terrain : tirer, franchir des obstacles, nager, lancer, courir. Les premières compétitions internationales ont lieu au début des années 1950.",
+  "Le Conseil international du sport militaire, créé en 1948, organise depuis des championnats du monde de pentathlon militaire. Cette organisation, l’une des plus grandes organisations sportives multidisciplinaires au monde, réunit plus de cent pays et organise aussi les Jeux mondiaux militaires.",
+  "## Les cinq épreuves",
+  "Le tir : les athlètes tirent au fusil sur des cibles, en position couchée, avec une épreuve de précision et une épreuve de tir rapide.",
+  "La course d’obstacles : c’est l’épreuve la plus spectaculaire. Sur un parcours d’environ 500 mètres, les athlètes franchissent une vingtaine d’obstacles : échelles, murs, poutres d’équilibre, tranchées, filets, passages sous des barbelés, une table irlandaise sur laquelle il faut se hisser. Les meilleurs bouclent le parcours en un peu plus de deux minutes. C’est un concentré de vitesse, de force, d’agilité et de technique.",
+  "La natation utilitaire : sur une distance de 50 mètres, les nageurs doivent franchir des obstacles dans l’eau, en passant par-dessus ou par-dessous.",
+  "Le lancer de grenades : les athlètes lancent des grenades d’exercice, avec une épreuve de précision, en visant des cibles placées à différentes distances, et une épreuve de distance.",
+  "Le cross-country : une course à pied tout-terrain, de 8 kilomètres pour les hommes et de 4 kilomètres pour les femmes.",
+  "Chaque épreuve rapporte des points selon un barème, et le classement final se fait sur le total.",
+  "## Un sport complet",
+  "Le pentathlon militaire demande un ensemble de qualités rarement réunies chez un même athlète : la précision et le calme du tireur, l’explosivité et l’agilité du gymnaste, l’aisance du nageur, la coordination du lanceur et l’endurance du coureur de fond. Les pentathlètes s’entraînent comme des athlètes polyvalents, avec beaucoup de technique sur chaque épreuve.",
+  "## La course d’obstacles, une école",
+  "La course d’obstacles du pentathlon militaire est très proche, dans l’esprit, du parcours du combattant que pratiquent tous les militaires en formation. Elle demande de savoir franchir efficacement : se hisser sur un mur en utilisant ses bras et ses jambes, passer une poutre en gardant l’équilibre, ramper vite et bas, sauter et se réceptionner en sécurité.",
+  "Ces techniques de franchissement, héritées en partie de la méthode naturelle de Georges Hébert, se travaillent par la répétition et un renforcement adapté : tractions, gainage, sauts, agilité.",
+  "## Ce qu’on retient",
+  "Le pentathlon militaire est une compétition complète, qui réunit tir, franchissement d’obstacles, natation, lancer et course. Il reflète les qualités utiles au soldat et montre l’intérêt d’un entraînement polyvalent : force, endurance, agilité et précision."
+], [W_('Pentathlon militaire'), W_('Conseil international du sport militaire'), W_('Jeux mondiaux militaires')]);
+
+art('mil', 'La Hell Week des Navy SEALs', 'Dossier', [
+  "La sélection des Navy SEALs, les forces spéciales de la marine américaine, est réputée comme l’une des plus difficiles au monde. Son moment le plus célèbre est la Hell Week, la semaine d’enfer : environ cinq jours et demi d’efforts presque continus, avec très peu de sommeil. Elle est conçue pour tester avant tout le mental.",
+  "## Le BUD/S",
+  "Pour devenir SEAL, les candidats doivent suivre une formation de plusieurs mois, appelée BUD/S, sur la base navale de Coronado, en Californie. La première phase est centrée sur la condition physique : courses dans le sable, natation en mer, exercices de musculation au poids du corps, parcours d’obstacles. Les candidats sont évalués en permanence.",
+  "## La semaine d’enfer",
+  "La Hell Week arrive après quelques semaines de formation. Pendant environ cinq jours et demi, les candidats s’entraînent presque sans interruption, jour et nuit. Ils dorment au total environ quatre heures sur toute la semaine.",
+  "Ils courent dans le sable en portant de lourds bateaux pneumatiques sur leur tête, en équipes. Ils soulèvent des rondins de bois en groupe. Ils pagaient en mer. Ils nagent. Ils rampent dans la boue. Ils s’allongent bras dessus bras dessous dans les vagues froides du Pacifique, pendant de longues minutes, jusqu’à trembler de froid, avant de se rouler dans le sable et de recommencer.",
+  "Le froid, la fatigue, le manque de sommeil, les irritations de la peau provoquées par le sable et l’eau salée et les douleurs s’accumulent. Certains candidats ont des hallucinations dues au manque de sommeil.",
+  "## La cloche",
+  "À tout moment, un candidat peut abandonner en sonnant une cloche, posée bien en vue. Trois coups de cloche, et c’est fini : il quitte la formation. Une grande partie des candidats abandonne pendant la Hell Week. Au total, une large majorité de ceux qui commencent le BUD/S ne vont pas jusqu’au bout.",
+  "Les instructeurs ne cherchent pas les plus forts physiquement. Ils cherchent ceux qui ne lâchent pas, qui restent capables de travailler en équipe et de garder leur sang-froid dans un état d’épuisement extrême.",
+  "## Les leçons de la Hell Week",
+  "Plusieurs anciens SEALs ont décrit les stratégies qui les ont aidés à tenir. On les retrouve aussi dans la psychologie du sport.",
+  "Découper l’effort : ne pas penser à la semaine entière, mais au prochain repas, à la prochaine heure, à la prochaine minute. Atteindre de petits objectifs successifs.",
+  "Se parler positivement : remplacer les pensées comme « je n’en peux plus » par des phrases d’encouragement.",
+  "Contrôler sa respiration : respirer lentement pour calmer le stress. Une technique souvent citée consiste à inspirer, retenir, expirer et retenir, chaque phase durant le même nombre de secondes, par exemple quatre. On l’appelle respiration carrée.",
+  "S’appuyer sur l’équipe : aider un camarade en difficulté permet de penser à autre chose que sa propre souffrance, et renforce la cohésion.",
+  "## Une épreuve dangereuse",
+  "La Hell Week est extrêmement dangereuse et se déroule sous une surveillance médicale constante. Des candidats ont été victimes d’hypothermie, de pneumonie, de lésions musculaires graves. En 2022, un candidat est mort quelques heures après avoir terminé la semaine, ce qui a conduit à des enquêtes et à des modifications du suivi médical.",
+  "Elle n’est en aucun cas un modèle à reproduire hors d’un cadre militaire strictement encadré. Mais ses leçons mentales sont utiles à tous.",
+  "## Ce qu’on retient",
+  "La Hell Week teste surtout la capacité à ne pas abandonner. Les stratégies qui aident à tenir, découper l’effort, se parler positivement, contrôler sa respiration et s’appuyer sur les autres, sont utilisables par tous dans les moments difficiles d’un entraînement, d’une course ou de la vie."
+], [W_('United States Navy SEALs'), W_('BUD/S'), W_('Hell Week')]);
+
+art('mil', 'Les Gurkhas et la course au panier', 'Dossier', [
+  "Les Gurkhas sont des soldats népalais qui servent dans l’armée britannique depuis plus de deux siècles. Réputés pour leur courage, leur endurance et leur loyauté, ils sont sélectionnés à l’issue d’épreuves physiques très exigeantes, dont une célèbre course en montée avec un panier chargé sur le dos.",
+  "## Une histoire de respect",
+  "Au début du XIXe siècle, la Compagnie britannique des Indes orientales affronte le royaume du Népal dans une guerre. Les Britanniques sont impressionnés par la bravoure des soldats népalais. Après le traité de paix de 1816, ils commencent à recruter des Népalais dans leurs rangs. C’est le début d’une longue tradition.",
+  "Les Gurkhas combattent dans de nombreux conflits, dont les deux guerres mondiales, où des dizaines de milliers d’entre eux servent, et beaucoup sont tués ou blessés. Ils reçoivent de nombreuses décorations pour bravoure. Leur couteau traditionnel recourbé, le khukuri, est devenu leur symbole.",
+  "## Une sélection très recherchée",
+  "Chaque année, des milliers de jeunes Népalais se présentent aux épreuves de sélection, pour quelques centaines de places seulement. Pour beaucoup de familles des collines du Népal, intégrer les Gurkhas représente une grande fierté et une source de revenus importante. Les candidats se préparent souvent pendant des mois, voire des années, dans des centres d’entraînement spécialisés.",
+  "## La course au doko",
+  "L’épreuve la plus célèbre de la sélection est la course au doko, du nom du panier traditionnel en osier que les habitants des collines népalaises utilisent pour porter des charges. Les candidats doivent monter une pente raide sur plusieurs kilomètres, en portant sur le dos un doko lesté de plusieurs dizaines de kilos, retenu par une sangle passée sur le front, comme le font les porteurs de la région. Ils doivent arriver en haut dans un temps limité.",
+  "Cette technique de portage par le front est utilisée depuis des siècles par les porteurs de l’Himalaya. Elle permet de transporter des charges impressionnantes sur de longues distances, en répartissant le poids le long de la colonne.",
+  "Les autres épreuves comprennent des tests de course, des tractions, des abdominaux, des examens médicaux, scolaires et des entretiens.",
+  "## Pourquoi tant d’endurance ?",
+  "Beaucoup de candidats ont grandi dans des villages de montagne, à plusieurs centaines ou milliers de mètres d’altitude, où l’on marche chaque jour sur des sentiers raides, en portant de l’eau, du bois ou des récoltes. Ils développent dès l’enfance une grande endurance, une force des jambes et du dos, et une adaptation à l’altitude. C’est un peu la même raison qui explique l’endurance des porteurs sherpas.",
+  "## Ce qu’on retient",
+  "Les Gurkhas sont un exemple d’endurance construite par le mode de vie et une préparation acharnée. La course au doko rappelle l’importance du portage de charge et de la marche en montée, deux fondamentaux de la condition physique militaire, que l’on peut travailler par la marche chargée et les montées."
+], [W_('Gurkhas'), W_('Brigade des Gurkhas'), W_('Khukuri')]);
+
+art('guide', 'Préparer un test physique', 'Dossier', [
+  "Concours, sélection, examen d’entrée, évaluation annuelle : beaucoup de personnes doivent un jour passer un test physique. Course, pompes, tractions, gainage, natation, marche chargée. Bien s’y préparer demande de la méthode, du temps et de la régularité. Voici un guide général, à adapter aux épreuves exactes de votre test.",
+  "## Étape 1 : connaître le test",
+  "Avant tout, il faut connaître précisément les épreuves, les barèmes, les conditions et les règles d’exécution. Une pompe ou une traction peut être refusée si elle n’est pas faite selon les critères du jury : amplitude, position du corps, rythme. Beaucoup de candidats perdent des points parce qu’ils s’entraînent avec une technique différente de celle exigée.",
+  "Il est aussi important de savoir dans quel ordre les épreuves se déroulent, et avec quel temps de récupération entre elles.",
+  "## Étape 2 : faire un test blanc",
+  "Le plus tôt possible, on réalise un test blanc, dans des conditions proches de l’épreuve réelle. Il permet de connaître son niveau de départ, de repérer ses points faibles et de calculer l’écart avec l’objectif. On le refait toutes les quatre à six semaines pour suivre ses progrès.",
+  "## Étape 3 : planifier",
+  "Idéalement, on se prépare au moins huit à douze semaines à l’avance. Une préparation trop courte pousse à en faire trop, trop vite, avec un risque de blessure.",
+  "On peut organiser la préparation en trois périodes. D’abord, une période de base, de quatre à six semaines, pour développer l’endurance et la force générale, avec beaucoup de volume facile. Ensuite, une période spécifique, de trois à quatre semaines, avec des séances qui reproduisent les épreuves et leur intensité. Enfin, une période d’affûtage, la dernière semaine ou les dix derniers jours, où l’on réduit le volume pour arriver frais, tout en gardant un peu d’intensité.",
+  "## Les épreuves de course",
+  "Pour les tests de course sur une distance fixe, comme le test de Cooper, qui consiste à courir le plus loin possible en douze minutes, ou une course chronométrée, on combine des footings faciles, une séance de fractionné par semaine à l’allure visée ou un peu plus vite, et une séance au seuil.",
+  "Pour le test navette, appelé test de Luc Léger, où l’on fait des allers-retours de vingt mètres à une vitesse qui augmente toutes les minutes, il faut en plus s’entraîner aux demi-tours : savoir freiner, pivoter et relancer efficacement. On peut faire des séances de fractions courtes avec changements de direction.",
+  "Le jour du test, la gestion de l’allure est essentielle : partir trop vite est l’erreur la plus fréquente.",
+  "## Les pompes, tractions et abdominaux",
+  "Pour progresser dans les épreuves de répétitions maximales, la méthode la plus efficace combine deux approches.",
+  "Augmenter la force : avec des exercices plus difficiles que l’épreuve, en peu de répétitions, comme des pompes lestées ou surélevées, des tractions lestées ou lentes. Plus on est fort, plus une répétition au poids du corps devient facile.",
+  "Augmenter le volume : en faisant de nombreuses séries en dessous du maximum, réparties dans la semaine. Par exemple, si votre maximum est de 20 pompes, faire plusieurs séries de 10 à 12, plusieurs fois par semaine. Cette méthode, souvent appelée graissage de la voie, permet d’accumuler beaucoup de répétitions de qualité sans épuisement.",
+  "Pour les tractions, si vous n’en faites aucune ou très peu, travaillez les tractions négatives, en descendant lentement depuis la position haute, les tractions avec élastique et le tirage horizontal.",
+  "Faites régulièrement une série maximale pour tester, mais pas à chaque séance.",
+  "## La marche chargée",
+  "Si votre test comprend une marche avec sac, il faut s’y entraîner spécifiquement, en augmentant progressivement la charge et la distance, avec les chaussures que vous porterez le jour du test. Les pieds et les épaules doivent s’habituer. Une à deux marches par semaine suffisent, en plus de l’entraînement de course.",
+  "## La natation",
+  "Si une épreuve de natation est prévue, l’entraînement doit commencer tôt, car la technique demande du temps. Une ou deux séances par semaine en piscine, avec du travail technique et des séries à l’allure visée, sont nécessaires.",
+  "## La semaine du test",
+  "La dernière semaine, on réduit le volume d’environ 40 à 60 %, en gardant quelques efforts courts à l’intensité du test pour rester vif. On dort bien, on mange normalement, on boit suffisamment. On ne teste rien de nouveau : ni chaussures, ni aliments, ni méthode d’échauffement.",
+  "Le jour J, on arrive en avance, on s’échauffe comme à l’entraînement, et on gère ses efforts selon le plan prévu.",
+  "## Ce qu’on retient",
+  "Un test physique se prépare sur huit à douze semaines : connaître les épreuves, faire un test blanc, planifier, travailler la force et le volume, s’entraîner aux conditions réelles, puis s’affûter. La régularité est la clé du succès."
+], [W_('Test de Cooper'), W_('Test de Luc Léger'), W_('Affûtage (sport)')]);
+
+art('mil', 'La Légion étrangère, au pas lent', 'Dossier', [
+  "La Légion étrangère est une unité de l’armée française créée en 1831, qui accueille des volontaires du monde entier. Ses traditions sont nombreuses et singulières : le képi blanc, le pas lent, le chant, la devise. La formation des jeunes légionnaires est aussi réputée pour sa rigueur physique.",
+  "## Une armée de volontaires",
+  "La Légion est créée par le roi Louis-Philippe pour intégrer dans l’armée française des étrangers présents en France. Depuis, elle accueille des engagés de plus de cent quarante nationalités. Chaque légionnaire s’engage pour au moins cinq ans. La devise de la Légion, « Legio Patria Nostra », signifie que la Légion est leur patrie.",
+  "Son fait d’armes le plus célèbre est la bataille de Camerone, au Mexique, le 30 avril 1863, où une compagnie d’une soixantaine de légionnaires résiste pendant une journée entière à plusieurs milliers de soldats mexicains. Chaque année, le 30 avril, la Légion commémore ce combat.",
+  "## La formation initiale",
+  "Après leur sélection, les nouveaux engagés suivent une formation initiale de plusieurs mois à Castelnaudary, dans l’Aude. Les premières semaines se déroulent dans des fermes isolées, où les jeunes recrues apprennent les bases du métier de soldat, le français, la discipline et la vie en groupe. L’entraînement physique est quotidien : courses, marches, parcours d’obstacles, renforcement musculaire.",
+  "Au bout de quelques semaines, les recrues effectuent une longue marche de plusieurs dizaines de kilomètres, avec leur équipement. À la fin de cette épreuve, elles reçoivent le képi blanc lors d’une cérémonie, et deviennent officiellement légionnaires.",
+  "## Le pas lent",
+  "La Légion défile à un rythme plus lent que les autres unités de l’armée française : environ 88 pas par minute, contre environ 120 pour les autres. Ce pas lent, solennel, est l’une de ses traditions les plus remarquables lors du défilé du 14 Juillet sur les Champs-Élysées. Les pionniers de la Légion, qui ouvrent le défilé, portent une barbe, un tablier de cuir et une hache sur l’épaule.",
+  "Plusieurs explications sont avancées pour ce pas lent. L’une d’elles évoque les longues marches dans le désert, où il fallait économiser ses forces.",
+  "## La marche, une culture",
+  "La marche a toujours occupé une place centrale dans la Légion, en particulier pendant les campagnes en Afrique du Nord et en Indochine, où les légionnaires parcouraient de très longues distances à pied, avec leur équipement. Les marches longues et chargées font encore partie de l’entraînement des unités, notamment dans les régiments de montagne et parachutistes.",
+  "Les légionnaires chantent souvent en marchant. Le chant, à un rythme lent lui aussi, renforce la cohésion et aide à maintenir la cadence.",
+  "## Le sport dans la Légion",
+  "Le sport est très présent dans la vie des légionnaires : course à pied, marches, sports collectifs, boxe et sports de combat, épreuves d’aguerrissement. Des légionnaires ont aussi brillé dans des compétitions sportives militaires et civiles, en course à pied, en boxe ou en raids.",
+  "## Ce qu’on retient",
+  "La Légion étrangère allie tradition et exigence physique. La marche y est une culture, de la marche du képi blanc aux longues marches des régiments. Son pas lent, à 88 pas par minute, rappelle que la régularité et l’économie d’effort sont aussi des qualités du soldat."
+], [W_('Légion étrangère'), W_('Bataille de Camerone'), W_('4e régiment étranger')]);
+
+art('mil', 'L’armée des champions', 'Dossier', [
+  "Aux Jeux olympiques, une partie importante des médaillés français sont des sportifs de la Défense. Le ministère des Armées soutient des athlètes de haut niveau, qui peuvent s’entraîner tout en appartenant à l’armée. On parle parfois de l’armée des champions.",
+  "## Une longue tradition",
+  "Les liens entre l’armée et le sport sont anciens. Au XIXe siècle, l’école de gymnastique de Joinville, près de Paris, forme les moniteurs de l’armée. Au XXe siècle, le Bataillon de Joinville permet aux sportifs appelés pour le service militaire de continuer à s’entraîner. De nombreux champions y sont passés, en football, en cyclisme, en athlétisme ou en boxe.",
+  "Avec la suspension du service militaire obligatoire, à la fin des années 1990, le système évolue. L’armée crée des postes pour des sportifs de haut niveau, qui deviennent militaires sous contrat et bénéficient d’un salaire, d’une couverture sociale et de temps pour s’entraîner.",
+  "## Fontainebleau",
+  "Le Centre national des sports de la Défense, installé à Fontainebleau, en Seine-et-Marne, est le grand centre sportif des armées françaises. Il forme les moniteurs et les spécialistes de l’entraînement physique militaire, accueille des stages et gère une partie des sportifs de haut niveau de la Défense. On y trouve de nombreuses installations : pistes, salles de musculation, bassins, dojos, centre équestre.",
+  "C’est aussi l’héritier de la longue histoire de Joinville et de l’École interarmées des sports, dont la tradition remonte au XIXe siècle.",
+  "## Des champions en uniforme",
+  "Les sportifs de la Défense pratiquent des disciplines variées : judo, lutte, boxe, escrime, tir, biathlon, ski, athlétisme, cyclisme, canoë-kayak, voile, pentathlon moderne et bien d’autres. Lors des grands Jeux olympiques, d’été comme d’hiver, une part significative des médailles françaises est remportée par ces sportifs.",
+  "On compte parmi eux de nombreux skieurs, biathlètes, judokas, lutteurs, tireurs ou escrimeurs médaillés olympiques.",
+  "Ces sportifs participent aussi aux compétitions militaires internationales, comme les Jeux mondiaux militaires et les championnats du monde du Conseil international du sport militaire.",
+  "## Le sport, outil du soldat",
+  "Au-delà des champions, le sport est au cœur de la vie de tous les militaires. Il sert à préparer les corps aux exigences des missions, à renforcer la cohésion des unités et à maintenir le moral. Les moniteurs de sport militaire encadrent l’entraînement quotidien, organisent les tests physiques et adaptent les programmes aux spécificités de chaque métier.",
+  "Le sport est aussi un outil de reconstruction pour les militaires blessés, physiquement ou psychologiquement. Des programmes spécifiques, comme les Rencontres militaires blessures et sports, et la participation aux Invictus Games, permettent à des blessés de retrouver confiance et autonomie grâce à l’activité physique.",
+  "## Ce qu’on retient",
+  "L’armée française soutient depuis longtemps le sport de haut niveau, de Joinville à Fontainebleau. Elle a contribué à de nombreuses médailles olympiques. Et pour tous les militaires, le sport reste un outil essentiel de préparation, de cohésion et de reconstruction."
+], [W_('Centre national des sports de la Défense'), W_('Bataillon de Joinville'), W_('École interarmées des sports')]);
