@@ -70,3 +70,59 @@ Object.assign(ACT, {
   histgo(k) { F.length = 0; feuille(); ACT.tab('sports'); ACT.sport(k); },
 });
 Object.assign(MET_D, { combat: 9, calis: 6 });
+
+/* ---------- Dispos ponctuelles : vacances, jours spéciaux, un créneau précis ---------- */
+const DJ_SP = [['prevu', 'Ce qui est prévu'], ['muscu', 'Muscu'], ['course', 'Course'], ['cross', 'Cross'], ['calis', 'Calisthénie'], ['combat', 'Combat'], ['hyrox', 'Hyrox'], ['velo', 'Vélo'], ['pilates', 'Pilates'], ['etir', 'Souplesse']];
+const djLibres = d => occurrences().filter(e => e.date === d && !e.log && !e.seul && e.disc !== 'note');
+const djDur = e => e.mx || traitsDe(e).min || 60;
+const djHash = d => [...d].reduce((a, c) => a * 31 + c.charCodeAt(0) | 0, 7) >>> 0;
+function djNouvelle(d, sp, min) { // une séance à la carte qui tient dans le créneau
+  if (sp === 'cross') { const L = WODS.filter(w => w.m && w.m <= min - 10 && w.g !== 'Hyrox'); if (!L.length) return null; const w = L[djHash(d) % L.length]; return { disc: 'cross', ref: { wod: w.id }, n: w.n, min: w.m + 10 }; }
+  const C = CARTE[sp]; if (!C) return null; const L = C.map((s, i) => ({ i, m: duree({ ...s, disc: sp }) })).filter(x => x.m && x.m <= min).sort((a, b) => b.m - a.m).slice(0, 6); if (!L.length) return null;
+  const x = L[djHash(d) % L.length]; return { disc: sp, ref: { carte: [sp, x.i] }, n: C[x.i].n, min: x.m };
+}
+function djSeul(d, o, ex = []) { // ce qu'on garde, ce qu'on fait venir, ce qu'on crée, ce qu'on déplace
+  const L = djLibres(d), bon = e => o.sp === 'prevu' || e.disc === o.sp; let garde = L.find(bon), vient = null, cree = null;
+  if (!garde) { const au = auj(); vient = occurrences().filter(e => e.run && !e.log && e.date !== d && !ex.includes(e.date) && e.date >= au && Math.abs(ecart(e.date, d)) <= 3 && bon(e) && !get('dj-' + e.date)).sort((a, b) => Math.abs(ecart(a.date, d)) - Math.abs(ecart(b.date, d)))[0] || null; }
+  if (!garde && !vient && o.sp !== 'prevu') cree = djNouvelle(d, o.sp, o.min);
+  return { garde, vient, cree, partir: L.filter(e => e !== garde) };
+}
+const djChev = (e, o) => { if (!e.h) return false; const a = enMin(e.h), b = a + djDur(e), x = enMin(o.a), y = o.b > o.a ? enMin(o.b) : 1440; return a < y && b > x; };
+function djPlage(d, o, e) { // même jour hors du créneau si possible, sinon un autre jour
+  const dur = djDur(e), pris = djLibres(d).filter(x => x !== e && x.h).map(x => enMin(x.h)), ok = m => m >= 360 && m + dur <= 1350 && !pris.some(p => Math.abs(p - m) < 75) && !djChev({ h: enH(m), mx: dur }, o);
+  const s = slotsDe(d).find(s => ok(enMin(s.h))); if (s) return { h: s.h };
+  const h0 = enMin(e.h), c = [Math.ceil(enMin(o.b) / 15) * 15, Math.floor((enMin(o.a) - dur) / 15) * 15].filter(ok).sort((x, y) => Math.abs(x - h0) - Math.abs(y - h0))[0]; if (c != null) return { h: enH(c) };
+  const m = deplacer(d, e.key)[0]; return m?.to ? { date: m.to.d, h: m.to.h } : { x: 1 }; }
+const djDit = (e, to) => `${esc(e.n)} : ${to.x ? 'sautée, aucun créneau libre' : to.date ? 'va au ' + dire(to.date) + (to.h ? ' à ' + to.h : '') : 'passe à ' + to.h}`;
+const djAilleurs = (d, e) => { const m = deplacer(d, e.key)[0]; return m?.to ? { date: m.to.d, h: m.to.h } : { x: 1 }; };
+const djTxt = o => o.t === 'off' ? 'Pas dispo de la journée' : o.t === 'plage' ? `Pas dispo de ${o.a} à ${o.b}` : `Dispo seulement à ${o.h}, ${o.min} min${o.sp !== 'prevu' ? ', ' + DJ_SP.find(x => x[0] === o.sp)[1].toLowerCase() : ''}`;
+function djLire() { const P = V.pj ||= { j: [], t: 'seul', a: '12:00', b: '14:00', h: '08:30', min: 60, sp: 'prevu' }; for (const k of ['a', 'b', 'h']) { const v = v_('pj' + k); if (/^\d\d:\d\d$/.test(v)) P[k] = v; } const m = +v_('pjmin'); if (m) P.min = m; return P; }
+function djApercu(d, o) {
+  if (o.t === 'off') { const m = deplacer(d); return m.length ? m.map(({ e, to }) => djDit(e, to ? { date: to.d, h: to.h } : { x: 1 })) : ['Rien de prévu : le jour est bloqué.']; }
+  if (o.t === 'plage') { const L = djLibres(d).filter(e => djChev(e, o)); return L.length ? L.map(e => djDit(e, djPlage(d, o, e))) : ['Rien de prévu sur ce créneau.']; }
+  const r = djSeul(d, o, V.pj?.j || []), out = [];
+  if (r.garde) out.push(`<b>${esc(r.garde.n)}</b> à ${o.h}, ${o.min} min max`); else if (r.vient) out.push(`<b>${esc(r.vient.n)}</b> (prévue le ${dire(r.vient.date)}) à ${o.h}, ${o.min} min max`); else if (r.cree) out.push(`Séance proposée : <b>${esc(r.cree.n)}</b> à ${o.h}, ${r.cree.min} min`); else out.push(o.sp === 'prevu' ? 'Rien de prévu autour de ce jour : choisis un sport pour qu’on te propose une séance.' : 'Aucune séance ne tient dans ce temps : allonge un peu la durée.');
+  r.partir.forEach(e => out.push(djDit(e, djAilleurs(d, e)))); return out;
+}
+Object.assign(PG, {
+  ponct() { const P = V.pj ||= { j: V.date >= auj() ? [V.date] : [], t: 'seul', a: '12:00', b: '14:00', h: '08:30', min: 60, sp: 'prevu' }, au = auj(), m0 = V.pjm ||= (P.j[0] || au).slice(0, 7) + '-01', L0 = lundi(m0), fin = plus(moisSuiv(m0), -1), N = Math.ceil((ecart(L0, fin) + 1) / 7) * 7, occ = occurrences(), md = jour(m0);
+    const cal = `<div class="pjnav"><button data-a="pjmois:-1" aria-label="Mois précédent">${ico('<path d="m15 6-6 6 6 6"/>')}</button><b>${cap(MOIS[md.getMonth()])} ${md.getFullYear()}</b><button data-a="pjmois:1" aria-label="Mois suivant">${ico('<path d="m9 6 6 6-6 6"/>')}</button></div><div class="pjc">${JOURS.map(j => `<span aria-hidden="true">${j.slice(0, 2)}</span>`).join('')}${Array.from({ length: N }, (_, i) => { const d = plus(L0, i), hors = d.slice(0, 7) !== m0.slice(0, 7), n = occ.some(e => e.date === d && e.disc !== 'note'); return hors ? '<i></i>' : `<button data-a="pjd:${d}" aria-pressed="${P.j.includes(d)}" ${d < au ? 'disabled' : ''} class="${get('dj-' + d) || get('off-' + d) ? 'mq' : ''}" aria-label="${dire(d)}${n ? ', séance prévue' : ''}">${jour(d).getDate()}${n ? '<em></em>' : ''}</button>`; }).join('')}</div>`;
+    const choix = [['off', 'Pas dispo de la journée', 'Les séances partent sur d’autres jours.'], ['plage', 'Pas dispo à certaines heures', 'Les séances sur ce créneau bougent.'], ['seul', 'Dispo seulement à une heure', 'On te cale une séance pile à ce moment-là.']].map(([k, n, s]) => `<button class="lg djo" data-a="pjt:${k}" aria-pressed="${P.t === k}"><span class="rd"></span><span class="f1"><strong>${n}</strong><span class="g">${s}</span></span></button>${P.t === k && k === 'plage' ? `<div class="djh djx"><label>De<input type="time" id="pja" value="${P.a}"></label><label>À<input type="time" id="pjb" value="${P.b}"></label></div>` : ''}${P.t === k && k === 'seul' ? `<div class="djx"><div class="djh"><label>À<input type="time" id="pjh" value="${P.h}"></label><label>Pendant<select id="pjmin">${opt([20, 30, 45, 60, 75, 90, 120].map(x => [x, x < 60 ? x + ' min' : x === 60 ? '1 h' : x === 90 ? '1 h 30' : x === 120 ? '2 h' : '1 h 15']), P.min)}</select></label></div><p class="g p" style="margin:10px 0 6px">Quel sport ?</p><div class="pils wrap">${DJ_SP.map(([k, n]) => `<button class="pil" data-a="pjs:${k}" aria-pressed="${P.sp === k}">${n}</button>`).join('')}</div></div>` : ''}`).join('');
+    const ap = P.j.length ? P.j.slice().sort().map(d => `<div class="djap"><strong>${cap(dire(d))}</strong>${djApercu(d, P).map(t => `<span class="g">${t}</span>`).join('')}</div>`).join('') : '<p class="g">Touche un ou plusieurs jours dans le calendrier.</p>';
+    return tete('Dispos ponctuelles') + `<h1>Vacances, jour spécial ?</h1><p class="g" style="margin:6px 0 14px">Touche les jours, dis quand tu peux t’entraîner, valide. Tes dispos habituelles ne changent pas.</p><section class="sec"><h2>Les jours${P.j.length ? ` <span class="g">(${P.j.length})</span>` : ''}</h2>${cal}</section><section class="sec"><h2>Ces jours-là</h2>${choix}</section><section class="sec"><h2>Ce qui va changer</h2>${ap}</section><div class="btns">${P.j.length ? btn('Valider', 'pjok') : ''}${btn('Annuler', 'retour', 't')}</div>`; },
+});
+Object.assign(ACT, {
+  pjd(d) { const P = djLire(), i = P.j.indexOf(d); i < 0 ? P.j.push(d) : P.j.splice(i, 1); feuille(); },
+  pjmois(n) { djLire(); const d = jour(V.pjm); V.pjm = iso(new Date(d.getFullYear(), d.getMonth() + +n, 1)); feuille(); },
+  pjt(k) { djLire().t = k; feuille(); }, pjs(k) { djLire().sp = k; feuille(); },
+  pjok() { const P = djLire(), o = { t: P.t, ...(P.t === 'plage' ? { a: P.a, b: P.b } : P.t === 'seul' ? { h: P.h, min: P.min, sp: P.sp } : {}) }, J = P.j.slice().sort(); let n = 0, c = 0;
+    for (const d of J) { if (o.t === 'off') { put('off-' + d, 'off', { o: 1 }); del('dj-' + d); } else { put('dj-' + d, 'dj', o); del('off-' + d); } }
+    for (const d of J) {
+      if (o.t === 'off') { deplacer(d).forEach(({ e, to }) => { appliquer(e, to ? { date: to.d, h: to.h } : { x: 1 }); n++; }); continue; }
+      if (o.t === 'plage') { for (const e of djLibres(d).filter(e => djChev(e, o))) { appliquer(e, djPlage(d, o, e)); n++; } continue; }
+      const r = djSeul(d, o); if (r.garde) appliquer(r.garde, { h: o.h, mx: o.min }); else if (r.vient) appliquer(r.vient, { date: d, h: o.h, mx: o.min }); else if (r.cree) { ev({ date: d, h: o.h, disc: r.cree.disc, ref: r.cree.ref, mx: o.min }); c++; }
+      for (const e of r.partir) { appliquer(e, djAilleurs(d, e)); n++; } }
+    V.pj = null; V.pjm = null; V.date = J[0]; ferme(); toast((J.length > 1 ? `${J.length} jours réglés` : 'Jour réglé') + (c ? `, ${pl(c, 'séance proposée', 'séances proposées')}` : '') + (n ? `, ${pl(n, 'séance déplacée', 'séances déplacées')}` : '')); },
+  djdel() { del('dj-' + V.date); del('off-' + V.date); rendu(); },
+});
+Object.assign(ACT, { djouvre() { V.pj = null; V.pjm = null; ouvre('ponct'); } });

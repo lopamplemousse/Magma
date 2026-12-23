@@ -40,6 +40,7 @@ function fusion(loin) { // import d'une sauvegarde : le plus récent gagne, él�
 const NIV = ['', 'Débutant', 'Confirmé', 'Avancé'], DISC = Object.fromEntries(Object.entries(SPORTS).map(([k, v]) => [k, v.n])); DISC.autre = 'Autre sport';
 const PERSOP = { id: 'perso', disc: 'mix', aussi: 'muscu', n: 'Avant le jour', by: 'Magma', own: 1, lvl: 2, days: 11, weeks: 16, goal: 'Muscu et course', d: 'Six séances de muscu le matin et cinq cardios le soir, sur seize semaines. Perdre du gras, garder le muscle, remonter la force. Les charges se règlent sur tes perfs.' };
 const TOUS_P = [PERSOP, ...MUSCU, ...COURSE, ...CROSS, ...PLUS, ...MIX], CAT = TOUS_P.filter(p => !p.cache), CATI = Object.fromEntries(TOUS_P.map(p => [p.id, p])); // les programmes « cache » ne sont plus proposés mais restent lisibles
+for (const p of TOUS_P) if (VILLES[p.id] && !p.alias) { p.alias = p.id === 'g-gironda6' ? 'Gironda 8×8, six jours' : p.n; p.n = VILLES[p.id]; } // un nom de ville ; les méthodes connues gardent le leur
 const mesProgs = () => tous('prog').map(p => ({ ...p, disc: 'muscu', by: 'Toi', mien: 1, days: p.ses.length, weeks: p.weeks || 8, goal: p.goal || 'Personnel', lvl: p.lvl || 2, d: p.d || '', wk: () => p.ses }));
 const prog = id => CATI[id] || mesProgs().find(p => p.id === id);
 const mesWods = () => tous('wod').map(w => ({ ...w, mien: 1, g: 'Mes WOD' })), wod = id => WODI[id] || mesWods().find(w => w.id === id);
@@ -117,7 +118,8 @@ function libres(o, d) { // rythme ops : tout ce qui n'est pas occupé devient un
   return S;
 }
 function slotsDe(d, D = dispo()) {
-  const o = opsLe(D, d); if (o) return libres(o, d); const R = (D.refus || []).filter(r => !r.j?.length || r.j.includes(dow(d)));
+  const J = get('dj-' + d); if (J?.t === 'seul') return [{ h: J.h, min: J.min, l: ['salle', 'dehors', 'maison'] }];
+  const o = opsLe(D, d); if (o) return libres(o, d); const R = (D.refus || []).filter(r => !r.j?.length || r.j.includes(dow(d))); if (J?.t === 'plage') R.push({ a: J.a, b: J.b });
   return D.slots[dow(d)].flatMap(s => { let L = [[enMin(s.h), enMin(s.h) + s.min]]; for (const r of R) { const Z = r.b > r.a ? [[enMin(r.a), enMin(r.b)]] : [[enMin(r.a), 1440], [0, enMin(r.b)]]; for (const [a, b] of Z) L = L.flatMap(([x, y]) => b <= x || a >= y ? [[x, y]] : [[x, a], [b, y]].filter(([p, q]) => q - p > 0)); } const g = L.sort((a, b) => b[1] - b[0] - a[1] + a[0])[0]; return g && g[1] - g[0] >= 20 ? [{ ...s, h: enH(g[0]), min: g[1] - g[0] }] : []; });
 }
 const memoT = new Map(), traitsDe = e => { if (e.prog === 'perso' || !e.prog) return { l: ['salle', 'dehors', 'maison'], min: 55 }; const p = prog(e.prog), k = e.prog + e.i + (p.mien ? B.it[e.prog].u : ''); if (!memoT.has(k)) memoT.set(k, traits(p, e.i)); return memoT.get(k); };
