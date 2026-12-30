@@ -126,3 +126,59 @@ Object.assign(ACT, {
   djdel() { del('dj-' + V.date); del('off-' + V.date); rendu(); },
 });
 Object.assign(ACT, { djouvre() { V.pj = null; V.pjm = null; ouvre('ponct'); } });
+
+/* ---------- Noter une sortie : distance, durée en h/min/s, allure calculée, cardio et dénivelé ---------- */
+const ncInt = id => { const v = num(v_(id)); return v == null ? 0 : v; };
+const ncTemps = () => { const s = ncInt('csh') * 3600 + ncInt('csm') * 60 + ncInt('css'); return s || null; };
+const ncAll = () => { const a = ncInt('cam') * 60 + ncInt('cas'); return a >= 120 && a <= 1500 ? a : null; };
+function ncCalc() { const km = num(v_('ck')), s = ncTemps(), a = ncAll(), o = document.getElementById('ncres'); if (!o) return;
+  let t = ''; if (km && s) t = `Allure ${hms(s / km)} par km, soit ${nb(km / s * 3600, 1)} km/h`; else if (km && a) t = `Durée calculée : ${hms(km * a)}`; else if (s && a) t = `Distance calculée : ${nb(s / a, 2)} km`; else t = 'Entre deux valeurs sur trois : l’app calcule la troisième.';
+  o.textContent = t; }
+addEventListener('input', e => { if (e.target.closest?.('.ncrs')) ncCalc(); });
+Object.assign(PG, {
+  notecourse(k = '', s = '') { const l = k && logs().find(x => x.id === k), velo = (l?.disc || (k && !l ? evtK(k)?.disc : V.nd)) === 'velo', e = !l && k ? evtK(k) : null, c = l ? l.run2 : e ? seanceDe(e).card : null, r = l?.run2 || {}, T = s ? +s : r.s || 0;
+    const champ = (id, ph, val, u, w = '') => `<span class="ncc ${w}"><input id="${id}" inputmode="${id === 'ck' ? 'decimal' : 'numeric'}" placeholder="${ph}" value="${val}" aria-label="${u}"><span>${u}</span></span>`;
+    setTimeout(ncCalc, 0);
+    return tete(l ? 'Corriger la sortie' : 'Noter la sortie') + `<h1>${esc(l?.n || e?.n || (velo ? 'Vélo ou ergomètre' : 'Course'))}</h1><p class="g" style="margin:4px 0 12px">Recopie ce que dit ta montre ou ton appli. Deux valeurs sur trois suffisent.</p>${c && (c.u || c.f) ? `<label>${c.u === 'niveau' ? 'Niveau tenu' : c.test ? 'Vitesse du test, km/h' : 'Vitesse tenue, km/h'}<input id="cv" inputmode="decimal" value="${nb(r.v)}" placeholder="${e ? nb(cardio(c, ctxE(e))) : ''}"></label>` : ''}
+      <div class="ncrs"><label>Distance</label><div class="ncl">${champ('ck', c?.u === 'niveau' ? 'facultatif' : '5,2', nb(r.km, 2), 'km')}</div>
+      <label>Durée</label><div class="ncl">${champ('csh', '0', T >= 3600 ? Math.floor(T / 3600) : '', 'h', 'p')}${champ('csm', '30', T ? Math.floor(T % 3600 / 60) : '', 'min', 'p')}${champ('css', '00', T ? String(Math.round(T % 60)).padStart(2, '0') : '', 's', 'p')}</div>
+      ${velo ? '' : `<label>Ou ton allure moyenne</label><div class="ncl">${champ('cam', '5', '', 'min', 'p')}${champ('cas', '30', '', 's par km', 'p')}</div>`}<p class="ncres" id="ncres" aria-live="polite"></p></div>
+      <label>Effort ressenti sur 10</label>${pasa('rpe', l?.rpe || c?.e || 5, 1, 10)}
+      <div class="ncl" style="margin-top:14px"><label style="margin:0;flex:1">Cardio moyen, facultatif<input id="cfc" inputmode="numeric" placeholder="150" value="${r.fc || ''}"></label><label style="margin:0;flex:1">${velo ? 'Puissance, watts' : 'Dénivelé +, m'}<input id="${velo ? 'cw' : 'cdp'}" inputmode="numeric" placeholder="${velo ? '180' : '0'}" value="${velo ? r.w || '' : r.dp || ''}"></label></div>${velo ? '<input type="hidden" id="cdisc" value="velo">' : ''}
+      <label>Où et sur quoi<select id="csup">${opt(Object.entries(SUPPORT).filter(([a]) => !velo || VEL.includes(a)).filter(([a]) => velo || a !== 'veloext').map(([a, b]) => [a, b[0]]), r.sup || V.ns || (c ? 'tapisc' : e ? supE(e) : velo ? 'velo' : 'route'))}</select></label>${e ? '' : `<label>Date<input type="date" id="cd" value="${l?.date || auj()}" max="${auj()}"></label>`}<label>Note<input id="cn" value="${esc(l?.note)}" placeholder="Jambes lourdes, vent de face…"></label><div class="btns">${btn('Enregistrer', 'course:' + k)}</div>`; },
+});
+Object.assign(ACT, {
+  course(k) { const l = k && logs().find(x => x.id === k), e = !l && k ? evtK(k) : null, c = e ? seanceDe(e).card : null, a = ncAll(); let km = num(v_('ck')), s = ncTemps();
+    if (!s && km && a) s = Math.round(km * a); if (!km && s && a) km = Math.round(s / a * 100) / 100;
+    const vt = num(v_('cv')) || (km && s ? km / s * 3600 : null); if (!km && !s && !vt) return toast('Entre une distance ou une durée'); if (km && s && !v_('cdisc') && (s / km < 120 || s / km > 1500)) return toast('Vérifie la distance et la durée');
+    const fc = num(v_('cfc')), dp = num(v_('cdp'));
+    const r = { ...(l?.run2 || {}), km, s, sup: v_('csup') || undefined, w: num(v_('cw')) || undefined, v: vt && Math.round(vt * 100) / 100, fc: fc >= 60 && fc <= 230 ? Math.round(fc) : undefined, dp: dp > 0 ? Math.round(dp) : undefined, ...(c ? { u: c.u, e: c.e, test: c.test, reco: cardio(c, ctxE(e)) } : {}) }; if (e && !c && /test|cooper/i.test(e.n) && vt) r.test = 1;
+    logue({ ...(l ? { ...l } : {}), id: l?.id, disc: v_('cdisc') || 'course', n: l?.n || e?.n || (v_('cdisc') ? SUPPORT[v_('csup')][0] : 'Course'), date: l ? v_('cd') || l.date : e ? (e.date < auj() ? e.date : auj()) : v_('cd') || auj(), run2: r, rpe: pv('rpe'), note: v_('cn'), dur: s || (c ? c.min * 60 : 0), ...(e ? { ev: k, run: e.run, w: e.w, i: e.i } : {}) }); ferme(); toast('Sortie enregistrée'); },
+});
+
+/* ---------- Déplacer une séance, une fois ou pour toutes les semaines ---------- */
+const bjSem = e => { const L = lundi(e.date); return Array.from({ length: 7 }, (_, i) => plus(L, i)); };
+const bjRep = e => e.run && e.prog !== 'perso' && !dispo().ops?.on || e.ev0;
+function bjEchange(e, d) { // la séance du programme déjà sur ce jour de la semaine, qui prendra l'ancienne place
+  if (!e.run) return null; const r = get(e.run), v = version(r, e.w), o = (dow(d) - dow(r.start) + 7) % 7; const j = v.days.findIndex((x, i) => i !== e.i && x % 7 === o); return j < 0 ? null : { j, n: seance(prog(r.prog), e.w, j)?.n };
+}
+Object.assign(PG, {
+  bouger(k) { const e = evtK(k), B = V.bj?.k === k ? V.bj : (V.bj = { k, d: e.date, h: e.h || '', rep: 0 }), rep = bjRep(e), ech = B.rep && bjEchange(e, B.d);
+    const jours = bjSem(e).map(d => `<button class="pil" data-a="bjd:${d}" aria-pressed="${d === B.d}">${cap(JOURS[dow(d)].slice(0, 3))} ${jour(d).getDate()}</button>`).join('');
+    return tete('Déplacer') + `<h1>${esc(e.n)}</h1><p class="g" style="margin:4px 0 12px">Prévue ${dire(e.date)}${e.h ? ' à ' + e.h : ''}.</p><label>Nouveau jour</label><div class="pils wrap">${jours}</div><div class="ncl" style="margin-top:12px"><label style="margin:0;flex:1">Ou une autre date<input type="date" id="bd" value="${B.d}"></label><label style="margin:0;flex:1">Heure<input type="time" id="bh" value="${B.h}"></label></div>
+      ${rep ? `<button class="lg djo" data-a="bjrep" aria-pressed="${!!B.rep}" style="margin-top:14px"><span class="ck"></span><span class="f1"><strong>Répliquer pour toutes les semaines</strong><span class="g">${B.rep ? `À partir de cette semaine, cette séance passe au ${JOURS[dow(B.d)]}${B.h ? ' à ' + B.h : ''}.${ech ? ` « ${esc(ech.n)} », prévue ce jour-là, prend son ancienne place, le ${JOURS[dow(e.date)]}.` : ''}` : 'Sinon, seule cette semaine change.'}</span></span></button>` : ''}
+      <div class="btns">${btn('Valider', 'bouger:' + k)}${btn('Annuler', 'retour', 't')}</div>`; },
+});
+Object.assign(ACT, {
+  bjd(d) { const B = V.bj; if (!B) return; B.h = v_('bh') || B.h; B.d = d; feuille(); },
+  bjrep() { const B = V.bj; if (!B) return; B.h = v_('bh') || B.h; B.d = v_('bd') || B.d; B.rep = !B.rep; feuille(); },
+  bouger(k) { const e = evtK(k), d = v_('bd'), h = v_('bh'), B = V.bj; if (!d || !e) return; V.bj = null;
+    if (B?.rep && bjRep(e)) {
+      if (e.ev0) { const x = get(e.ev0), dt = ecart(e.date, d); put(e.ev0, 'ev', { ...x, date: plus(x.date, dt), h: h || x.h }); del('ov-' + k); V.date = d; ferme(); return toast('Déplacée, toutes les semaines'); }
+      const r = get(e.run), v = version(r, e.w), o = (dow(d) - dow(r.start) + 7) % 7, ech = bjEchange(e, d), days = [...v.days], hs = [...(v.hs || [])], vieux = days[e.i] % 7;
+      if (ech) { days[ech.j] = vieux; hs[ech.j] = hs[ech.j] || hs[e.i]; } days[e.i] = o; if (h) hs[e.i] = h;
+      const nv = { w: e.w, days, hs, mins: v.mins || [], lx: v.lx || [] }; put(e.run, 'run', { ...r, v: [...(r.v || []).filter(x => x.w < e.w), nv, ...(r.v || []).filter(x => x.w > e.w).map(x => ({ ...x, days: x.days.map((y, i) => i === e.i ? o : ech && i === ech.j ? vieux : y), hs: x.hs?.map((y, i) => i === e.i && h ? h : y) }))] });
+      for (const key of [k, ech && `${e.run}.${e.w}.${ech.j}`].filter(Boolean)) { const ov = get('ov-' + key); if (ov) { const { date, h: _h, ...reste } = ov; Object.keys(reste).length ? put('ov-' + key, 'ov', reste) : del('ov-' + key); } }
+      cacheOcc = null; V.date = d; ferme(); return toast(`Déplacée au ${JOURS[dow(d)]}, toutes les semaines`); }
+    appliquer(e, { date: d, h }); V.date = d; ferme(); toast('Séance déplacée au ' + dire(d)); },
+});

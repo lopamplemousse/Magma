@@ -1,6 +1,6 @@
 // Magma, par lopamplemousse. Tous droits réservés.
 // Mises à jour automatiques et notifications. Tout se passe sur l'appareil.
-const VERSION = 41, NOUVEAU = ["Les programmes portent maintenant des noms de grandes villes, ton programme Gironda s’appelle OTTAWA. Les méthodes connues gardent leur nom. Tes agendas ne bougent pas.", "Dispos ponctuelles : dans l’agenda, choisis un ou plusieurs jours et dis quand tu peux t’entraîner. L’app cale une séance au bon moment.", "Muscu : une rubrique de programmes au poids du corps, à part.", "Le dessin de la barre au front tourne dans le bon sens, comme dix autres mouvements."];
+const VERSION = 42, NOUVEAU = ["Course : note ta sortie à la main en quelques secondes. Distance, durée en heures, minutes et secondes ou allure, cardio et dénivelé : l’app calcule le reste.", "Déplacer une séance : choisis le jour d’un tap, et coche « Répliquer pour toutes les semaines » pour la garder à ce jour-là."];
 const NOTIF = { tout: 1, repos: 1, maj: 1, ...LS.get('mg:notif', {}) }, notifSauve = () => LS.set('mg:notif', NOTIF);
 const notifOK = () => typeof Notification !== 'undefined' && Notification.permission === 'granted';
 const notifPossible = () => typeof Notification !== 'undefined' && 'serviceWorker' in navigator;
