@@ -182,3 +182,27 @@ Object.assign(ACT, {
       cacheOcc = null; V.date = d; ferme(); return toast(`Déplacée au ${JOURS[dow(d)]}, toutes les semaines`); }
     appliquer(e, { date: d, h }); V.date = d; ferme(); toast('Séance déplacée au ' + dire(d)); },
 });
+
+/* ---------- Décharge à la suite d'un programme ---------- */
+const dchOk = r => { const p = prog(r.prog); return p && ['muscu', 'course'].includes(p.disc) && !p.dech && !p.mini && p.id !== 'perso' && !r.apres && semaines_(r) >= 3; };
+const dchDe = r => runs().find(x => x.apres === r.id);
+function dchChoix(r) { const p = prog(r.prog), n = version(r, semaines_(r)).days.length;
+  if (p.disc === 'course') return /mar|semi|trail|ultra|10k|5k/.test(p.id) && semaines_(r) >= 6 ? 'dc-l' : 'dc-' + Math.min(4, Math.max(2, n));
+  return semaines_(r) >= 12 || p.lvl >= 3 ? (n >= 4 ? 'dm-4' : 'dm-l') : 'dm-' + Math.min(4, Math.max(2, n)); }
+function dchDebut(r) { const L = occurrences().filter(e => e.run === r.id && !e.seul).map(e => e.date).sort(), d = L.at(-1); return d ? plus(r.start, 7 * Math.ceil((ecart(r.start, d) + 1) / 7)) : plus(r.start, 7 * semaines_(r)); }
+const dchCarte = r => { const p = prog(r.prog), q = prog(dchChoix(r)), autres = CAT.filter(x => x.dech && x.disc === p.disc), deja = dchDe(r);
+  return `<div class="djap"><strong>Après ${esc(p.n)}${p.alias ? ` <span class="g">(${esc(p.alias)})</span>` : ''}</strong>${deja ? `<span class="g">Décharge déjà prévue : ${esc(prog(deja.prog).n)}, à partir du ${dire(dchDebut(r))}.</span>` : `<span class="g">Proposée : <b>${esc(q.n)}</b>, ${esc(q.alias || '')}, ${pl(q.weeks, 'semaine')}, à partir du ${dire(dchDebut(r))}.</span><label style="margin-top:8px">Ou une autre<select id="dchp-${r.id}">${opt(autres.map(x => [x.id, x.n + ' : ' + (x.alias || '')]), q.id)}</select></label><div class="btns" style="margin-top:8px">${btn('Ajouter à la suite', 'dchadd:' + r.id)}</div>`}</div>`; };
+Object.assign(PG, {
+  dchsug() { const L = (V.dch || []).map(get).filter(Boolean).map((r, i) => ({ ...r, id: V.dch[i] })).filter(dchOk);
+    return tete('Et après ?') + `<h1>Une décharge à la suite ?</h1><p class="g" style="margin:6px 0 14px">Après plusieurs semaines de travail, une semaine plus légère laisse le corps encaisser : tu repars plus fort, avec moins de risque de blessure. Elle se place toute seule juste après le programme, sur les mêmes jours.</p>${L.map(dchCarte).join('') || '<p class="g">Rien à proposer.</p>'}<div class="btns">${btn('Non merci', 'retour', 't')}</div>`; },
+});
+Object.assign(ACT, {
+  dchadd(id) { const r = { ...get(id), id }, pid = v_('dchp-' + id) || dchChoix(r), q = prog(pid); if (!q || dchDe(r)) return;
+    const v = version(r, semaines_(r)), idx = v.days.map((_, i) => i), pris = idx.length <= q.days ? idx : [...new Set(Array.from({ length: q.days }, (_, k) => Math.floor(k * idx.length / q.days)))];
+    const days = pris.map(i => v.days[i]), hs = pris.map(i => v.hs?.[i] || ''); while (days.length < q.days) { const o = [0, 2, 4, 1, 3, 5, 6].find(x => !days.includes(x)); days.push(o); hs.push(hs[0] || '18:00'); }
+    put('run-' + uid(), 'run', { prog: pid, start: dchDebut(r), days, hs, apres: id }); cacheOcc = null;
+    V.dch = (V.dch || []).filter(x => x !== id); toast(`${q.n} ajoutée à la suite`); if (F.at(-1)?.[0] === 'dchsug' && !V.dch.some(x => dchOk({ ...get(x), id: x }) && !dchDe({ id: x }))) ferme(); else feuille(); },
+});
+{ const valide0 = ACT.valide; ACT.valide = function (...a) { const av = new Set(runs().map(r => r.id)); const res = valide0.apply(this, a); const nv = runs().filter(r => !av.has(r.id) && dchOk(r)).map(r => r.id); if (nv.length) { V.dch = nv; setTimeout(() => ouvre('dchsug'), 400); } return res; }; }
+{ const run0 = PG.run; PG.run = function (id) { const h = run0.call(this, id), r = get(id) && { ...get(id), id }; if (!r || !dchOk(r)) return h; const i = h.lastIndexOf('<div class="btns">'); return h.slice(0, i) + `<section class="sec"><h2>Après ce programme</h2>${dchCarte(r)}${dchDe(r) ? `<div class="btns">${btn('Retirer la décharge', 'dchdel:' + dchDe(r).id, 't x')}</div>` : ''}</section>` + h.slice(i); }; }
+Object.assign(ACT, { dchdel(id) { del(id); cacheOcc = null; toast('Décharge retirée'); feuille(); } });

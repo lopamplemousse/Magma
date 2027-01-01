@@ -87,17 +87,17 @@ const pauses = id => tous('pause').filter(p => !p.run || p.run === id).sort((a, 
 const glisse = (id, d) => { for (const p of pauses(id)) if (d >= p.a) { if (!p.b) return null; d = plus(d, 7 * semP(p)); } return d; }; // une pause décale tout par semaines entières
 const enPause = (id, d = auj()) => pauses(id).find(p => d >= p.a && (!p.b || d <= p.b));
 const version = (r, w) => (r.v || []).reduce((a, x) => x.w <= w ? x : a, r), semaines_ = r => r.sem || prog(r.prog).weeks;
-const actifs = () => runs().filter(r => (!r.fin || r.fin >= auj()) && occurrences().some(e => e.run === r.id && !e.log && e.date >= auj()) || enPause(r.id) && !r.fin);
+const actifs = () => runs().filter(r => !(r.apres && !occurrences().some(e => e.run === r.id && e.date <= auj())) && ((!r.fin || r.fin >= auj()) && occurrences().some(e => e.run === r.id && !e.log && e.date >= auj()) || enPause(r.id) && !r.fin));
 const semaineRun = r => { const e = occurrences().filter(e => e.run === r.id && !e.seul), x = e.find(e => e.date >= auj() && !e.log) || e.at(-1); return x?.w || 1; };
 const manques = () => tous('rate').filter(x => ecart(x.date, auj()) < 8 && x.date <= auj());
 const forme = d => manques().filter(x => !d || x.disc === d || x.m === 'malade').reduce((a, x) => Math.min(a, { malade: .9, fatigue: .95 }[x.m] || 1), 1);
 function occurrences() {
   if (cacheOcc) return cacheOcc; const out = [], fait = {}; logs().forEach(l => l.ev && (fait[l.ev] = l));
-  for (const r of runs()) { const p = prog(r.prog), fin = r.fin || '9999', N = semaines_(r), P = p.id === 'perso';
+  const der = {}; for (const r0 of runs().sort((a, b) => (a.apres ? 1 : 0) - (b.apres ? 1 : 0))) { const pa = r0.apres && get(r0.apres), r = pa && der[r0.apres] ? { ...r0, start: plus(pa.start, 7 * Math.ceil((ecart(pa.start, der[r0.apres]) + 1) / 7)) } : r0, p = prog(r.prog), fin = r.fin || '9999', N = semaines_(r), P = p.id === 'perso';
     for (let w = 1; w <= N; w++) { const v = version(r, w), L = P ? [0,1,2,3,4,6,10,11,12,13,14] : v.days.map((_, i) => i);
       for (const i of L) { const key = `${r.id}.${w}.${i}`, ov = get('ov-' + key), off = P ? (i >= 10 ? i - 10 : i) : v.days[i], h = ov?.h || (P ? (i >= 10 ? v.hs?.[1] || '18:00' : v.hs?.[0] || '06:00') : v.hs?.[i] || ''), l = fait[key];
         const g = l ? null : glisse(r.id, plus(r.start, (w - 1) * 7 + off)), date = l ? l.date : ov?.date || g; if (!l && (!date || date > fin || ov?.x)) continue;
-        out.push({ key, date, h, run: r.id, prog: p.id, pn: p.n, w, i, lx: ov?.lx || v.lx?.[i], sans: ov?.sans, sup: ov?.sup, mini: p.mini, mx: ov?.mx || v.mins?.[i], log: l, fixe: ov?.date ? 1 : 0, ry: r.ry }); } } }
+        if (!der[r.id] || date > der[r.id]) der[r.id] = date; out.push({ key, date, h, run: r.id, prog: p.id, pn: p.n, w, i, lx: ov?.lx || v.lx?.[i], sans: ov?.sans, sup: ov?.sup, mini: p.mini, mx: ov?.mx || v.mins?.[i], log: l, fixe: ov?.date ? 1 : 0, ry: r.ry }); } } }
   for (const e of tous('ev')) { if (e.rep) { for (let n = 0; n < 40; n++) { const key = e.id + '~' + n, l = fait[key], ov = get('ov-' + key), d = plus(e.date, n * 7); if (!l && (ov?.x || d > (e.jusqu || '9999'))) continue; out.push({ ...e, key, ev0: e.id, date: l ? l.date : ov?.date || d, h: ov?.h || e.h, log: l, libre: 1, n: e.n }); } continue; }
     const l = fait[e.id]; out.push({ key: e.id, ...e, date: l ? l.date : e.date, log: l, libre: 1 }); }
   const vus = new Set(out.map(e => e.key)); for (const l of logs()) if (!l.ev || !vus.has(l.ev)) out.push({ key: l.id, date: l.date, h: '', log: l, seul: 1 });
@@ -219,7 +219,7 @@ function lireTexte(t) {
 const versTexte = ses => ses.map(s => s.n + '\n' + s.ex.map(e => `${e.n} ${e.s}x${e.max ? 'max' : e.r + (e.r2 ? '-' + e.r2 : '') + (e.sec ? 's' : '')} ${e.rest}s`).join('\n')).join('\n\n');
 
 /* ---------- plusieurs programmes ensemble ---------- */
-const grands = () => actifs().filter(r => !prog(r.prog).mini);
+const grands = () => actifs().filter(r => !prog(r.prog).mini && !r.apres);
 const jourPerso = () => actifs().some(r => r.prog === 'perso');
 function reserves(start) { const out = new Set(); for (const e of occurrences()) { const o = ecart(start, e.date); if (o >= 0 && o < 7 && (e.prog === 'perso' || e.libre && e.disc !== 'note') && !e.log) out.add(o); } return [...out]; }
 function majRun(id, res, start, w) { // nouveaux jours à partir de la semaine w, sans toucher au passé

@@ -1,6 +1,6 @@
 // Magma, par lopamplemousse. Tous droits réservés.
 // Mises à jour automatiques et notifications. Tout se passe sur l'appareil.
-const VERSION = 42, NOUVEAU = ["Course : note ta sortie à la main en quelques secondes. Distance, durée en heures, minutes et secondes ou allure, cardio et dénivelé : l’app calcule le reste.", "Déplacer une séance : choisis le jour d’un tap, et coche « Répliquer pour toutes les semaines » pour la garder à ce jour-là."];
+const VERSION = 43, NOUVEAU = ["Décharge : des programmes d’une à deux semaines plus légères, en muscu et en course, à part dans chaque liste.", "Quand tu lances un programme, l’app te propose d’ajouter une décharge juste à la suite. Elle suit ton programme si sa durée change."];
 const NOTIF = { tout: 1, repos: 1, maj: 1, ...LS.get('mg:notif', {}) }, notifSauve = () => LS.set('mg:notif', NOTIF);
 const notifOK = () => typeof Notification !== 'undefined' && Notification.permission === 'granted';
 const notifPossible = () => typeof Notification !== 'undefined' && 'serviceWorker' in navigator;
